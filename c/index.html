@@ -192,12 +192,12 @@ header[hidden]{display:none}
 }
 .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0 32px}
 .scale label{cursor:pointer;display:grid;justify-items:center;grid-template-rows:76px auto;gap:12px;text-align:center;line-height:1.18;font-weight:500;touch-action:manipulation}
-.scale input{appearance:none;align-self:center;cursor:pointer;margin:0;width:54px;aspect-ratio:1;border:3px solid var(--tone);border-radius:50%;color:var(--tone);display:grid;place-items:center}
+.scale input{appearance:none;align-self:center;cursor:pointer;margin:0;width:54px;height:54px;border:3px solid var(--tone);border-radius:50%;color:var(--tone);display:grid;place-items:center}
 .scale label:first-child,.scale label:nth-child(2){--tone:#994320}
 .scale label:nth-child(3){--tone:#525a56}
 .scale label:nth-child(n+4){--tone:#12634b}
-.scale label:is(:first-child,:last-child) input{width:70px}
-.scale label:nth-child(3) input{width:42px}
+.scale label:is(:first-child,:last-child) input{width:70px;height:70px}
+.scale label:nth-child(3) input{width:42px;height:42px}
 .scale input:checked{background:var(--tone)}
 .scale input:checked:after{content:"";width:24%;height:47%;border:solid white;border-width:0 4px 4px 0;transform:translateY(-9%) rotate(45deg)}
 .scale input:checked+span{font-weight:700;text-decoration:underline;text-underline-offset:4px}
@@ -211,9 +211,9 @@ header[hidden]{display:none}
 @media(max-width:950px){
  .scale{font-size:16px}
  .scale label{grid-template-rows:60px auto}
- .scale input{width:46px}
- .scale label:is(:first-child,:last-child) input{width:58px}
- .scale label:nth-child(3) input{width:36px}
+ .scale input{width:46px;height:46px}
+ .scale label:is(:first-child,:last-child) input{width:58px;height:58px}
+ .scale label:nth-child(3) input{width:36px;height:36px}
 }
 @media(max-width:700px){
  #statement{min-height:4.8em;margin-top:20px}
