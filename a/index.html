@@ -1,0 +1,4678 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18191b">
+  <title>First Brief: Australian legal career guide</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      /* Dealt palette: Graphite and orange */
+      --bg: #18191b;
+      --surface: #222427;
+      --surface-alt: #2b2e33;
+      --ink: #eff0f1;
+      --muted: #a3a6ad;
+      --accent: #ff4a1f;
+      --accent-hover: #ff623d;
+      --accent-ink: #18191b;
+
+      /* Cool paper field */
+      --paper: #eff0f1;
+      --paper-surface: #e2e5e9;
+      --paper-deep: #d5d9df;
+      --paper-ink: #18191b;
+      --paper-muted: #50545c;
+
+      /* Two typefaces max: condensed high-contrast display serif + clean grotesk sans */
+      --font-display: "Imbue", "Bodoni 72 Condensed", "Bodoni MT Condensed", "Didot", "Baskerville", Georgia, serif;
+      --font-text: "Albert Sans", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+
+      /* Five type sizes total */
+      --step-small: 0.875rem;
+      --step-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --step-lead: clamp(1.25rem, 1.1rem + 0.55vw, 1.5625rem);
+      --step-head: clamp(1.85rem, 1.25rem + 2.3vw, 3.25rem);
+      --step-display: clamp(3.35rem, 1.5rem + 8.8vw, 8.75rem);
+
+      /* Layout grid & equal outer margins */
+      --margin: clamp(1rem, 1.8vw, 1.75rem);
+      --gutter: clamp(0.75rem, 1.2vw, 1.25rem);
+      --board-gap: 8px;
+      --radius: 0px;
+
+      /* Motion tokens */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+      --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+      --t-press: 140ms;
+      --t-hover: 180ms;
+      --t-ui: 260ms;
+      --t-reveal: 760ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-text);
+      font-size: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-text);
+      font-size: var(--step-body);
+      line-height: 1.55;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: var(--margin);
+      z-index: 200;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: var(--margin);
+    }
+
+    /* Thick solid safety-orange bar across the top edge */
+    .top-ribbon {
+      height: 6px;
+      width: 100%;
+      background: var(--accent);
+    }
+
+    /* Shared typography rules */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-weight: 400;
+      hyphens: none;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      max-width: 62ch;
+      text-wrap: pretty;
+    }
+
+    p + p {
+      margin-top: 0.9em;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 0.08em;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      border-radius: var(--radius);
+      text-align: left;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Shared buttons: square corners, flat fills, tactile press */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.75rem 1.4rem;
+      font-size: var(--step-body);
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: transform var(--t-press) var(--ease-out),
+                  background-color var(--t-hover) ease,
+                  color var(--t-hover) ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn--accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn--ink {
+      background: var(--paper-ink);
+      color: var(--paper);
+    }
+
+    .btn--paper {
+      background: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    .btn--surface {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn--paper-surface {
+      background: var(--paper-surface);
+      color: var(--paper-ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn--accent:hover {
+        background: var(--accent-hover);
+      }
+      .btn--ink:hover {
+        background: var(--surface-alt);
+      }
+      .btn--paper:hover {
+        background: var(--paper-surface);
+      }
+      .btn--surface:hover {
+        background: var(--surface-alt);
+      }
+      .btn--paper-surface:hover {
+        background: var(--paper-deep);
+      }
+    }
+
+    /* Page container on equal outer margins */
+    .wrap {
+      width: 100%;
+      padding-inline: var(--margin);
+    }
+
+    /* Fixed 42% vertical axis layout used across editorial chapters */
+    .axis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      column-gap: clamp(1.5rem, 3vw, 3.5rem);
+      row-gap: 2rem;
+      align-items: start;
+    }
+
+    .section-dark {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .section-paper {
+      background: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    .section-paper .muted {
+      color: var(--paper-muted);
+    }
+
+    .section-dark .muted {
+      color: var(--muted);
+    }
+
+    .section-pad {
+      padding-block: clamp(4.5rem, 8vw, 7.5rem);
+    }
+
+    /* Display & section heading classes (strictly 5 type steps) */
+    .display-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.15rem, 8.2vw, 7.75rem);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+    }
+
+    .section-head {
+      font-family: var(--font-display);
+      font-size: var(--step-head);
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+    }
+
+    .sub-head {
+      font-family: var(--font-text);
+      font-size: var(--step-lead);
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+    .lead-copy {
+      font-size: var(--step-lead);
+      line-height: 1.35;
+      font-weight: 400;
+      max-width: 44ch;
+    }
+
+    .small-copy {
+      font-size: var(--step-small);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       TOP BAR FOR FORM & RESULT STATES (matches equal outer margins)
+       ============================================================ */
+    .state-bar {
+      background: var(--bg);
+      color: var(--ink);
+      padding-inline: var(--margin);
+      padding-block: 14px;
+    }
+
+    .state-bar__inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: var(--board-gap);
+      align-items: stretch;
+      min-height: 56px;
+    }
+
+    .brand-tile {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0 1.15rem;
+      background: var(--paper);
+      color: var(--paper-ink);
+      font-weight: 500;
+      text-decoration: none;
+      min-height: 52px;
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .brand-tile__mark {
+      font-family: var(--font-display);
+      font-size: var(--step-lead);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .state-bar__mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 0 1.25rem;
+      background: var(--surface);
+      min-height: 52px;
+    }
+
+    .state-bar__links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: var(--step-body);
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.25em;
+      transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease;
+      padding-block: 0.35rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        text-decoration-color: var(--accent);
+      }
+      .brand-tile:hover {
+        background: var(--paper-surface);
+      }
+    }
+
+    /* ============================================================
+       VIEW 1: LANDING — TWO-BY-TWO BOARD HERO
+       ============================================================ */
+    .hero-board {
+      padding: var(--margin);
+      padding-top: var(--board-gap);
+      background: var(--bg);
+      min-height: calc(100svh - 6px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--board-gap);
+    }
+
+    .hero-nav {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: var(--board-gap);
+      min-height: 60px;
+    }
+
+    .hero-nav__mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper);
+      color: var(--paper-ink);
+      font-family: var(--font-display);
+      font-size: var(--step-lead);
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .hero-nav__links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: clamp(1rem, 2.5vw, 1.75rem);
+      gap: clamp(1rem, 2.5vw, 2.25rem);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .hero-nav__name {
+      font-family: var(--font-display);
+      font-size: var(--step-lead);
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-nav__cta {
+      min-height: 60px;
+      padding-inline: clamp(1.25rem, 2.2vw, 2rem);
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(290px, 1fr) minmax(260px, 0.9fr);
+      gap: var(--board-gap);
+    }
+
+    .tile {
+      position: relative;
+      overflow: clip;
+      border-radius: var(--radius);
+    }
+
+    .tile--title {
+      background: var(--paper);
+      color: var(--paper-ink);
+      padding: clamp(1.25rem, 2.4vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .tile--title h1 {
+      margin-left: -0.03em;
+    }
+
+    .tile--title__note {
+      font-size: var(--step-body);
+      color: var(--paper-muted);
+      max-width: 34ch;
+    }
+
+    .tile--plate {
+      background: var(--surface);
+      display: flex;
+    }
+
+    .tile--plate svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tile--split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--board-gap);
+      overflow: visible;
+    }
+
+    .subtile {
+      padding: clamp(1.25rem, 2vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .subtile--dark {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .subtile--accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .subtile--cta {
+      width: 100%;
+      min-height: 100%;
+      justify-content: flex-end;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+    }
+
+    .subtile--cta:active {
+      transform: scale(0.99);
+    }
+
+    .subtile--cta__label {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 2.8vw, 3rem);
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      color: var(--accent-ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .subtile--cta:hover {
+        background: var(--accent-hover);
+      }
+    }
+
+    .subtile__statement {
+      font-size: var(--step-lead);
+      line-height: 1.28;
+      font-weight: 400;
+      max-width: 24ch;
+    }
+
+    .subtile__meta {
+      font-size: var(--step-small);
+      color: var(--muted);
+    }
+
+    /* Signature motion: Shutter image on the hero graphic plates */
+    .shutter {
+      overflow: clip;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .js .shutter {
+        clip-path: inset(0 0 100% 0);
+        animation: shutter-open 1050ms var(--ease-in-out) 140ms forwards;
+      }
+      .js .shutter svg {
+        transform: scale(1.08);
+        animation: shutter-settle 1300ms var(--ease-soft) 140ms forwards;
+      }
+      .js .hero-board [data-hero-rise] {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: hero-rise 680ms var(--ease-expo) var(--d, 80ms) forwards;
+      }
+    }
+
+    @keyframes shutter-open {
+      to { clip-path: inset(0); }
+    }
+    @keyframes shutter-settle {
+      to { transform: none; }
+    }
+    @keyframes hero-rise {
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Scroll reveals (never hide without .js, never replay) */
+    @media (prefers-reduced-motion: no-preference) {
+      .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity var(--t-reveal) var(--ease-expo),
+                    transform var(--t-reveal) var(--ease-expo);
+        transition-delay: var(--rd, 0ms);
+      }
+      .js [data-reveal].is-in {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ============================================================
+       LANDING SECTION 1: INTRO — LEAD LINE OVER FOUR COLUMNS
+       ============================================================ */
+    .intro-section {
+      padding-block: clamp(4.5rem, 7vw, 6.5rem);
+    }
+
+    .intro-head {
+      margin-bottom: 1.5rem;
+    }
+
+    .intro-lead {
+      font-size: var(--step-lead);
+      line-height: 1.3;
+      font-weight: 400;
+      max-width: 52ch;
+      color: var(--paper-ink);
+    }
+
+    .intro-cols {
+      margin-top: clamp(3rem, 5.5vw, 4.5rem);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem clamp(1.25rem, 2vw, 1.75rem);
+      align-items: start;
+    }
+
+    .intro-col {
+      font-size: var(--step-body);
+      line-height: 1.52;
+      color: var(--paper-muted);
+    }
+
+    .intro-col strong {
+      color: var(--paper-ink);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       LANDING SECTION 2: HOW IT WORKS — MANY INTO ONE
+       ============================================================ */
+    .many-head-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      gap: clamp(1.5rem, 3vw, 3rem);
+      align-items: end;
+      margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+    }
+
+    .many-diagram-wrap {
+      width: 100%;
+      margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+    }
+
+    .many-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .many-svg--mobile {
+      display: none;
+    }
+
+    .many-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.75rem);
+    }
+
+    .many-step h3 {
+      font-size: var(--step-lead);
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .many-step p {
+      color: var(--muted);
+      max-width: 34ch;
+    }
+
+    .many-mobile-layout {
+      display: block;
+    }
+
+    /* ============================================================
+       LANDING SECTION 3: SHOWCASE — SQUARE PLATE, SPARE TEXT
+       ============================================================ */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: stretch;
+      min-height: min(76svh, 680px);
+    }
+
+    .showcase-plate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .showcase-plate__frame {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 1 / 1;
+      background: var(--bg);
+      overflow: clip;
+    }
+
+    .showcase-plate__frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .showcase-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding-block: 0.5rem;
+    }
+
+    .showcase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .showcase-tab {
+      position: relative;
+      font-size: var(--step-body);
+      font-weight: 500;
+      color: var(--paper-muted);
+      padding-block: 0.6rem;
+      transition: color var(--t-hover) ease;
+    }
+
+    .showcase-tab[aria-selected="true"] {
+      color: var(--paper-ink);
+    }
+
+    .showcase-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .showcase-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .showcase-body p {
+      max-width: 40ch;
+      color: var(--paper-ink);
+    }
+
+    .showcase-facts {
+      display: grid;
+      gap: 0.65rem;
+      padding: 1.25rem;
+      background: var(--paper-surface);
+      max-width: 44ch;
+    }
+
+    .showcase-facts p {
+      font-size: var(--step-small);
+      color: var(--paper-ink);
+    }
+
+    .showcase-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--board-gap);
+    }
+
+    .showcase-actions .btn {
+      min-height: 68px;
+      justify-content: flex-start;
+      padding-inline: 1.35rem;
+    }
+
+    /* ============================================================
+       ALL TEN FIELDS: CARDS THAT FOLD INTO SPINES
+       ============================================================ */
+    .spines-header {
+      margin-bottom: clamp(2rem, 3.5vw, 3rem);
+    }
+
+    .spines-deck {
+      display: flex;
+      gap: 6px;
+      min-height: 470px;
+      align-items: stretch;
+    }
+
+    .spine-card {
+      position: relative;
+      display: flex;
+      overflow: clip;
+      transition: flex-basis 420ms var(--ease-expo), flex-grow 420ms var(--ease-expo);
+    }
+
+    .spine-card--tone-0 {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .spine-card--tone-1 {
+      background: var(--paper-surface);
+      color: var(--paper-ink);
+    }
+
+    .spine-card--tone-2 {
+      background: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    .spine-card--tone-0 .spine-muted { color: var(--muted); }
+    .spine-card--tone-1 .spine-muted,
+    .spine-card--tone-2 .spine-muted { color: var(--paper-muted); }
+
+    .spine-card:not(.is-open) {
+      flex: 0 0 54px;
+    }
+
+    .spine-card.is-open {
+      flex: 1 1 540px;
+    }
+
+    .spine-card.is-recommended::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--accent);
+      z-index: 2;
+    }
+
+    .spine-trigger {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      width: 54px;
+      min-width: 54px;
+      padding: 1.5rem 0.5rem;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .spine-card.is-open .spine-trigger {
+      display: none;
+    }
+
+    .spine-trigger__label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: var(--step-body);
+      font-weight: 500;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .spine-trigger__dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .spine-panel {
+      display: none;
+      width: 100%;
+      padding: clamp(1.5rem, 2.5vw, 2.25rem);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+    }
+
+    .spine-card.is-open .spine-panel {
+      display: flex;
+    }
+
+    .spine-panel__top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .spine-panel__title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .spine-panel__title {
+      font-family: var(--font-display);
+      font-size: var(--step-head);
+      line-height: 0.96;
+    }
+
+    .spine-panel__tag {
+      font-size: var(--step-small);
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .spine-panel__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1.75rem;
+    }
+
+    .spine-panel__quote {
+      padding-left: 1rem;
+      border-left: 4px solid var(--accent);
+      font-size: var(--step-body);
+      line-height: 1.45;
+    }
+
+    .spine-panel__slot {
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--muted);
+      font-size: var(--step-body);
+    }
+
+    .spine-panel__foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: var(--step-small);
+    }
+
+    .spines-controls {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .spines-nav {
+      display: flex;
+      gap: var(--board-gap);
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       FOOTER: COLUMNS ABOVE, WORDMARK BELOW
+       ============================================================ */
+    .site-footer {
+      background: var(--paper);
+      color: var(--paper-ink);
+      padding-top: clamp(3.5rem, 6vw, 5rem);
+      padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem var(--gutter);
+      margin-bottom: clamp(3.5rem, 8vw, 6.5rem);
+    }
+
+    .footer-col h3 {
+      font-size: var(--step-body);
+      font-weight: 500;
+      color: var(--paper-ink);
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: var(--step-small);
+      color: var(--paper-muted);
+      line-height: 1.55;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .footer-col button.link-plain {
+      font-size: var(--step-small);
+      color: var(--paper-muted);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.2em;
+      padding-block: 0.15rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer-col button.link-plain:hover {
+        color: var(--paper-ink);
+        text-decoration-color: var(--paper-ink);
+      }
+    }
+
+    .footer-wordmark {
+      width: 100%;
+      display: block;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-legal {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: var(--step-small);
+      color: var(--paper-muted);
+    }
+
+    /* ============================================================
+       VIEW 2: THE FORM (LIVE MARKED-UP BRIEF + SINGLE-TAP QUESTIONS)
+       ============================================================ */
+    .form-workspace {
+      padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(4rem, 7vw, 6rem);
+    }
+
+    .form-privacy {
+      margin-bottom: 1.5rem;
+      padding: 0.9rem 1.25rem;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: var(--step-small);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .form-progress-wrap {
+      margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    .form-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface);
+      overflow: clip;
+    }
+
+    .form-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 12.5%;
+      transition: width 320ms var(--ease-out);
+    }
+
+    .form-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      gap: clamp(1.5rem, 3.5vw, 3.5rem);
+      align-items: start;
+    }
+
+    /* Live marked-up draft brief sheet (left 42% on desktop) */
+    .draft-sheet {
+      background: var(--paper);
+      color: var(--paper-ink);
+      padding: 0;
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .draft-sheet__ribbon {
+      height: 6px;
+      background: var(--accent);
+    }
+
+    .draft-sheet__body {
+      padding: clamp(1.25rem, 2vw, 1.75rem);
+    }
+
+    .draft-sheet__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .draft-sheet__title {
+      font-family: var(--font-display);
+      font-size: var(--step-head);
+      line-height: 0.95;
+    }
+
+    .draft-clauses {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .draft-clause {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+      padding: 0.65rem 0.85rem;
+      background: var(--paper-surface);
+      color: var(--paper-ink);
+      font-size: var(--step-small);
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .draft-clause.is-current {
+      background: var(--paper-deep);
+      border-left: 6px solid var(--accent);
+      padding-left: calc(0.85rem - 6px);
+    }
+
+    .draft-clause.is-answered:not(.is-current) {
+      background: var(--paper-surface);
+      border-left: 6px solid var(--paper-ink);
+      padding-left: calc(0.85rem - 6px);
+    }
+
+    .draft-clause__key {
+      font-weight: 500;
+      color: var(--paper-ink);
+    }
+
+    .draft-clause__val {
+      color: var(--paper-muted);
+    }
+
+    .draft-clause.is-answered .draft-clause__val {
+      color: var(--paper-ink);
+    }
+
+    .draft-sheet__foot {
+      margin-top: 1.1rem;
+      font-size: var(--step-small);
+      color: var(--paper-muted);
+    }
+
+    .docket-label {
+      margin-top: 1rem;
+      margin-bottom: 0.45rem;
+      font-size: var(--step-small);
+      font-weight: 500;
+      color: var(--paper-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .docket-matrix {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .docket-cell {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background: var(--paper-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .docket-cell:disabled {
+      cursor: default;
+    }
+
+    .docket-cell.is-answered {
+      background: var(--paper-deep);
+    }
+
+    .docket-cell.is-answered::before {
+      content: '';
+      width: 58%;
+      height: 58%;
+      background: var(--accent);
+    }
+
+    .docket-cell.is-current {
+      background: var(--paper-ink);
+    }
+
+    .docket-cell.is-current::before {
+      content: '';
+      width: 44%;
+      height: 44%;
+      background: var(--paper);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .docket-cell:not(:disabled):hover {
+        background: var(--paper-ink);
+      }
+    }
+
+    .docket-latest {
+      margin-top: 0.85rem;
+      padding: 0.8rem 0.95rem;
+      background: var(--paper-surface);
+      border-left: 6px solid var(--accent);
+      display: grid;
+      gap: 0.3rem;
+      font-size: var(--step-small);
+    }
+
+    .docket-latest__choice {
+      font-weight: 600;
+      color: var(--paper-ink);
+    }
+
+    .docket-latest__text {
+      color: var(--paper-muted);
+      line-height: 1.4;
+    }
+
+    /* Five-point radio scale (heart of the form) */
+    .scale-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .statement-card {
+      padding: clamp(1.25rem, 2.5vw, 1.85rem);
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-left: 6px solid var(--accent);
+    }
+
+    .statement-card__text {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+      line-height: 1.22;
+      color: var(--paper-ink);
+      max-width: 34ch;
+    }
+
+    .scale-ends {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: var(--step-small);
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.55rem;
+    }
+
+    .scale-ends__mid {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scale-opt {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      min-height: 98px;
+      padding: 1rem 0.45rem 0.85rem;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--t-hover) ease,
+                  color var(--t-hover) ease,
+                  transform var(--t-press) var(--ease-out);
+    }
+
+    .scale-opt:active {
+      transform: scale(0.98);
+    }
+
+    .scale-opt__bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 6px;
+      background: transparent;
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .scale-opt__mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--muted);
+      flex: none;
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .scale-opt__mark--strong { width: 28px; height: 28px; }
+    .scale-opt__mark--mid { width: 22px; height: 22px; }
+    .scale-opt__mark--neutral { width: 16px; height: 16px; }
+
+    .scale-opt__hole {
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      background: var(--surface);
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .scale-opt__check {
+      display: none;
+      width: 16px;
+      height: 16px;
+    }
+
+    .scale-opt__label {
+      font-size: var(--step-small);
+      line-height: 1.25;
+      color: var(--muted);
+    }
+
+    .scale-opt:has(input:focus-visible) {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .scale-opt.is-selected,
+    .scale-opt:has(input:checked) {
+      background: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    .scale-opt.is-selected .scale-opt__bar,
+    .scale-opt:has(input:checked) .scale-opt__bar {
+      background: var(--accent);
+    }
+
+    .scale-opt.is-selected .scale-opt__mark,
+    .scale-opt:has(input:checked) .scale-opt__mark {
+      background: var(--accent);
+    }
+
+    .scale-opt.is-selected .scale-opt__hole,
+    .scale-opt:has(input:checked) .scale-opt__hole {
+      display: none;
+    }
+
+    .scale-opt.is-selected .scale-opt__check,
+    .scale-opt:has(input:checked) .scale-opt__check {
+      display: block;
+    }
+
+    .scale-opt.is-selected .scale-opt__label,
+    .scale-opt:has(input:checked) .scale-opt__label {
+      color: var(--paper-ink);
+      font-weight: 600;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .scale-opt:not(.is-selected):hover {
+        background: var(--surface-alt);
+      }
+      .scale-opt:not(.is-selected):hover .scale-opt__bar {
+        background: var(--accent);
+      }
+      .scale-opt:not(.is-selected):hover .scale-opt__hole {
+        background: var(--surface-alt);
+      }
+      .scale-opt:not(.is-selected):hover .scale-opt__label {
+        color: var(--ink);
+      }
+    }
+
+    .scale-readout {
+      font-size: var(--step-body);
+      color: var(--ink);
+      font-weight: 500;
+      min-height: 1.55em;
+    }
+
+    .scale-readout.is-empty {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Mobile draft brief toggle */
+    .mobile-draft-toggle {
+      display: none;
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      background: var(--paper);
+      color: var(--paper-ink);
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+      font-size: var(--step-small);
+      border-left: 6px solid var(--accent);
+    }
+
+    /* Question panel (right 58% on desktop, first on phone) */
+    .question-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .question-heading {
+      font-family: var(--font-display);
+      font-size: var(--step-head);
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+      color: var(--ink);
+      max-width: 30ch;
+    }
+
+    .question-hint {
+      margin-top: 0.5rem;
+      font-size: var(--step-body);
+      color: var(--muted);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .options-list--states {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: var(--step-body);
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: background-color var(--t-hover) ease,
+                  color var(--t-hover) ease,
+                  transform var(--t-press) var(--ease-out);
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-btn__sub {
+      font-size: var(--step-small);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .option-btn[aria-pressed="true"] {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-left: 6px solid var(--accent);
+      padding-left: calc(1.25rem - 6px);
+      font-weight: 500;
+    }
+
+    .option-btn[aria-pressed="true"] .option-btn__sub {
+      color: var(--paper-muted);
+    }
+
+    .option-btn--unsure {
+      background: var(--bg);
+      color: var(--muted);
+      border-left: 6px solid var(--surface-alt);
+      padding-left: calc(1.25rem - 6px);
+    }
+
+    .option-btn--unsure[aria-pressed="true"] {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-left: 6px solid var(--accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .option-btn:not([aria-pressed="true"]):hover {
+        background: var(--surface-alt);
+      }
+      .option-btn--unsure:not([aria-pressed="true"]):hover {
+        background: var(--surface);
+        color: var(--ink);
+      }
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       VIEW 3: THE RESULT — FINISHED BRIEF
+       ============================================================ */
+    .result-hero {
+      padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .brief-meta-card {
+      background: var(--paper-surface);
+      padding: clamp(1.25rem, 2.2vw, 1.75rem);
+      border-left: 6px solid var(--accent);
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .brief-meta-dl {
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .brief-meta-row {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 0.75rem;
+      font-size: var(--step-small);
+    }
+
+    .brief-meta-row dt {
+      font-weight: 500;
+      color: var(--paper-muted);
+    }
+
+    .brief-meta-row dd {
+      margin: 0;
+      color: var(--paper-ink);
+    }
+
+    .result-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--board-gap);
+      margin-top: 1.25rem;
+    }
+
+    .result-summary-links {
+      margin-top: 1.75rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .summary-jump {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.9rem 1.15rem;
+      background: var(--paper-surface);
+      color: var(--paper-ink);
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .summary-jump--lead {
+      background: var(--paper-ink);
+      color: var(--paper);
+      border-left: 6px solid var(--accent);
+      padding-left: calc(1.15rem - 6px);
+    }
+
+    .summary-jump__note {
+      font-size: var(--step-small);
+      font-weight: 400;
+      color: var(--paper-muted);
+    }
+
+    .summary-jump--lead .summary-jump__note {
+      color: var(--muted);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .summary-jump:not(.summary-jump--lead):hover {
+        background: var(--paper-deep);
+      }
+      .summary-jump--lead:hover {
+        background: var(--surface-alt);
+      }
+    }
+
+    /* Lead field (#1 — largest feature spread on Graphite) */
+    .lead-field-section {
+      padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    .lead-field__left {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .field-plate {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface);
+      overflow: clip;
+    }
+
+    .field-plate--compact {
+      aspect-ratio: 16 / 9;
+      max-width: 360px;
+    }
+
+    .field-plate svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .why-box {
+      padding: 1.25rem 1.35rem;
+      background: var(--surface);
+      border-left: 6px solid var(--accent);
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .section-paper .why-box {
+      background: var(--paper-surface);
+    }
+
+    .why-box h4 {
+      font-size: var(--step-body);
+      font-weight: 500;
+    }
+
+    .why-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: var(--step-small);
+    }
+
+    .try-box {
+      padding: 1.25rem 1.35rem;
+      background: var(--paper);
+      color: var(--paper-ink);
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .section-paper .try-box {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .try-box h4 {
+      font-size: var(--step-body);
+      font-weight: 500;
+    }
+
+    .lead-field__right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .field-title-lead {
+      font-family: var(--font-display);
+      font-size: var(--step-head);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+    }
+
+    .field-title-secondary {
+      font-family: var(--font-display);
+      font-size: var(--step-head);
+      line-height: 0.96;
+    }
+
+    .field-detail-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .detail-block {
+      padding: 1.25rem;
+      background: var(--surface);
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+    }
+
+    .section-paper .detail-block {
+      background: var(--paper-surface);
+    }
+
+    .detail-block h4 {
+      font-size: var(--step-body);
+      font-weight: 500;
+    }
+
+    .quote-stack {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .practitioner-quote {
+      margin: 0;
+      padding: 1.25rem 1.4rem;
+      background: var(--surface);
+      border-left: 6px solid var(--accent);
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .section-paper .practitioner-quote {
+      background: var(--paper-surface);
+    }
+
+    .practitioner-quote p {
+      font-size: var(--step-lead);
+      line-height: 1.35;
+      max-width: 44ch;
+    }
+
+    .practitioner-quote footer {
+      font-size: var(--step-small);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      align-items: baseline;
+    }
+
+    .practitioner-slot {
+      padding: 1.25rem 1.4rem;
+      background: var(--surface);
+      border-left: 6px solid var(--muted);
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .section-paper .practitioner-slot {
+      background: var(--paper-surface);
+      border-left-color: var(--paper-muted);
+    }
+
+    .endorsement-note {
+      font-size: var(--step-small);
+      color: var(--muted);
+    }
+
+    .section-paper .endorsement-note {
+      color: var(--paper-muted);
+    }
+
+    /* Skills + Quiet future features paired together on Result */
+    .skills-later-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .skills-panel {
+      padding: 1.25rem 1.35rem;
+      background: var(--surface);
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .section-paper .skills-panel {
+      background: var(--paper-surface);
+    }
+
+    .skills-panel h4 {
+      font-size: var(--step-body);
+      font-weight: 500;
+    }
+
+    .skills-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .skill-row {
+      padding: 0.85rem 1rem;
+      background: var(--bg);
+      border-left: 6px solid var(--muted);
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .section-paper .skill-row {
+      background: var(--paper);
+    }
+
+    .skill-row--uses {
+      border-left-color: var(--accent);
+    }
+
+    .skill-row--practise {
+      border-left-color: var(--accent);
+    }
+
+    .skill-row--try {
+      border-left-color: var(--muted);
+    }
+
+    .skill-row--watch {
+      border-left-color: var(--paper-ink);
+    }
+
+    .section-dark .skill-row--watch {
+      border-left-color: var(--ink);
+    }
+
+    .skill-row__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      flex-wrap: wrap;
+    }
+
+    .skill-row__name {
+      font-size: var(--step-body);
+      font-weight: 500;
+    }
+
+    .skill-row__badge {
+      font-size: var(--step-small);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .skill-row--try .skill-row__badge {
+      color: var(--muted);
+    }
+
+    .section-paper .skill-row--try .skill-row__badge {
+      color: var(--paper-muted);
+    }
+
+    .skill-row--watch .skill-row__badge {
+      color: var(--ink);
+    }
+
+    .section-paper .skill-row--watch .skill-row__badge {
+      color: var(--paper-ink);
+    }
+
+    .skill-row__note {
+      font-size: var(--step-small);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .section-paper .skill-row__note {
+      color: var(--paper-muted);
+    }
+
+    /* Quiet future features strip (learning resources, coffee chats, practice sessions) */
+    .later-strip {
+      padding: 1.25rem 1.35rem;
+      background: var(--surface);
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .section-paper .later-strip {
+      background: var(--paper-surface);
+    }
+
+    .later-strip h4 {
+      font-size: var(--step-body);
+      font-weight: 500;
+    }
+
+    .later-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .later-list li {
+      font-size: var(--step-small);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .later-list strong {
+      font-weight: 500;
+    }
+
+    .later-status {
+      font-size: var(--step-small);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .section-paper .later-status {
+      color: var(--paper-muted);
+    }
+
+    /* Secondary fields (#2 and #3 on Cool Paper with alternating surface band) */
+    .secondary-field {
+      padding-block: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    .secondary-field--alt {
+      background: var(--paper-surface);
+    }
+
+    .secondary-field--alt .why-box,
+    .secondary-field--alt .detail-block,
+    .secondary-field--alt .practitioner-quote,
+    .secondary-field--alt .practitioner-slot,
+    .secondary-field--alt .skills-panel,
+    .secondary-field--alt .later-strip {
+      background: var(--paper);
+    }
+
+    .secondary-field--alt .skill-row {
+      background: var(--paper-surface);
+    }
+
+    /* Your Next Step section */
+    .nextstep-stat {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .nextstep-stat__num {
+      font-family: var(--font-display);
+      font-size: var(--step-display);
+      line-height: 0.88;
+      color: var(--accent);
+    }
+
+    .nextstep-blocks {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .nextstep-block {
+      padding: clamp(1.35rem, 2.2vw, 1.85rem);
+      background: var(--surface);
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .nextstep-block--first {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-left: 6px solid var(--accent);
+    }
+
+    .nextstep-block--first .muted {
+      color: var(--paper-muted);
+    }
+
+    .nextstep-block ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .nextstep-block li {
+      max-width: 58ch;
+    }
+
+    /* Amend your brief section */
+    .amend-live-note {
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      background: var(--paper-ink);
+      color: var(--paper);
+      border-left: 6px solid var(--accent);
+      font-size: var(--step-small);
+    }
+
+    .amend-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .amend-item {
+      background: var(--paper-surface);
+    }
+
+    .amend-trigger {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      display: grid;
+      grid-template-columns: 9rem 1fr auto;
+      gap: 0.75rem 1.25rem;
+      align-items: baseline;
+      color: var(--paper-ink);
+      transition: background-color var(--t-hover) ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .amend-trigger:hover {
+        background: var(--paper-deep);
+      }
+    }
+
+    .amend-trigger__q {
+      font-size: var(--step-small);
+      font-weight: 500;
+      color: var(--paper-muted);
+    }
+
+    .amend-trigger__a {
+      font-size: var(--step-body);
+      font-weight: 500;
+      color: var(--paper-ink);
+    }
+
+    .amend-trigger__action {
+      font-size: var(--step-small);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .amend-editor {
+      padding: 0.25rem 1.2rem 1.25rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .amend-editor--states {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .amend-choice {
+      min-height: 46px;
+      padding: 0.7rem 1rem;
+      background: var(--paper);
+      color: var(--paper-ink);
+      font-size: var(--step-small);
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .amend-choice[aria-pressed="true"] {
+      background: var(--paper-ink);
+      color: var(--paper);
+      border-left: 6px solid var(--accent);
+      padding-left: calc(1rem - 6px);
+      font-weight: 500;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .amend-choice:not([aria-pressed="true"]):hover {
+        background: var(--paper-deep);
+      }
+    }
+
+    .amend-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .amend-filter-btn {
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      background: var(--paper-surface);
+      color: var(--paper-ink);
+      font-size: var(--step-small);
+      font-weight: 500;
+    }
+
+    .amend-filter-btn[aria-pressed="true"] {
+      background: var(--paper-ink);
+      color: var(--paper);
+      border-left: 6px solid var(--accent);
+      padding-left: calc(1rem - 6px);
+    }
+
+    .amend-stmt-item {
+      padding: 1rem 1.15rem;
+      background: var(--paper-surface);
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .amend-stmt-text {
+      font-size: var(--step-body);
+      line-height: 1.4;
+      color: var(--paper-ink);
+      font-weight: 500;
+    }
+
+    .amend-scale-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .amend-scale-opt {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 54px;
+      padding: 0.55rem 0.35rem;
+      background: var(--paper);
+      color: var(--paper-ink);
+      cursor: pointer;
+      text-align: center;
+      font-size: var(--step-small);
+      line-height: 1.2;
+      transition: background-color var(--t-hover) ease;
+    }
+
+    .amend-scale-opt:has(input:focus-visible) {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .amend-scale-opt.is-selected,
+    .amend-scale-opt:has(input:checked) {
+      background: var(--paper-ink);
+      color: var(--paper);
+      font-weight: 600;
+    }
+
+    .amend-scale-opt__bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 5px;
+      background: transparent;
+    }
+
+    .amend-scale-opt.is-selected .amend-scale-opt__bar,
+    .amend-scale-opt:has(input:checked) .amend-scale-opt__bar {
+      background: var(--accent);
+    }
+
+    .amend-scale-opt__mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-muted);
+    }
+
+    .amend-scale-opt__mark--strong { width: 20px; height: 20px; }
+    .amend-scale-opt__mark--mid { width: 16px; height: 16px; }
+    .amend-scale-opt__mark--neutral { width: 12px; height: 12px; }
+
+    .amend-scale-opt__hole {
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+      background: var(--paper);
+    }
+
+    .amend-scale-opt.is-selected .amend-scale-opt__mark,
+    .amend-scale-opt:has(input:checked) .amend-scale-opt__mark {
+      background: var(--accent);
+    }
+
+    .amend-scale-opt.is-selected .amend-scale-opt__hole,
+    .amend-scale-opt:has(input:checked) .amend-scale-opt__hole {
+      display: none;
+    }
+
+    .amend-scale-opt__check {
+      display: none;
+      width: 12px;
+      height: 12px;
+    }
+
+    .amend-scale-opt.is-selected .amend-scale-opt__check,
+    .amend-scale-opt:has(input:checked) .amend-scale-opt__check {
+      display: block;
+    }
+
+    .amend-scale-opt__label {
+      font-size: 0.8125rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .amend-scale-opt:not(.is-selected):hover {
+        background: var(--paper-deep);
+      }
+      .amend-scale-opt:not(.is-selected):hover .amend-scale-opt__hole {
+        background: var(--paper-deep);
+      }
+    }
+
+    /* Quiet progressive disclosure drawers inside Result */
+    .field-more-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 46px;
+      padding: 0.6rem 1.1rem;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: var(--step-small);
+      font-weight: 500;
+      transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
+    }
+
+    .section-paper .field-more-btn {
+      background: var(--paper-surface);
+      color: var(--paper-ink);
+    }
+
+    .secondary-field--alt .field-more-btn {
+      background: var(--paper);
+    }
+
+    .field-more-btn[aria-expanded="true"] {
+      border-left: 6px solid var(--accent);
+      padding-left: calc(1.1rem - 6px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .field-more-btn:hover {
+        background: var(--surface-alt);
+      }
+      .section-paper .field-more-btn:hover {
+        background: var(--paper-deep);
+      }
+    }
+
+    .field-drawer {
+      display: grid;
+      gap: 1.35rem;
+      padding-top: 0.5rem;
+    }
+
+    .field-drawer[hidden] {
+      display: none;
+    }
+
+    .nextstep-lines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .nextstep-lines li {
+      padding: 1.05rem 1.25rem;
+      background: var(--surface);
+      color: var(--ink);
+      max-width: 58ch;
+      line-height: 1.5;
+    }
+
+    .nextstep-lines li:first-child {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-left: 6px solid var(--accent);
+      padding-left: calc(1.25rem - 6px);
+    }
+
+    .nextstep-more-wrap {
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .nextstep-more-wrap[hidden] {
+      display: none;
+    }
+
+    .statement-stage-only .question-heading {
+      display: none;
+    }
+
+    .form-progress-wrap--quiet {
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .draft-sheet--silent .draft-sheet__body {
+      padding: 1.25rem;
+    }
+
+    .draft-sheet--silent .docket-matrix {
+      margin-top: 0.75rem;
+    }
+
+    /* Disclaimer band */
+    .disclaimer-band {
+      padding-block: 1.75rem;
+      background: var(--paper-surface);
+      color: var(--paper-ink);
+    }
+
+    /* ============================================================
+       RESPONSIVE: TABLET (<= 960px) & PHONE (<= 720px, 390px first)
+       ============================================================ */
+    @media (max-width: 1120px) {
+      .spine-card:not(.is-open) {
+        flex: 0 0 42px;
+      }
+      .spine-trigger {
+        width: 42px;
+        min-width: 42px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .axis-grid,
+      .many-head-grid,
+      .showcase-grid,
+      .form-spread {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-nav {
+        grid-template-columns: 56px 1fr;
+      }
+
+      .hero-nav__links {
+        padding-inline: 1rem;
+      }
+
+      .intro-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field-detail-pair {
+        grid-template-columns: 1fr;
+      }
+
+      /* Form: pure focus on tablet/phone, quiet progress bar only */
+      .form-spread .question-panel {
+        order: -1;
+      }
+
+      .draft-sheet {
+        display: none;
+      }
+
+      /* Spines become stacked tonal blocks on tablet & phone */
+      .spines-deck {
+        flex-direction: column;
+        min-height: 0;
+        gap: 8px;
+      }
+
+      .spine-card:not(.is-open),
+      .spine-card.is-open {
+        flex: none;
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .spine-trigger {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        min-height: 58px;
+        padding: 1rem 1.25rem;
+      }
+
+      .spine-card.is-open .spine-trigger {
+        display: none;
+      }
+
+      .spine-trigger__label {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: var(--step-lead);
+      }
+
+      .spine-panel {
+        padding-top: 1.5rem;
+      }
+
+      .spine-panel__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-board {
+        min-height: auto;
+      }
+
+      .hero-nav {
+        grid-template-columns: 52px 1fr;
+      }
+
+      .hero-nav__mark {
+        width: 52px;
+        min-height: 52px;
+      }
+
+      .hero-nav__links {
+        justify-content: space-between;
+        padding-inline: 0.9rem;
+        gap: 0.75rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .tile--title {
+        min-height: 210px;
+      }
+
+      .tile--plate-desktop-first {
+        order: 4;
+        aspect-ratio: 16 / 10;
+      }
+
+      .tile--plate-phone-lead {
+        aspect-ratio: 4 / 3;
+      }
+
+      .tile--split {
+        grid-template-columns: 1fr;
+      }
+
+      .subtile {
+        min-height: 150px;
+      }
+
+      .intro-cols {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      /* Mobile Many-into-one: vertical SVG beside 3 stacked descriptions */
+      .many-svg--desktop {
+        display: none;
+      }
+
+      .many-svg--mobile {
+        display: block;
+      }
+
+      .many-mobile-layout {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 1.25rem;
+        align-items: stretch;
+      }
+
+      .many-diagram-wrap {
+        margin-bottom: 0;
+      }
+
+      .many-steps {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        align-content: space-between;
+      }
+
+      .showcase-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .showcase-actions .btn {
+        min-height: 58px;
+      }
+
+      .state-bar__inner {
+        grid-template-columns: auto 1fr;
+      }
+
+      .state-bar__mid {
+        justify-content: flex-end;
+        padding-inline: 0.75rem;
+      }
+
+      .state-bar__mid .hide-phone {
+        display: none;
+      }
+
+      .state-bar__extra {
+        grid-column: 1 / -1;
+      }
+
+      .state-bar__extra .btn {
+        width: 100%;
+      }
+
+      .options-list--states {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .amend-trigger {
+        grid-template-columns: 1fr auto;
+      }
+
+      .amend-trigger__q {
+        grid-column: 1 / -1;
+      }
+
+      .amend-editor--states {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .draft-clause {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+
+      .brief-meta-row {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+
+      .scale-grid {
+        gap: 6px;
+      }
+
+      .scale-opt {
+        min-height: 64px;
+        padding: 0.9rem 0.25rem 0.75rem;
+        gap: 0;
+      }
+
+      .scale-opt__label {
+        display: none;
+      }
+
+      .amend-scale-opt {
+        min-height: 50px;
+      }
+
+      .amend-scale-opt__label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+      .js .shutter {
+        clip-path: none;
+      }
+      .js .shutter svg {
+        transform: none;
+      }
+    }
+
+    /* Clean print stylesheet so the finished brief is genuinely worth keeping */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .top-ribbon,
+      .state-bar,
+      .result-hero__actions,
+      .result-summary-links,
+      #section-amend,
+      #section-result-all,
+      .site-footer .footer-cols {
+        display: none !important;
+      }
+      .section-dark,
+      .section-paper,
+      .detail-block,
+      .why-box,
+      .practitioner-quote,
+      .skills-panel,
+      .skill-row,
+      .later-strip,
+      .nextstep-block,
+      .brief-meta-card {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      .muted,
+      .endorsement-note,
+      .later-status,
+      .skill-row__note {
+        color: #444444 !important;
+      }
+      .axis-grid {
+        grid-template-columns: 35fr 65fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="top-ribbon" aria-hidden="true"></div>
+
+  <!-- Shared compact bar visible in Form and Result views -->
+  <header id="state-bar" class="state-bar" hidden>
+    <div class="state-bar__inner">
+      <button type="button" class="brand-tile" data-nav="landing" aria-label="First Brief">
+        <span class="brand-tile__mark">FB</span>
+        <span>First Brief</span>
+      </button>
+      <div class="state-bar__mid">
+        <nav class="state-bar__links" aria-label="Brief navigation">
+          <button type="button" class="nav-link" id="bar-link-ten" hidden>All ten fields</button>
+          <button type="button" class="nav-link" id="bar-link-amend" hidden>Change an answer</button>
+        </nav>
+      </div>
+      <div class="state-bar__extra">
+        <button type="button" class="btn btn--accent" id="bar-primary-btn">Start</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================================================
+         STATE 1: LANDING (MINIMAL TWO-BY-TWO BOARD)
+         ============================================================ -->
+    <div id="view-landing">
+      <section class="hero-board" aria-labelledby="landing-h1">
+        <header class="hero-nav">
+          <span class="hero-nav__mark" aria-hidden="true">FB</span>
+          <div class="hero-nav__links">
+            <span class="hero-nav__name">First Brief</span>
+            <button type="button" class="nav-link" id="landing-ten-toggle" aria-expanded="false" aria-controls="all-fields-landing">All ten fields</button>
+          </div>
+        </header>
+
+        <div class="hero-grid">
+          <!-- Top-left: Paper tile with display H1 -->
+          <div class="tile tile--title">
+            <h1 id="landing-h1" class="display-title" data-hero-rise style="--d: 40ms">Australian<br>law</h1>
+          </div>
+
+          <!-- Top-right: Graphic Plate A (Daily Court List architectural drawing) -->
+          <div class="tile tile--plate tile--plate-desktop-first shutter" aria-hidden="true">
+            <svg viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <rect width="720" height="420" fill="#222427"/>
+              <rect x="44" y="34" width="632" height="352" fill="#eff0f1"/>
+              <rect x="44" y="34" width="632" height="10" fill="#18191b"/>
+              <rect x="76" y="72" width="150" height="22" fill="#18191b"/>
+              <rect x="76" y="106" width="96" height="10" fill="#50545c"/>
+              <rect x="76" y="152" width="150" height="44" fill="#e2e5e9"/>
+              <rect x="76" y="152" width="8" height="44" fill="#ff4a1f"/>
+              <rect x="98" y="166" width="84" height="12" fill="#18191b"/>
+              <rect x="76" y="212" width="150" height="44" fill="#e2e5e9"/>
+              <rect x="98" y="226" width="102" height="12" fill="#50545c"/>
+              <rect x="76" y="272" width="150" height="44" fill="#e2e5e9"/>
+              <rect x="98" y="286" width="76" height="12" fill="#50545c"/>
+              <rect x="76" y="332" width="150" height="30" fill="#18191b"/>
+              <rect x="276" y="72" width="248" height="22" fill="#18191b"/>
+              <rect x="546" y="72" width="96" height="22" fill="#ff4a1f"/>
+              <rect x="276" y="106" width="190" height="10" fill="#50545c"/>
+              <rect x="276" y="152" width="366" height="44" fill="#18191b"/>
+              <rect x="296" y="168" width="210" height="12" fill="#eff0f1"/>
+              <rect x="544" y="168" width="78" height="12" fill="#ff4a1f"/>
+              <rect x="276" y="212" width="366" height="44" fill="#e2e5e9"/>
+              <rect x="296" y="228" width="268" height="12" fill="#18191b"/>
+              <rect x="276" y="272" width="366" height="44" fill="#e2e5e9"/>
+              <rect x="296" y="288" width="196" height="12" fill="#18191b"/>
+              <rect x="276" y="332" width="144" height="30" fill="#d5d9df"/>
+              <rect x="436" y="332" width="206" height="30" fill="#d5d9df"/>
+            </svg>
+          </div>
+
+          <!-- Bottom-left: Graphic Plate B (Folded Solicitor's Brief bound in orange tape) -->
+          <div class="tile tile--plate tile--plate-phone-lead shutter" aria-hidden="true">
+            <svg viewBox="0 0 720 380" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <rect width="720" height="380" fill="#222427"/>
+              <rect x="116" y="42" width="516" height="306" fill="#d5d9df"/>
+              <rect x="96" y="30" width="516" height="306" fill="#eff0f1"/>
+              <rect x="96" y="30" width="188" height="306" fill="#e2e5e9"/>
+              <rect x="128" y="76" width="110" height="14" fill="#18191b"/>
+              <rect x="128" y="104" width="84" height="10" fill="#50545c"/>
+              <rect x="128" y="246" width="124" height="12" fill="#18191b"/>
+              <rect x="128" y="272" width="96" height="10" fill="#50545c"/>
+              <rect x="330" y="76" width="218" height="20" fill="#18191b"/>
+              <rect x="330" y="114" width="174" height="12" fill="#50545c"/>
+              <rect x="330" y="138" width="234" height="12" fill="#50545c"/>
+              <rect x="330" y="240" width="224" height="14" fill="#18191b"/>
+              <rect x="330" y="266" width="160" height="12" fill="#50545c"/>
+              <rect x="96" y="176" width="516" height="22" fill="#ff4a1f"/>
+              <rect x="278" y="30" width="22" height="306" fill="#ff4a1f"/>
+              <rect x="272" y="170" width="34" height="34" fill="#18191b"/>
+            </svg>
+          </div>
+
+          <!-- Bottom-right: Split dark tile (sentence + privacy) + accent action tile (one button) -->
+          <div class="tile tile--split">
+            <div class="subtile subtile--dark" data-hero-rise style="--d: 260ms">
+              <p class="subtile__statement">Answer 26 statements in about three minutes to find three legal fields worth exploring.</p>
+              <p class="subtile__meta">Nothing is saved or sent.</p>
+            </div>
+            <button type="button" class="subtile subtile--accent subtile--cta" data-start-form data-hero-rise style="--d: 340ms">
+              <span class="subtile--cta__label">Start the form</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALL TEN FIELDS ON LANDING (HIDDEN UNTIL TAPPED) -->
+      <section id="all-fields-landing" class="section-dark section-pad" hidden aria-labelledby="landing-fields-heading">
+        <div class="wrap">
+          <div class="axis-grid spines-header">
+            <h2 id="landing-fields-heading" class="section-head">All ten fields</h2>
+            <p class="small-copy muted">Quotations are public statements by people who do not endorse this site.</p>
+          </div>
+
+          <div id="landing-spines" class="spines-deck" aria-label="Ten areas of Australian law"></div>
+
+          <div class="spines-controls">
+            <div class="spines-nav">
+              <button type="button" class="btn btn--surface" data-spine-prev="landing">Previous</button>
+              <button type="button" class="btn btn--surface" data-spine-next="landing">Next</button>
+              <button type="button" class="btn btn--accent" data-start-form>Start the form</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         STATE 2: THE FORM (QUIET PROGRESS + STATEMENT + FIVE ANSWERS + BACK)
+         ============================================================ -->
+    <section id="view-form" class="section-dark form-workspace" hidden aria-label="Interest form">
+      <div class="wrap">
+        <div class="form-progress-wrap form-progress-wrap--quiet">
+          <div class="form-progress-meta">
+            <button type="button" class="btn btn--surface" id="form-back-btn">Back</button>
+          </div>
+          <div class="form-progress-track" role="progressbar" id="form-progress-bar" aria-valuemin="1" aria-valuemax="29" aria-valuenow="1" aria-label="Progress">
+            <div id="form-progress-fill" class="form-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="form-spread">
+          <!-- Left 42%: Silent visual brief markup on desktop -->
+          <aside class="draft-sheet draft-sheet--silent" aria-label="Progress sheet">
+            <div class="draft-sheet__ribbon" aria-hidden="true"></div>
+            <div class="draft-sheet__body">
+              <ol class="draft-clauses" id="draft-clauses"></ol>
+              <div class="docket-matrix" id="docket-matrix" role="group" aria-label="Answered statements"></div>
+            </div>
+          </aside>
+
+          <!-- Right 58%: Active question or statement -->
+          <div class="question-panel" id="question-panel">
+            <h2 id="form-question-heading" class="question-heading" tabindex="-1">Where are you now?</h2>
+            <div id="form-options"></div>
+            <div class="question-actions">
+              <button type="button" class="btn btn--accent" id="form-next-btn" hidden>Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STATE 3: THE RESULT (FINISHED BRIEF)
+         ============================================================ -->
+    <div id="view-result" hidden>
+      <!-- Result Header on Cool Paper -->
+      <section class="section-paper result-hero" aria-labelledby="result-heading">
+        <div class="wrap">
+          <div class="axis-grid">
+            <div class="result-hero__actions" style="margin-top: 0; align-content: start;">
+              <button type="button" class="btn btn--ink" id="result-amend-toggle" aria-expanded="false" aria-controls="section-amend">Change an answer</button>
+              <button type="button" class="btn btn--paper-surface" id="result-all-toggle" aria-expanded="false" aria-controls="section-result-all">All ten fields</button>
+              <button type="button" class="btn btn--paper-surface" id="result-print-btn">Print</button>
+              <button type="button" class="btn btn--paper-surface" id="result-restart-btn">Start over</button>
+            </div>
+
+            <div>
+              <h2 id="result-heading" class="section-head" tabindex="-1">Three fields worth exploring</h2>
+              <p id="result-intro" class="lead-copy" style="margin-top: 0.9rem;"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lead Field (#1, largest feature spread on Graphite) -->
+      <section id="result-field-1" class="section-dark lead-field-section" aria-labelledby="lead-field-heading">
+        <div class="wrap" id="result-field-1-content"></div>
+      </section>
+
+      <!-- Fields #2 and #3 on Cool Paper -->
+      <section id="result-field-2" class="section-paper secondary-field" aria-labelledby="second-field-heading">
+        <div class="wrap" id="result-field-2-content"></div>
+      </section>
+
+      <section id="result-field-3" class="section-paper secondary-field secondary-field--alt" aria-labelledby="third-field-heading">
+        <div class="wrap" id="result-field-3-content"></div>
+      </section>
+
+      <!-- Next Step (Graphite field — max 3 short lines visible, rest behind one tap) -->
+      <section id="section-nextstep" class="section-dark section-pad" aria-labelledby="nextstep-heading">
+        <div class="wrap">
+          <div class="axis-grid">
+            <div>
+              <h2 id="nextstep-heading" class="section-head">Next step</h2>
+              <div style="margin-top: 1.5rem;">
+                <button type="button" class="field-more-btn" id="nextstep-more-toggle" aria-expanded="false" aria-controls="nextstep-more-panel">More on this path</button>
+              </div>
+            </div>
+            <div>
+              <ul id="nextstep-lines" class="nextstep-lines"></ul>
+              <div id="nextstep-more-panel" class="nextstep-more-wrap" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Change an answer (Cool Paper field, behind tap) -->
+      <section id="section-amend" class="section-paper section-pad" hidden aria-labelledby="amend-heading">
+        <div class="wrap">
+          <div class="axis-grid">
+            <div>
+              <h2 id="amend-heading" class="section-head">Change an answer</h2>
+              <div id="amend-live-note" class="amend-live-note" role="status" aria-live="polite" hidden></div>
+              <div style="margin-top: 1.25rem;">
+                <a class="btn btn--ink" href="#result-field-1">Back to top three</a>
+              </div>
+            </div>
+            <div id="amend-list" class="amend-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- All Ten Fields Spine Deck (Graphite field, behind tap) -->
+      <section id="section-result-all" class="section-dark section-pad" hidden aria-labelledby="result-all-heading">
+        <div class="wrap">
+          <div class="axis-grid spines-header">
+            <h2 id="result-all-heading" class="section-head">All ten fields</h2>
+          </div>
+          <div id="result-spines" class="spines-deck" aria-label="All ten areas of Australian law"></div>
+          <div class="spines-controls">
+            <div class="spines-nav">
+              <button type="button" class="btn btn--surface" data-spine-prev="result">Previous</button>
+              <button type="button" class="btn btn--surface" data-spine-next="result">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer on Result: Wordmark + required single legal line -->
+      <footer class="site-footer">
+        <div class="wrap">
+          <svg class="footer-wordmark" viewBox="0 0 1200 175" role="img" aria-label="First Brief">
+            <text x="0" y="152" fill="#18191b" font-family="Imbue, 'Bodoni 72 Condensed', 'Bodoni MT Condensed', Didot, Georgia, serif" font-size="188" letter-spacing="8" textLength="1200" lengthAdjust="spacingAndGlyphs">FIRST BRIEF</text>
+          </svg>
+          <div class="footer-legal">
+            <span>Career information, not legal advice. A short form cannot decide your career.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ============================================================
+       DATA: EXACT FIELD ORDER, SCORING RULES, QUOTATIONS & FACTS
+       ============================================================ */
+    const FIELD_ORDER = [
+      'crime',
+      'family',
+      'community',
+      'commercial',
+      'inhouse',
+      'bar',
+      'lawmaking',
+      'environment',
+      'workplace',
+      'tech'
+    ];
+
+    const FIELDS = {
+      crime: {
+        id: 'crime',
+        name: 'Criminal law',
+        spine: 'Criminal law',
+        summary: 'You meet people on a hard day, acting for the defence or prosecution.',
+        day: 'You attend court in the morning, read police material and statements, and visit a client in custody.',
+        hardPart: 'The facts are heavy, and clients are not always glad to see you.',
+        tryThisWeek: 'Sit in the public gallery of your local court for a morning.',
+        quotes: [
+          {
+            text: 'In an appeal you are hunting for a mistake. Your attention to detail has to be switched on.',
+            by: 'Hayley Dean, solicitor, Legal Aid NSW, 2014',
+            sourceLabel: 'Law Society Journal',
+            url: 'https://lsj.com.au/articles/a-day-in-the-life-of-hayley-dean/'
+          }
+        ]
+      },
+      family: {
+        id: 'family',
+        name: 'Family law',
+        spine: 'Family law',
+        summary: 'You work on separation, children, and property.',
+        day: 'You attend a mediation, speak with a worried client, and prepare documents for court.',
+        hardPart: 'You carry other people\'s sadness and must leave it at work.',
+        tryThisWeek: 'Look up what family dispute resolution is, and why most people try it before court.',
+        quotes: [
+          {
+            text: 'In between these appearances, I see or speak to clients, draft documents and letters of advice, review disclosure, and liaise with solicitors acting for the other party.',
+            by: 'Jo Bragg, solicitor, regional Tasmania, 2021',
+            sourceLabel: 'The College of Law',
+            url: 'https://www.collaw.edu.au/news/2021/02/03/how-to-break-into-family-law-with-jo-bragg'
+          },
+          {
+            text: 'learn to switch off and learn not to take those problems home',
+            by: 'Lorelle Longbottom, family lawyer, 2025',
+            sourceLabel: 'Law Society Journal',
+            url: 'https://lsj.com.au/?p=28982'
+          }
+        ]
+      },
+      community: {
+        id: 'community',
+        name: 'Community legal centres',
+        spine: 'Community legal',
+        summary: 'You give free legal help on debt, housing, violence, and work.',
+        day: 'You run advice sessions, talk to social workers, and write a submission to change a bad rule.',
+        hardPart: 'More people need help than the centre can take.',
+        tryThisWeek: 'Find the community legal centre nearest to you and read what it does.',
+        quotes: [
+          {
+            text: 'Turning people away due to resource constraints is one of the most challenging aspects of this work.',
+            by: 'Claudia Robinson, solicitor, Financial Rights Legal Centre, 2026',
+            sourceLabel: 'Law Society Journal',
+            url: 'https://lsj.com.au/articles/finding-a-rich-and-diverse-career-in-a-community-legal-centre/'
+          }
+        ]
+      },
+      commercial: {
+        id: 'commercial',
+        name: 'Commercial and corporate law',
+        spine: 'Commercial law',
+        summary: 'You handle deals, companies, and contracts, usually in a firm.',
+        day: 'You check company documents before a sale, draft contracts, and join a call where three teams settle one clause.',
+        hardPart: 'A closing deal brings long hours, and junior work starts with small tasks.',
+        tryThisWeek: 'Read a news story on a takeover and list who needed a lawyer.',
+        sampleSlot: "A commercial lawyer's words will go here",
+        quotes: []
+      },
+      inhouse: {
+        id: 'inhouse',
+        name: 'In-house lawyer',
+        spine: 'In-house lawyer',
+        summary: 'You advise the one company or organisation that employs you.',
+        day: 'You review a contract, check a lease, join a board meeting, and answer questions all day.',
+        hardPart: 'Everything is urgent to someone.',
+        tryThisWeek: 'Choose a brand you like and list five things its lawyer might check this week.',
+        quotes: [
+          {
+            text: 'The flow of emails is relentless and requires constant attention.',
+            by: 'Justin Coss, group legal counsel, AUB Group, 2016',
+            sourceLabel: 'ACC Docket',
+            url: 'https://docket.acc.com/node/2116'
+          }
+        ]
+      },
+      bar: {
+        id: 'bar',
+        name: 'Barrister',
+        spine: 'Barrister',
+        summary: 'You are the specialist advocate a solicitor briefs to argue in court.',
+        day: 'You read the brief, plan questions for witnesses, and stand up before a judge.',
+        hardPart: 'You work for yourself, and months of preparation can rest on one hour.',
+        tryThisWeek: 'Join a mock trial or moot, or watch a hearing online.',
+        quotes: [
+          {
+            text: "you're not doing your job if you don't feel nervous when you stand up at the bar table.",
+            by: 'Dr Matthew Collins AM QC, barrister, 2021',
+            sourceLabel: 'Supreme Court of Victoria',
+            url: 'https://www.supremecourt.vic.gov.au/sites/default/files/2021-05/Episode%201%20-%20Bar%20Table%20-%20transcript_0.pdf'
+          }
+        ]
+      },
+      lawmaking: {
+        id: 'lawmaking',
+        name: 'Making the law',
+        spine: 'Making the law',
+        summary: 'You draft laws and policy inside government and parliament.',
+        day: 'You ask what a new law must achieve, write it, and write it again.',
+        hardPart: 'You write many drafts on tight deadlines, and nobody outside knows your name.',
+        tryThisWeek: 'Open one Act on legislation.gov.au and rewrite one section in plain words.',
+        quotes: [
+          {
+            text: 'The average number of drafts is about 15—sometimes you could get it done in two. The most we’ve done is 60',
+            by: "Annette O'Callaghan, NSW Parliamentary Counsel, 2026",
+            sourceLabel: 'Law Society Journal',
+            url: 'https://lsj.com.au/articles/keepers-of-the-book-the-people-who-draft-legislation-in-nsw/'
+          }
+        ]
+      },
+      environment: {
+        id: 'environment',
+        name: 'Environment and planning',
+        spine: 'Environment',
+        summary: 'You advise on what may be built, dug, or protected.',
+        day: 'You read maps and reports, visit a site, and attend a council or community meeting.',
+        hardPart: 'Both sides may have a fair point, and matters run for years.',
+        tryThisWeek: 'Find one development notice near you and read who objected.',
+        quotes: [
+          {
+            text: "it's also very much about people having a say about projects and issues that affect them.",
+            by: 'Emily Johnstone, partner, Allens (page undated)',
+            sourceLabel: 'Allens',
+            url: 'https://www.allens.com.au/people/this-is-allens/emily-johnstone/'
+          }
+        ]
+      },
+      workplace: {
+        id: 'workplace',
+        name: 'Work and employment',
+        spine: 'Workplace law',
+        summary: 'You handle pay, dismissal, discrimination, and safety for workers or employers.',
+        day: 'You check hours against an award, write a letter of demand, and run a settlement talk.',
+        hardPart: 'You help one person while the same thing happens to ten more.',
+        tryThisWeek: 'Find the award that covers a job you or a friend has had.',
+        quotes: [
+          {
+            text: 'in the time we help one client, ten more people come to us for help',
+            by: 'Seri Feldman-Gubbay, employment solicitor, Redfern Legal Centre, 2023',
+            sourceLabel: 'Law Society Journal',
+            url: 'https://lsj.com.au/articles/up-against-the-immovable-beast-story-of-a-young-employment-lawyer/'
+          }
+        ]
+      },
+      tech: {
+        id: 'tech',
+        name: 'Technology and privacy',
+        spine: 'Tech and privacy',
+        summary: 'You advise on data, software, AI, and who owns an idea.',
+        day: 'You check how an app uses data, draft a software contract, and advise on a six-month-old rule.',
+        hardPart: 'The law trails the technology, so answers are rarely certain.',
+        tryThisWeek: 'Read the privacy policy of an app you use and find one thing that surprises you.',
+        sampleSlot: "A technology lawyer's words will go here",
+        quotes: []
+      }
+    };
+
+    /* Exact scoring data from scoring.json */
+    const SCORING = {
+      scale: {
+        'Strongly disagree': -2,
+        'Disagree': -1,
+        'Not sure': 0,
+        'Agree': 1,
+        'Strongly agree': 2
+      },
+      interestWeight: 0.5,
+      fields: [
+        'crime',
+        'family',
+        'community',
+        'commercial',
+        'inhouse',
+        'bar',
+        'lawmaking',
+        'environment',
+        'workplace',
+        'tech'
+      ],
+      skills: {
+        read: 'Read closely and spot what matters',
+        write: 'Write so clearly that nobody can misread it',
+        speak: 'Speak up and argue a point',
+        listen: 'Listen until people tell you the real problem',
+        negotiate: 'Find a middle that both sides can accept',
+        organise: 'Keep many jobs and deadlines moving',
+        systems: 'Work out how a business, a machine or a river works',
+        steady: 'Stay steady when things are tense or sad'
+      },
+      profiles: {
+        crime: { read: 3, write: 1, speak: 3, listen: 2, negotiate: 1, organise: 2, systems: 0, steady: 3 },
+        family: { read: 1, write: 2, speak: 1, listen: 3, negotiate: 3, organise: 1, systems: 1, steady: 3 },
+        community: { read: 1, write: 2, speak: 1, listen: 3, negotiate: 1, organise: 3, systems: 0, steady: 2 },
+        commercial: { read: 2, write: 3, speak: 0, listen: 1, negotiate: 3, organise: 3, systems: 2, steady: 1 },
+        inhouse: { read: 1, write: 2, speak: 1, listen: 2, negotiate: 2, organise: 3, systems: 3, steady: 1 },
+        bar: { read: 3, write: 2, speak: 3, listen: 1, negotiate: 1, organise: 1, systems: 1, steady: 2 },
+        lawmaking: { read: 3, write: 3, speak: 0, listen: 2, negotiate: 1, organise: 2, systems: 2, steady: 1 },
+        environment: { read: 2, write: 1, speak: 2, listen: 2, negotiate: 2, organise: 2, systems: 3, steady: 0 },
+        workplace: { read: 2, write: 1, speak: 2, listen: 2, negotiate: 3, organise: 1, systems: 1, steady: 2 },
+        tech: { read: 2, write: 3, speak: 1, listen: 1, negotiate: 1, organise: 1, systems: 3, steady: 1 }
+      },
+      /* All 26 statements verbatim from scoring.json, mixed so no two adjacent statements share a kind or mirror the same skill/field */
+      statements: [
+        { id: 'interest_crime', kind: 'interest', for: 'crime', text: 'I would like to find out what really happened before someone was arrested.', key: 1 },
+        { id: 'like_systems', kind: 'like', for: 'systems', text: 'I enjoy working out how a machine, a business or a game really works.', key: 1 },
+        { id: 'interest_family', kind: 'interest', for: 'family', text: 'I would like to help a family work out what happens after a separation.', key: 1 },
+        { id: 'done_read', kind: 'done', for: 'read', text: 'In the past year I read something long and difficult to the end because I wanted to.', key: 1 },
+        { id: 'like_speak', kind: 'like', for: 'speak', text: 'I would rather stay quiet than argue my point in front of a group.', key: -1 },
+        { id: 'interest_commercial', kind: 'interest', for: 'commercial', text: 'I would like to be in the room when one company buys another.', key: 1 },
+        { id: 'done_listen', kind: 'done', for: 'listen', text: 'In the past year someone came to me to talk about a problem.', key: 1 },
+        { id: 'like_write', kind: 'like', for: 'write', text: 'I enjoy rewriting a sentence until nobody can misread it.', key: 1 },
+        { id: 'interest_community', kind: 'interest', for: 'community', text: 'I would like to help someone who cannot afford a lawyer keep their home.', key: 1 },
+        { id: 'done_organise', kind: 'done', for: 'organise', text: 'In the past year I kept a project, a team or an event on schedule.', key: 1 },
+        { id: 'like_steady', kind: 'like', for: 'steady', text: 'I want to avoid work where people are upset.', key: -1 },
+        { id: 'interest_environment', kind: 'interest', for: 'environment', text: 'I would like to help decide whether a mine or a wind farm goes ahead.', key: 1 },
+        { id: 'done_speak', kind: 'done', for: 'speak', text: 'In the past year I spoke up in front of a group when people disagreed with me.', key: 1 },
+        { id: 'like_negotiate', kind: 'like', for: 'negotiate', text: 'When two friends disagree, I would rather leave them to it.', key: -1 },
+        { id: 'interest_tech', kind: 'interest', for: 'tech', text: "I would like to decide what an app may do with people's data.", key: 1 },
+        { id: 'done_steady', kind: 'done', for: 'steady', text: 'In the past year I stayed calm and helped when someone was very upset.', key: 1 },
+        { id: 'like_read', kind: 'like', for: 'read', text: 'I enjoy finding the one detail in a long text that everyone else missed.', key: 1 },
+        { id: 'interest_bar', kind: 'interest', for: 'bar', text: 'I would like to stand up in court and argue a case.', key: 1 },
+        { id: 'done_systems', kind: 'done', for: 'systems', text: 'In the past year I taught myself how something complicated works.', key: 1 },
+        { id: 'like_organise', kind: 'like', for: 'organise', text: 'Having many small deadlines at once wears me out.', key: -1 },
+        { id: 'interest_workplace', kind: 'interest', for: 'workplace', text: 'I would like to get unpaid wages back for a worker.', key: 1 },
+        { id: 'done_write', kind: 'done', for: 'write', text: 'In the past year I rewrote a piece of work several times to make it clearer.', key: 1 },
+        { id: 'like_listen', kind: 'like', for: 'listen', text: 'I enjoy hearing someone talk through a problem, even when it takes a while.', key: 1 },
+        { id: 'interest_inhouse', kind: 'interest', for: 'inhouse', text: 'I would like to be the lawyer a whole company turns to.', key: 1 },
+        { id: 'done_negotiate', kind: 'done', for: 'negotiate', text: 'In the past year I helped two people settle a disagreement.', key: 1 },
+        { id: 'interest_lawmaking', kind: 'interest', for: 'lawmaking', text: 'I would like to write a law that everyone in the state has to follow.', key: 1 }
+      ]
+    };
+
+    const SKILL_ORDER = Object.keys(SCORING.skills);
+
+    const SCALE_OPTIONS = [
+      { value: -2, label: 'Strongly disagree', size: 'strong' },
+      { value: -1, label: 'Disagree', size: 'mid' },
+      { value: 0, label: 'Not sure', size: 'neutral' },
+      { value: 1, label: 'Agree', size: 'mid' },
+      { value: 2, label: 'Strongly agree', size: 'strong' }
+    ];
+
+    const CONTEXT_QUESTIONS = {
+      stage: {
+        id: 'stage',
+        shortLabel: 'Stage',
+        title: 'Where are you now?',
+        type: 'choice',
+        options: [
+          { id: 'highschool', label: 'At high school', short: 'High school' },
+          { id: 'uni', label: 'Studying law', short: 'Studying law' },
+          { id: 'postgrad', label: 'Thinking about a law degree after another one', short: 'After another degree' }
+        ]
+      },
+      state: {
+        id: 'state',
+        shortLabel: 'State',
+        title: 'Which state or territory?',
+        type: 'choice',
+        isStates: true,
+        options: [
+          { id: 'NSW', label: 'NSW', sub: 'New South Wales', short: 'NSW' },
+          { id: 'Vic', label: 'Vic', sub: 'Victoria', short: 'Vic' },
+          { id: 'Qld', label: 'Qld', sub: 'Queensland', short: 'Qld' },
+          { id: 'WA', label: 'WA', sub: 'Western Australia', short: 'WA' },
+          { id: 'SA', label: 'SA', sub: 'South Australia', short: 'SA' },
+          { id: 'Tas', label: 'Tas', sub: 'Tasmania', short: 'Tas' },
+          { id: 'ACT', label: 'ACT', sub: 'Australian Capital Territory', short: 'ACT' },
+          { id: 'NT', label: 'NT', sub: 'Northern Territory', short: 'NT' }
+        ]
+      },
+      helpFirst: {
+        id: 'helpFirst',
+        shortLabel: 'First help',
+        title: 'What would help most right now?',
+        type: 'choice',
+        options: [
+          { id: 'reality', label: 'To know what the work is really like', short: 'What the work is like' },
+          { id: 'pathway', label: 'To know how to get there', short: 'How to get there' },
+          { id: 'talk', label: 'To talk to someone who does it', short: 'Talk to someone' }
+        ]
+      }
+    };
+
+    const STEPS = [
+      CONTEXT_QUESTIONS.stage,
+      CONTEXT_QUESTIONS.state,
+      ...SCORING.statements.map((st, idx) => ({
+        id: st.id,
+        type: 'statement',
+        statementIndex: idx,
+        statement: st
+      })),
+      CONTEXT_QUESTIONS.helpFirst
+    ];
+
+    /* ============================================================
+       APP STATE (in-memory only, zero network requests)
+       ============================================================ */
+    const state = {
+      view: 'landing',
+      step: 0,
+      answers: {
+        statements: {}
+      },
+      openDrawers: {},
+      nextStepOpen: false,
+      amendSectionOpen: false,
+      allFieldsOpen: false,
+      landingFieldsOpen: false,
+      landingOpenSpine: 'crime',
+      resultOpenSpine: 'crime',
+      amendOpenId: null,
+      amendFilter: 'top',
+      lastTopThree: []
+    };
+
+    function getScaleLabel(val) {
+      const found = SCALE_OPTIONS.find((o) => o.value === val);
+      return found ? found.label : 'Not answered';
+    }
+
+    function getContextOption(questionId, optionId) {
+      const q = CONTEXT_QUESTIONS[questionId];
+      if (!q) return null;
+      return q.options.find((o) => o.id === optionId) || null;
+    }
+
+    function getTopThreeSkills(fieldId) {
+      const prof = SCORING.profiles[fieldId];
+      return [...SKILL_ORDER]
+        .sort((a, b) => {
+          if (prof[b] !== prof[a]) return prof[b] - prof[a];
+          return SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b);
+        })
+        .slice(0, 3);
+    }
+
+    function classifySkill(likeVal, doneVal) {
+      if (likeVal >= 1 && doneVal >= 1) {
+        return {
+          cls: 'skill-row--uses',
+          badge: 'Already uses this',
+          note: 'You like this and used it in the past year.'
+        };
+      }
+      if (likeVal >= 1) {
+        return {
+          cls: 'skill-row--practise',
+          badge: 'Good to practise next',
+          note: 'You would enjoy this, so practise it next.'
+        };
+      }
+      if (likeVal === 0) {
+        return {
+          cls: 'skill-row--try',
+          badge: 'Worth trying once',
+          note: 'Try this once to see if it suits you.'
+        };
+      }
+      return {
+        cls: 'skill-row--watch',
+        badge: 'Better to know now',
+        note: 'This field leans on this skill. Ask someone who does the job about it.'
+      };
+    }
+
+    /* ============================================================
+       SCORING ENGINE (exact scoring.json formula)
+       ============================================================ */
+    function computeResults(answers) {
+      const stmtAnswers = answers.statements || {};
+      const interest = {};
+      const like = {};
+      const done = {};
+      const stmtByKindAndFor = { interest: {}, like: {}, done: {} };
+
+      const eighteenRaw = [];
+      for (const st of SCORING.statements) {
+        const raw = typeof stmtAnswers[st.id] === 'number' ? stmtAnswers[st.id] : 0;
+        const keyed = raw * st.key;
+        stmtByKindAndFor[st.kind][st.for] = { st, raw, keyed };
+        if (st.kind === 'interest') {
+          interest[st.for] = keyed;
+          eighteenRaw.push(raw);
+        } else if (st.kind === 'like') {
+          like[st.for] = keyed;
+          eighteenRaw.push(raw);
+        } else if (st.kind === 'done') {
+          // "done" statements never change the ranking
+          done[st.for] = keyed;
+        }
+      }
+
+      const allSameButton = eighteenRaw.length === 18 && new Set(eighteenRaw).size === 1;
+      const scores = {};
+      const reasons = {};
+
+      for (const f of SCORING.fields) {
+        const prof = SCORING.profiles[f];
+        const avg = SKILL_ORDER.reduce((sum, s) => sum + prof[s], 0) / SKILL_ORDER.length;
+
+        let absLeanSum = 0;
+        let weightedLikeSum = 0;
+        const positivePushes = [];
+        const avoidPushes = [];
+
+        for (const s of SKILL_ORDER) {
+          const lean = prof[s] - avg;
+          absLeanSum += Math.abs(lean);
+          weightedLikeSum += (lean * like[s]) / 2;
+        }
+
+        const skillFit = absLeanSum > 0 ? weightedLikeSum / absLeanSum : 0;
+        const interestPart = SCORING.interestWeight * (interest[f] / 2);
+        const skillPart = (1 - SCORING.interestWeight) * skillFit;
+        scores[f] = interestPart + skillPart;
+
+        // Collect statements that pushed this field up
+        const intEntry = stmtByKindAndFor.interest[f];
+        if (intEntry && intEntry.keyed > 0) {
+          positivePushes.push({
+            text: intEntry.st.text,
+            verb: intEntry.raw < 0 ? 'Disagreed with' : 'Agreed with',
+            weight: interestPart
+          });
+        }
+
+        for (const s of SKILL_ORDER) {
+          const lean = prof[s] - avg;
+          const likeEntry = stmtByKindAndFor.like[s];
+          if (!likeEntry || absLeanSum === 0) continue;
+          const contrib = (1 - SCORING.interestWeight) * ((lean * likeEntry.keyed) / 2) / absLeanSum;
+          if (lean > 0 && likeEntry.keyed > 0) {
+            positivePushes.push({
+              text: likeEntry.st.text,
+              // Turned-around statement (key: -1) with keyed > 0 has raw < 0 -> quoted as disagreed with
+              verb: likeEntry.raw < 0 ? 'Disagreed with' : 'Agreed with',
+              weight: contrib
+            });
+          } else if (lean < 0 && likeEntry.keyed < 0) {
+            avoidPushes.push({
+              text: likeEntry.st.text,
+              verb: likeEntry.raw < 0 ? 'Disagreed with' : 'Agreed with',
+              weight: contrib
+            });
+          }
+        }
+
+        positivePushes.sort((a, b) => b.weight - a.weight);
+        avoidPushes.sort((a, b) => b.weight - a.weight);
+
+        reasons[f] = {
+          positive: positivePushes.slice(0, 3),
+          avoid: avoidPushes.slice(0, 2)
+        };
+      }
+
+      if (allSameButton) {
+        return {
+          allSame: true,
+          uniformLabel: getScaleLabel(eighteenRaw[0]),
+          topThree: ['crime', 'commercial', 'community'],
+          scores,
+          like,
+          done,
+          interest,
+          reasons
+        };
+      }
+
+      const ranked = [...SCORING.fields].sort((a, b) => {
+        if (Math.abs(scores[b] - scores[a]) > 1e-12) return scores[b] - scores[a];
+        return SCORING.fields.indexOf(a) - SCORING.fields.indexOf(b);
+      });
+
+      return {
+        allSame: false,
+        uniformLabel: null,
+        topThree: ranked.slice(0, 3),
+        scores,
+        like,
+        done,
+        interest,
+        reasons
+      };
+    }
+
+    /* ============================================================
+       EDITORIAL SVG GRAPHICS (flat palette, zero gradients/shadows)
+       ============================================================ */
+    function renderManyIntoOne() {
+      const desktopSvg = document.getElementById('many-svg-desktop');
+      const mobileSvg = document.getElementById('many-svg-mobile');
+      if (!desktopSvg || !mobileSvg) return;
+
+      const sq = 11;
+      const rectsDesktop = [];
+
+      let seed = 1050974;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      for (let i = 0; i < 54; i++) {
+        const col = i % 9;
+        const row = Math.floor(i / 9);
+        const x = Math.round(10 + col * 36 + (rand() - 0.5) * 18);
+        const y = Math.round(14 + row * 38 + (rand() - 0.5) * 18);
+        const fill = i % 3 === 0 ? '#a3a6ad' : '#3a3e45';
+        rectsDesktop.push(`<rect x="${x}" y="${y}" width="${sq}" height="${sq}" fill="${fill}"/>`);
+      }
+
+      for (let c = 0; c < 17; c++) {
+        for (let r = 0; r < 3; r++) {
+          const x = 384 + c * 21;
+          const y = 94 + r * 22;
+          const fill = r === 1 ? '#eff0f1' : '#5e636d';
+          rectsDesktop.push(`<rect x="${x}" y="${y}" width="${sq}" height="${sq}" fill="${fill}"/>`);
+        }
+      }
+
+      const blockStarts = [786, 902, 1018];
+      blockStarts.forEach((bx, bi) => {
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 3; c++) {
+            const x = bx + c * 24;
+            const y = 46 + r * 32;
+            const fill = bi === 0 ? '#ff4a1f' : '#eff0f1';
+            rectsDesktop.push(`<rect x="${x}" y="${y}" width="${sq}" height="${sq}" fill="${fill}"/>`);
+          }
+        }
+      });
+
+      desktopSvg.innerHTML = rectsDesktop.join('');
+
+      const rectsMobile = [];
+      for (let i = 0; i < 24; i++) {
+        const col = i % 6;
+        const row = Math.floor(i / 6);
+        const x = Math.round(12 + col * 24 + (rand() - 0.5) * 10);
+        const y = Math.round(12 + row * 24 + (rand() - 0.5) * 10);
+        const fill = i % 3 === 0 ? '#a3a6ad' : '#3a3e45';
+        rectsMobile.push(`<rect x="${x}" y="${y}" width="10" height="10" fill="${fill}"/>`);
+      }
+
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 3; c++) {
+          const x = 55 + c * 20;
+          const y = 122 + r * 17;
+          const fill = c === 1 ? '#eff0f1' : '#5e636d';
+          rectsMobile.push(`<rect x="${x}" y="${y}" width="10" height="10" fill="${fill}"/>`);
+        }
+      }
+
+      for (let block = 0; block < 3; block++) {
+        const by = 256 + block * 34;
+        for (let c = 0; c < 6; c++) {
+          const x = 14 + c * 24;
+          const fill = block === 0 ? '#ff4a1f' : '#eff0f1';
+          rectsMobile.push(`<rect x="${x}" y="${by}" width="10" height="10" fill="${fill}"/>`);
+        }
+      }
+
+      mobileSvg.innerHTML = rectsMobile.join('');
+    }
+
+    function renderShowcasePlate(stageId) {
+      const frame = document.getElementById('showcase-plate-frame');
+      if (!frame) return;
+
+      const plates = {
+        highschool: `
+          <svg viewBox="0 0 500 500" role="presentation">
+            <rect width="500" height="500" fill="#18191b"/>
+            <rect x="44" y="44" width="412" height="412" fill="#222427"/>
+            <polygon points="82,92 222,92 242,114 242,412 82,412" fill="#eff0f1"/>
+            <rect x="82" y="92" width="140" height="12" fill="#ff4a1f"/>
+            <rect x="106" y="142" width="94" height="16" fill="#18191b"/>
+            <rect x="106" y="172" width="110" height="10" fill="#50545c"/>
+            <rect x="106" y="194" width="82" height="10" fill="#50545c"/>
+            <rect x="106" y="330" width="108" height="48" fill="#e2e5e9"/>
+            <rect x="106" y="330" width="8" height="48" fill="#ff4a1f"/>
+            <rect x="268" y="92" width="150" height="136" fill="#d5d9df"/>
+            <rect x="290" y="128" width="98" height="14" fill="#18191b"/>
+            <rect x="290" y="156" width="80" height="10" fill="#50545c"/>
+            <polygon points="268,248 398,248 418,270 418,412 268,412" fill="#eff0f1"/>
+            <rect x="268" y="248" width="130" height="12" fill="#18191b"/>
+            <rect x="290" y="294" width="94" height="16" fill="#18191b"/>
+            <rect x="290" y="324" width="102" height="10" fill="#50545c"/>
+            <rect x="290" y="356" width="64" height="22" fill="#ff4a1f"/>
+          </svg>`,
+        uni: `
+          <svg viewBox="0 0 500 500" role="presentation">
+            <rect width="500" height="500" fill="#18191b"/>
+            <rect x="44" y="44" width="412" height="412" fill="#222427"/>
+            <rect x="80" y="84" width="340" height="68" fill="#e2e5e9"/>
+            <rect x="104" y="110" width="142" height="16" fill="#18191b"/>
+            <rect x="80" y="168" width="340" height="68" fill="#eff0f1"/>
+            <rect x="80" y="168" width="10" height="68" fill="#ff4a1f"/>
+            <rect x="104" y="194" width="186" height="16" fill="#18191b"/>
+            <rect x="80" y="252" width="340" height="68" fill="#eff0f1"/>
+            <rect x="104" y="278" width="218" height="16" fill="#18191b"/>
+            <rect x="80" y="336" width="340" height="80" fill="#ff4a1f"/>
+            <rect x="104" y="368" width="204" height="18" fill="#18191b"/>
+          </svg>`,
+        postgrad: `
+          <svg viewBox="0 0 500 500" role="presentation">
+            <rect width="500" height="500" fill="#18191b"/>
+            <rect x="44" y="44" width="412" height="412" fill="#222427"/>
+            <rect x="82" y="88" width="176" height="176" fill="#d5d9df"/>
+            <rect x="106" y="124" width="108" height="14" fill="#18191b"/>
+            <rect x="106" y="152" width="84" height="10" fill="#50545c"/>
+            <rect x="106" y="176" width="122" height="10" fill="#50545c"/>
+            <rect x="218" y="218" width="198" height="194" fill="#eff0f1"/>
+            <rect x="218" y="218" width="198" height="14" fill="#ff4a1f"/>
+            <rect x="246" y="264" width="132" height="18" fill="#18191b"/>
+            <rect x="246" y="298" width="142" height="10" fill="#50545c"/>
+            <rect x="246" y="322" width="110" height="10" fill="#50545c"/>
+            <rect x="246" y="358" width="86" height="24" fill="#18191b"/>
+          </svg>`
+      };
+
+      frame.innerHTML = plates[stageId] || plates.highschool;
+    }
+
+    function fieldPlateSvg(fieldId, onPaper) {
+      const bg = onPaper ? '#18191b' : '#222427';
+      const ink = '#eff0f1';
+      const mid = '#50545c';
+      const soft = '#d5d9df';
+      const acc = '#ff4a1f';
+
+      const drawings = {
+        crime: `
+          <rect x="64" y="42" width="272" height="36" fill="${ink}"/>
+          <rect x="164" y="42" width="72" height="12" fill="${acc}"/>
+          <rect x="64" y="108" width="124" height="80" fill="${soft}"/>
+          <rect x="212" y="108" width="124" height="80" fill="${mid}"/>
+          <rect x="64" y="214" width="272" height="44" fill="${ink}"/>
+          <rect x="64" y="214" width="28" height="44" fill="${acc}"/>`,
+        family: `
+          <rect x="44" y="54" width="130" height="192" fill="${ink}"/>
+          <rect x="226" y="54" width="130" height="192" fill="${soft}"/>
+          <rect x="148" y="128" width="104" height="44" fill="${acc}"/>
+          <rect x="184" y="144" width="32" height="12" fill="${bg}"/>`,
+        community: `
+          <rect x="48" y="44" width="304" height="212" fill="${ink}"/>
+          <rect x="48" y="44" width="92" height="212" fill="${acc}"/>
+          <rect x="168" y="76" width="156" height="36" fill="${bg}"/>
+          <rect x="168" y="132" width="156" height="36" fill="${mid}"/>
+          <rect x="168" y="188" width="156" height="36" fill="${bg}"/>`,
+        commercial: `
+          <rect x="48" y="56" width="144" height="188" fill="${ink}"/>
+          <rect x="208" y="56" width="144" height="188" fill="${soft}"/>
+          <rect x="176" y="96" width="48" height="108" fill="${acc}"/>
+          <rect x="76" y="88" width="76" height="14" fill="${bg}"/>
+          <rect x="248" y="88" width="76" height="14" fill="${bg}"/>`,
+        inhouse: `
+          <rect x="48" y="44" width="304" height="212" fill="${ink}"/>
+          <rect x="76" y="72" width="248" height="156" fill="${bg}"/>
+          <rect x="128" y="106" width="144" height="88" fill="${acc}"/>
+          <rect x="156" y="138" width="88" height="24" fill="${bg}"/>`,
+        bar: `
+          <rect x="52" y="44" width="296" height="30" fill="${soft}"/>
+          <rect x="152" y="104" width="96" height="152" fill="${ink}"/>
+          <rect x="152" y="104" width="96" height="16" fill="${acc}"/>
+          <rect x="52" y="148" width="72" height="108" fill="${mid}"/>
+          <rect x="276" y="148" width="72" height="108" fill="${mid}"/>`,
+        lawmaking: `
+          <rect x="56" y="42" width="212" height="180" fill="${mid}"/>
+          <rect x="88" y="64" width="212" height="180" fill="${soft}"/>
+          <rect x="120" y="86" width="224" height="172" fill="${ink}"/>
+          <rect x="120" y="86" width="224" height="14" fill="${acc}"/>
+          <rect x="148" y="128" width="150" height="14" fill="${bg}"/>
+          <rect x="148" y="156" width="120" height="10" fill="${mid}"/>
+          <rect x="148" y="180" width="164" height="10" fill="${mid}"/>`,
+        environment: `
+          <rect x="44" y="44" width="190" height="212" fill="${ink}"/>
+          <rect x="250" y="44" width="106" height="122" fill="${acc}"/>
+          <rect x="250" y="182" width="106" height="74" fill="${soft}"/>
+          <rect x="70" y="76" width="138" height="72" fill="${bg}"/>
+          <rect x="70" y="168" width="84" height="58" fill="${mid}"/>`,
+        workplace: `
+          <rect x="48" y="48" width="304" height="24" fill="${acc}"/>
+          <rect x="48" y="92" width="144" height="160" fill="${ink}"/>
+          <rect x="208" y="92" width="144" height="160" fill="${soft}"/>
+          <rect x="72" y="120" width="96" height="16" fill="${bg}"/>
+          <rect x="72" y="152" width="76" height="12" fill="${mid}"/>
+          <rect x="232" y="120" width="96" height="16" fill="${bg}"/>
+          <rect x="232" y="152" width="76" height="12" fill="${mid}"/>`,
+        tech: `
+          <rect x="48" y="48" width="180" height="110" fill="${ink}"/>
+          <rect x="172" y="96" width="180" height="110" fill="${soft}"/>
+          <rect x="108" y="144" width="184" height="108" fill="${bg}"/>
+          <rect x="108" y="144" width="184" height="16" fill="${acc}"/>
+          <rect x="132" y="182" width="110" height="14" fill="${ink}"/>
+          <rect x="132" y="208" width="82" height="10" fill="${mid}"/>`
+      };
+
+      return `<svg viewBox="0 0 400 300" role="presentation"><rect width="400" height="300" fill="${bg}"/>${drawings[fieldId] || drawings.crime}</svg>`;
+    }
+
+    /* ============================================================
+       ALL TEN FIELDS SPINE DECK (Landing + Result)
+       ============================================================ */
+    function buildQuoteHtml(field) {
+      if (field.sampleSlot) {
+        return `<div class="spine-panel__slot"><strong>${escapeHtml(field.sampleSlot)}.</strong></div>`;
+      }
+      return field.quotes.map((q) => `
+        <blockquote class="spine-panel__quote" style="margin: 0;">
+          <p>"${escapeHtml(q.text)}"</p>
+          <footer class="small-copy spine-muted" style="margin-top: 0.45rem;">
+            ${escapeHtml(q.by)}, <a href="${q.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceLabel)}</a>
+          </footer>
+        </blockquote>
+      `).join('');
+    }
+
+    function renderSpines(context) {
+      const containerId = context === 'landing' ? 'landing-spines' : 'result-spines';
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const openId = context === 'landing' ? state.landingOpenSpine : state.resultOpenSpine;
+      const topSet = new Set(context === 'result' ? state.lastTopThree : []);
+
+      container.innerHTML = FIELD_ORDER.map((fieldId, idx) => {
+        const f = FIELDS[fieldId];
+        const toneClass = `spine-card--tone-${idx % 3}`;
+        const isOpen = openId === fieldId;
+        const isRec = topSet.has(fieldId);
+        return `
+          <article class="spine-card ${toneClass} ${isOpen ? 'is-open' : ''} ${isRec ? 'is-recommended' : ''}" data-spine-card="${fieldId}">
+            <button type="button" class="spine-trigger" data-spine-open="${context}:${fieldId}" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <span class="spine-trigger__label">${escapeHtml(f.spine)}</span>
+              ${isRec ? '<span class="spine-trigger__dot" aria-label="In your top three"></span>' : '<span class="small-copy spine-muted" aria-hidden="true">+</span>'}
+            </button>
+            <div class="spine-panel">
+              <div class="spine-panel__top">
+                <div class="spine-panel__title-row">
+                  <h3 class="spine-panel__title">${escapeHtml(f.name)}</h3>
+                  ${isRec ? '<span class="spine-panel__tag">Worth exploring</span>' : ''}
+                </div>
+                <p>${escapeHtml(f.summary)}</p>
+              </div>
+              <div class="spine-panel__grid">
+                <div>
+                  <p class="small-copy"><strong>A typical day.</strong> ${escapeHtml(f.day)}</p>
+                  <p class="small-copy" style="margin-top: 0.75rem;"><strong>The hard part.</strong> ${escapeHtml(f.hardPart)}</p>
+                  <p class="small-copy" style="margin-top: 0.75rem;"><strong>Try this week.</strong> ${escapeHtml(f.tryThisWeek)}</p>
+                </div>
+                <div style="display: grid; gap: 0.85rem; align-content: start;">
+                  ${buildQuoteHtml(f)}
+                </div>
+              </div>
+              <div class="spine-panel__foot spine-muted">
+                <span>Learning resources, coffee chats, and practice sessions are not open yet.</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function stepSpine(context, delta) {
+      const current = context === 'landing' ? state.landingOpenSpine : state.resultOpenSpine;
+      const idx = FIELD_ORDER.indexOf(current);
+      const nextIdx = (idx + delta + FIELD_ORDER.length) % FIELD_ORDER.length;
+      if (context === 'landing') {
+        state.landingOpenSpine = FIELD_ORDER[nextIdx];
+      } else {
+        state.resultOpenSpine = FIELD_ORDER[nextIdx];
+      }
+      renderSpines(context);
+    }
+
+    /* ============================================================
+       FORM RENDERING & SILENT VISUAL DRAFT BRIEF (29 STEPS)
+       ============================================================ */
+    function checkSvgMarkup(cls) {
+      return `<svg class="${cls}" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" fill="none" stroke="#18191b" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
+    }
+
+    function renderDraftSheet() {
+      const list = document.getElementById('draft-clauses');
+      const matrixEl = document.getElementById('docket-matrix');
+      if (!list || !matrixEl) return;
+
+      const ctxRows = [
+        { q: CONTEXT_QUESTIONS.stage, stepIdx: 0 },
+        { q: CONTEXT_QUESTIONS.state, stepIdx: 1 },
+        { q: CONTEXT_QUESTIONS.helpFirst, stepIdx: STEPS.length - 1 }
+      ];
+
+      list.innerHTML = ctxRows.map(({ q, stepIdx }) => {
+        const chosenId = state.answers[q.id];
+        const opt = chosenId ? getContextOption(q.id, chosenId) : null;
+        const isCurrent = state.step === stepIdx;
+        const isAnswered = Boolean(opt);
+        const valueText = opt ? (opt.short || opt.label) : '';
+        return `
+          <li>
+            <button type="button"
+                    class="draft-clause ${isCurrent ? 'is-current' : ''} ${isAnswered ? 'is-answered' : ''}"
+                    data-jump-step="${stepIdx}"
+                    ${!isAnswered && stepIdx > state.step ? 'disabled' : ''}>
+              <span class="draft-clause__key">${escapeHtml(q.shortLabel)}</span>
+              <span class="draft-clause__val">${escapeHtml(valueText)}</span>
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      matrixEl.innerHTML = SCORING.statements.map((st, idx) => {
+        const stepIdx = idx + 2;
+        const val = state.answers.statements[st.id];
+        const isAnswered = typeof val === 'number';
+        const isCurrent = state.step === stepIdx;
+        const label = isAnswered
+          ? `${st.text} ${getScaleLabel(val)}`
+          : `Statement ${idx + 1}`;
+        return `
+          <button type="button"
+                  class="docket-cell ${isCurrent ? 'is-current' : ''} ${isAnswered ? 'is-answered' : ''}"
+                  data-jump-step="${stepIdx}"
+                  aria-label="${escapeHtml(label)}"
+                  ${!isAnswered && stepIdx > state.step ? 'disabled' : ''}></button>
+        `;
+      }).join('');
+    }
+
+    function renderFormStep(shouldFocus) {
+      const stepObj = STEPS[state.step];
+      const panel = document.getElementById('question-panel');
+      const heading = document.getElementById('form-question-heading');
+      const optionsWrap = document.getElementById('form-options');
+      const progressFill = document.getElementById('form-progress-fill');
+      const progressBar = document.getElementById('form-progress-bar');
+      const backBtn = document.getElementById('form-back-btn');
+      const nextBtn = document.getElementById('form-next-btn');
+
+      progressFill.style.width = `${((state.step + 1) / STEPS.length) * 100}%`;
+      if (progressBar) progressBar.setAttribute('aria-valuenow', String(state.step + 1));
+      backBtn.textContent = 'Back';
+
+      if (stepObj.type === 'statement') {
+        const st = stepObj.statement;
+        const currentVal = state.answers.statements[st.id];
+        const hasVal = typeof currentVal === 'number';
+
+        panel.classList.add('statement-stage-only');
+        optionsWrap.className = '';
+        optionsWrap.innerHTML = `
+          <fieldset class="scale-fieldset">
+            <legend class="sr-only">${escapeHtml(st.text)}</legend>
+            <div class="statement-card">
+              <p class="statement-card__text" id="active-statement-text" tabindex="-1">${escapeHtml(st.text)}</p>
+            </div>
+            <div>
+              <div class="scale-ends" aria-hidden="true">
+                <span>Strongly disagree</span>
+                <span class="scale-ends__mid">Not sure</span>
+                <span>Strongly agree</span>
+              </div>
+              <div class="scale-grid">
+                ${SCALE_OPTIONS.map((opt) => {
+                  const checked = hasVal && currentVal === opt.value;
+                  return `
+                    <label class="scale-opt ${checked ? 'is-selected' : ''}" data-scale-tile="${opt.value}">
+                      <input type="radio"
+                             class="sr-only"
+                             name="active-statement-scale"
+                             value="${opt.value}"
+                             data-scale-radio="${st.id}"
+                             ${checked ? 'checked' : ''}>
+                      <span class="scale-opt__bar" aria-hidden="true"></span>
+                      <span class="scale-opt__mark scale-opt__mark--${opt.size}" aria-hidden="true">
+                        <span class="scale-opt__hole"></span>
+                        ${checkSvgMarkup('scale-opt__check')}
+                      </span>
+                      <span class="scale-opt__label">${escapeHtml(opt.label)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+              <p class="scale-readout ${hasVal ? '' : 'is-empty'}" id="scale-readout" aria-live="polite">
+                ${hasVal ? escapeHtml(getScaleLabel(currentVal)) : ''}
+              </p>
+            </div>
+          </fieldset>
+        `;
+
+        nextBtn.hidden = !hasVal;
+        nextBtn.textContent = 'Next';
+      } else {
+        const currentVal = state.answers[stepObj.id];
+        panel.classList.remove('statement-stage-only');
+        heading.textContent = stepObj.title;
+        optionsWrap.className = stepObj.isStates ? 'options-list options-list--states' : 'options-list';
+        optionsWrap.innerHTML = stepObj.options.map((opt) => {
+          const selected = currentVal === opt.id;
+          return `
+            <button type="button"
+                    class="option-btn"
+                    data-answer-option="${opt.id}"
+                    aria-pressed="${selected ? 'true' : 'false'}">
+              <span>${escapeHtml(opt.label)}</span>
+              ${opt.sub ? `<span class="option-btn__sub">${escapeHtml(opt.sub)}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        nextBtn.hidden = !currentVal;
+        nextBtn.textContent = state.step === STEPS.length - 1 ? 'See your fields' : 'Next';
+      }
+
+      renderDraftSheet();
+
+      if (shouldFocus) {
+        if (stepObj.type === 'statement') {
+          const stmtEl = document.getElementById('active-statement-text');
+          if (stmtEl) stmtEl.focus({ preventScroll: true });
+        } else {
+          heading.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    let advanceTimer = null;
+    let lastScalePointerTime = 0;
+    let justChangedStmtTime = 0;
+
+    function advanceFormStep() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (state.step < STEPS.length - 1) {
+        state.step += 1;
+        renderFormStep(true);
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      } else {
+        openResultView();
+      }
+    }
+
+    function handleChoiceTap(optionId) {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      const stepObj = STEPS[state.step];
+      state.answers[stepObj.id] = optionId;
+      renderFormStep(false);
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      advanceTimer = setTimeout(() => {
+        advanceTimer = null;
+        advanceFormStep();
+      }, reduced ? 40 : 220);
+    }
+
+    function handleStatementSelection(stmtId, numericVal, shouldAutoAdvance) {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      state.answers.statements[stmtId] = numericVal;
+
+      document.querySelectorAll('[data-scale-tile]').forEach((tile) => {
+        const match = Number(tile.dataset.scaleTile) === numericVal;
+        tile.classList.toggle('is-selected', match);
+      });
+      const readout = document.getElementById('scale-readout');
+      if (readout) {
+        readout.classList.remove('is-empty');
+        readout.textContent = getScaleLabel(numericVal);
+      }
+      const nextBtn = document.getElementById('form-next-btn');
+      if (nextBtn) {
+        nextBtn.hidden = false;
+        nextBtn.textContent = 'Next';
+      }
+
+      renderDraftSheet();
+
+      if (shouldAutoAdvance) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        advanceTimer = setTimeout(() => {
+          advanceTimer = null;
+          if (state.view === 'form') advanceFormStep();
+        }, reduced ? 40 : 220);
+      }
+    }
+
+    /* ============================================================
+       RESULT RENDERING: SPARE FRONT + DETAILS BEHIND ONE TAP PER FIELD
+       ============================================================ */
+    function renderWhyHtml(fieldId, result) {
+      if (result.allSame) {
+        return `
+          <div class="why-box">
+            <h4>Why it came up</h4>
+            <p class="small-copy">Choosing "${escapeHtml(result.uniformLabel)}" on every statement gives nothing to go on, so this is one of three different starting points.</p>
+          </div>
+        `;
+      }
+
+      const fieldReasons = result.reasons[fieldId] || { positive: [], avoid: [] };
+      if (fieldReasons.positive.length > 0) {
+        return `
+          <div class="why-box">
+            <h4>Why it came up</h4>
+            <ul class="why-list">
+              ${fieldReasons.positive.map((item) => `<li>${escapeHtml(item.verb)} "${escapeHtml(item.text)}"</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      if (fieldReasons.avoid.length > 0) {
+        return `
+          <div class="why-box">
+            <h4>Why it came up</h4>
+            <p class="small-copy">This field leans less on work you marked down.</p>
+            <ul class="why-list">
+              ${fieldReasons.avoid.map((item) => `<li>${escapeHtml(item.verb)} "${escapeHtml(item.text)}"</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="why-box">
+          <h4>Why it came up</h4>
+          <p class="small-copy">With many answers left on Not sure, this field stayed near the top.</p>
+        </div>
+      `;
+    }
+
+    function renderFieldSkillsHtml(fieldId, result) {
+      const topSkills = getTopThreeSkills(fieldId);
+      const rowsHtml = topSkills.map((skillKey) => {
+        const likeVal = result.like[skillKey] ?? 0;
+        const doneVal = result.done[skillKey] ?? 0;
+        const status = classifySkill(likeVal, doneVal);
+        return `
+          <li class="skill-row ${status.cls}">
+            <div class="skill-row__head">
+              <span class="skill-row__name">${escapeHtml(SCORING.skills[skillKey])}</span>
+              <span class="skill-row__badge">${escapeHtml(status.badge)}</span>
+            </div>
+            <p class="skill-row__note">${escapeHtml(status.note)}</p>
+          </li>
+        `;
+      }).join('');
+
+      return `
+        <div class="skills-panel">
+          <h4>Skills this field leans on</h4>
+          <ul class="skills-list">${rowsHtml}</ul>
+        </div>
+      `;
+    }
+
+    function renderPractitionerSection(field) {
+      if (field.sampleSlot) {
+        return `
+          <div class="quote-stack">
+            <div class="practitioner-slot">
+              <p class="sub-head">${escapeHtml(field.sampleSlot)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="quote-stack">
+          ${field.quotes.map((q) => `
+            <blockquote class="practitioner-quote">
+              <p>"${escapeHtml(q.text)}"</p>
+              <footer>
+                <strong>${escapeHtml(q.by)}</strong>
+                <a href="${q.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceLabel)}</a>
+              </footer>
+            </blockquote>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderLaterStrip() {
+      return `
+        <div class="later-strip">
+          <h4>Not open yet</h4>
+          <ul class="later-list">
+            <li><span><strong>Learning resources.</strong> Starter guides for these skills.</span><span class="later-status">Not open yet</span></li>
+            <li><span><strong>Coffee chats.</strong> Short talks with people who do this job.</span><span class="later-status">Not open yet</span></li>
+            <li><span><strong>Practice sessions.</strong> Sample tasks built from this work.</span><span class="later-status">Not open yet</span></li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderFieldDetailsDrawer(slotKey, fieldId, result) {
+      const f = FIELDS[fieldId];
+      const isOpen = Boolean(state.openDrawers[slotKey]);
+      return `
+        <button type="button"
+                class="field-more-btn"
+                data-field-drawer-toggle="${slotKey}"
+                aria-expanded="${isOpen ? 'true' : 'false'}"
+                aria-controls="drawer-${slotKey}">
+          ${isOpen ? 'Hide details' : 'Details and skills'}
+        </button>
+        <div id="drawer-${slotKey}" class="field-drawer" ${isOpen ? '' : 'hidden'}>
+          ${renderWhyHtml(fieldId, result)}
+          <div class="field-detail-pair">
+            <div class="detail-block">
+              <h4>A typical day</h4>
+              <p>${escapeHtml(f.day)}</p>
+            </div>
+            <div class="detail-block">
+              <h4>The hard part</h4>
+              <p>${escapeHtml(f.hardPart)}</p>
+            </div>
+          </div>
+          <div class="skills-later-group">
+            ${renderFieldSkillsHtml(fieldId, result)}
+            ${renderLaterStrip()}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLeadField(fieldId, result) {
+      const f = FIELDS[fieldId];
+      const host = document.getElementById('result-field-1-content');
+      host.innerHTML = `
+        <div class="axis-grid">
+          <div class="lead-field__left">
+            <div class="field-plate" aria-hidden="true">${fieldPlateSvg(fieldId, false)}</div>
+            <div class="try-box">
+              <p><strong>Try this week.</strong> ${escapeHtml(f.tryThisWeek)}</p>
+            </div>
+          </div>
+
+          <div class="lead-field__right">
+            <div>
+              <h3 id="lead-field-heading" class="field-title-lead">${escapeHtml(f.name)}</h3>
+              <p class="lead-copy" style="margin-top: 0.75rem;">${escapeHtml(f.summary)}</p>
+            </div>
+
+            ${renderPractitionerSection(f)}
+            ${renderFieldDetailsDrawer('slot-1', fieldId, result)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSecondaryField(slotIndex, fieldId, result) {
+      const f = FIELDS[fieldId];
+      const headingId = slotIndex === 2 ? 'second-field-heading' : 'third-field-heading';
+      const slotKey = `slot-${slotIndex}`;
+      const host = document.getElementById(`result-field-${slotIndex}-content`);
+      host.innerHTML = `
+        <div class="axis-grid">
+          <div class="lead-field__left">
+            <h3 id="${headingId}" class="field-title-secondary">${escapeHtml(f.name)}</h3>
+            <div class="field-plate field-plate--compact" aria-hidden="true">${fieldPlateSvg(fieldId, true)}</div>
+            <div class="try-box">
+              <p><strong>Try this week.</strong> ${escapeHtml(f.tryThisWeek)}</p>
+            </div>
+          </div>
+
+          <div class="lead-field__right">
+            <p class="lead-copy">${escapeHtml(f.summary)}</p>
+            ${renderPractitionerSection(f)}
+            ${renderFieldDetailsDrawer(slotKey, fieldId, result)}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildStateLines(st) {
+      if (st === 'NSW') {
+        return {
+          main: 'NSW graduate applications run 22 February to 4 April 2027 for 2028 roles. Summer clerkships open 9 June 2027, close 4 or 11 July, and make offers on 8 September.',
+          extra: 'NSW proposes changes to PLT from 2028. Check before you plan.'
+        };
+      }
+      if (st === 'Vic') {
+        return {
+          main: 'In Victoria, 12 months of supervised workplace training can replace PLT.',
+          extra: 'Victorian clerkship applications ran 6 July to 9 August 2026. Dates for 2027 are not confirmed here.'
+        };
+      }
+      if (st === 'Qld') {
+        return {
+          main: 'Queensland 2026-27 clerkships closed on 7 August 2026. Next dates are not confirmed here.',
+          extra: 'Check Queensland Law Society or individual firms for the next cycle.'
+        };
+      }
+      return {
+        main: `Dates and practical training rules differ in ${st}. Check with the admission authority in ${st}.`,
+        extra: `Confirm clerkship dates and PLT requirements directly in ${st}.`
+      };
+    }
+
+    function renderNextSteps(result) {
+      const stage = state.answers.stage || 'highschool';
+      const st = state.answers.state || 'NSW';
+      const helpFirst = state.answers.helpFirst || 'reality';
+      const topFields = result.topThree.map((id) => FIELDS[id]);
+      const stateInfo = buildStateLines(st);
+
+      let visibleLines = [];
+      let extraLines = [];
+
+      if (stage === 'highschool') {
+        const realityLine = `Try this week for ${topFields[0].name.toLowerCase()}. ${topFields[0].tryThisWeek}`;
+        const talkLine = 'Sit in your local court public gallery for a morning, or read your nearest community legal centre website.';
+        const degreeLine = 'Law can be a first degree, an LLB, or a postgraduate JD after any other degree.';
+        const rankLine = 'Entry ranks vary. ANU guarantees its 2027 LLB at 97, UNE offered 80.30 with adjustments in 2026, and UNSW dropped its Law Admission Test for 2027.';
+        const missLine = 'A missed ATAR is not the end. You can finish another degree and apply for a JD.';
+
+        if (helpFirst === 'reality') {
+          visibleLines = [realityLine, degreeLine, rankLine];
+          extraLines = [missLine, talkLine];
+        } else if (helpFirst === 'talk') {
+          visibleLines = [talkLine, degreeLine, rankLine];
+          extraLines = [missLine, realityLine];
+        } else {
+          visibleLines = [degreeLine, rankLine, missLine];
+          extraLines = [realityLine, talkLine];
+        }
+      } else if (stage === 'uni') {
+        const pathBase = `After your degree in ${st}, complete PLT, Supreme Court admission, and a practising certificate.`;
+        const realityLine = `Try this week for ${topFields[0].name.toLowerCase()}. ${topFields[0].tryThisWeek}`;
+        const talkLine = 'Ask a lawyer about the hardest part of their week through a university law society or community legal centre.';
+
+        if (helpFirst === 'reality') {
+          visibleLines = [realityLine, pathBase, stateInfo.main];
+          extraLines = [stateInfo.extra, talkLine];
+        } else if (helpFirst === 'talk') {
+          visibleLines = [talkLine, pathBase, stateInfo.main];
+          extraLines = [stateInfo.extra, realityLine];
+        } else {
+          visibleLines = [pathBase, stateInfo.main, stateInfo.extra];
+          extraLines = [realityLine, talkLine];
+        }
+      } else {
+        const jdBase = `Take a Juris Doctor after your first degree, then complete PLT, Supreme Court admission in ${st}, and a practising certificate.`;
+        const realityLine = `Try this week for ${topFields[0].name.toLowerCase()}. ${topFields[0].tryThisWeek}`;
+        const talkLine = 'Ask a lawyer about the hardest part of their week through a law society or community legal centre.';
+
+        if (helpFirst === 'reality') {
+          visibleLines = [realityLine, jdBase, stateInfo.main];
+          extraLines = [stateInfo.extra, talkLine];
+        } else if (helpFirst === 'talk') {
+          visibleLines = [talkLine, jdBase, stateInfo.main];
+          extraLines = [stateInfo.extra, realityLine];
+        } else {
+          visibleLines = [jdBase, stateInfo.main, stateInfo.extra];
+          extraLines = [realityLine, talkLine];
+        }
+      }
+
+      extraLines.push(
+        '64% of Australian solicitors work in private practice. The rest work in companies, government, and community centres. Source: 2024 National Profile of Solicitors.',
+        'Coffee chats and practice sessions on First Brief are not open yet.',
+        'Facts checked 31 December 2026.'
+      );
+
+      document.getElementById('nextstep-lines').innerHTML = visibleLines
+        .slice(0, 3)
+        .map((line) => `<li>${escapeHtml(line)}</li>`)
+        .join('');
+
+      const morePanel = document.getElementById('nextstep-more-panel');
+      const moreToggle = document.getElementById('nextstep-more-toggle');
+      morePanel.hidden = !state.nextStepOpen;
+      moreToggle.setAttribute('aria-expanded', state.nextStepOpen ? 'true' : 'false');
+      moreToggle.textContent = state.nextStepOpen ? 'Hide extra facts' : 'More on this path';
+
+      morePanel.innerHTML = `
+        <ul class="nextstep-lines">
+          ${extraLines.map((line) => `<li style="background: var(--surface); color: var(--ink); border-left: 0; padding-left: 1.25rem;">${escapeHtml(line)}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function renderAmendList(result) {
+      const wrap = document.getElementById('amend-list');
+      if (!wrap) return;
+
+      const ctxKeys = ['stage', 'state', 'helpFirst'];
+      const ctxHtml = ctxKeys.map((qid) => {
+        const q = CONTEXT_QUESTIONS[qid];
+        const currentId = state.answers[qid];
+        const currentOpt = getContextOption(qid, currentId);
+        const isOpen = state.amendOpenId === qid;
+        return `
+          <div class="amend-item">
+            <button type="button"
+                    class="amend-trigger"
+                    data-amend-toggle="${qid}"
+                    aria-expanded="${isOpen ? 'true' : 'false'}">
+              <span class="amend-trigger__q">${escapeHtml(q.shortLabel)}</span>
+              <span class="amend-trigger__a">${escapeHtml(currentOpt ? currentOpt.label : 'Not answered')}</span>
+              <span class="amend-trigger__action">${isOpen ? 'Close' : 'Change'}</span>
+            </button>
+            ${isOpen ? `
+              <div class="amend-editor ${q.isStates ? 'amend-editor--states' : ''}" role="group" aria-label="${escapeHtml(q.title)}">
+                ${q.options.map((opt) => `
+                  <button type="button"
+                          class="amend-choice"
+                          data-amend-pick="${qid}:${opt.id}"
+                          aria-pressed="${currentId === opt.id ? 'true' : 'false'}">
+                    <span>${escapeHtml(opt.label)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const topFieldSet = new Set(result.topThree);
+      const topSkillSet = new Set(result.topThree.flatMap((fid) => getTopThreeSkills(fid)));
+
+      const visibleStatements = state.amendFilter === 'all'
+        ? SCORING.statements
+        : SCORING.statements.filter((st) =>
+            (st.kind === 'interest' && topFieldSet.has(st.for)) ||
+            ((st.kind === 'like' || st.kind === 'done') && topSkillSet.has(st.for))
+          );
+
+      const stmtRowsHtml = visibleStatements.map((st) => {
+        const val = typeof state.answers.statements[st.id] === 'number' ? state.answers.statements[st.id] : 0;
+        return `
+          <fieldset class="amend-stmt-item" style="border:0; margin:0;">
+            <legend class="sr-only">${escapeHtml(st.text)}</legend>
+            <p class="amend-stmt-text">${escapeHtml(st.text)}</p>
+            <div class="scale-ends" style="color:var(--paper-muted); margin-bottom:0;" aria-hidden="true">
+              <span>Strongly disagree</span>
+              <span>${escapeHtml(getScaleLabel(val))}</span>
+              <span>Strongly agree</span>
+            </div>
+            <div class="amend-scale-grid">
+              ${SCALE_OPTIONS.map((opt) => {
+                const checked = val === opt.value;
+                return `
+                  <label class="amend-scale-opt ${checked ? 'is-selected' : ''}">
+                    <input type="radio"
+                           class="sr-only"
+                           name="amend-${st.id}"
+                           value="${opt.value}"
+                           data-amend-stmt="${st.id}"
+                           ${checked ? 'checked' : ''}>
+                    <span class="amend-scale-opt__bar" aria-hidden="true"></span>
+                    <span class="amend-scale-opt__mark amend-scale-opt__mark--${opt.size}" aria-hidden="true">
+                      <span class="amend-scale-opt__hole"></span>
+                      ${checkSvgMarkup('amend-scale-opt__check')}
+                    </span>
+                    <span class="amend-scale-opt__label">${escapeHtml(opt.label)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </fieldset>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        ${ctxHtml}
+        <div class="amend-filter-row" role="group" aria-label="Filter statements">
+          <button type="button" class="amend-filter-btn" data-amend-filter="top" aria-pressed="${state.amendFilter === 'top' ? 'true' : 'false'}">Top three statements</button>
+          <button type="button" class="amend-filter-btn" data-amend-filter="all" aria-pressed="${state.amendFilter === 'all' ? 'true' : 'false'}">All 26 statements</button>
+        </div>
+        ${stmtRowsHtml}
+      `;
+    }
+
+    function syncResultSections() {
+      const amendSec = document.getElementById('section-amend');
+      const allSec = document.getElementById('section-result-all');
+      const amendBtn = document.getElementById('result-amend-toggle');
+      const allBtn = document.getElementById('result-all-toggle');
+      if (amendSec) amendSec.hidden = !state.amendSectionOpen;
+      if (allSec) allSec.hidden = !state.allFieldsOpen;
+      if (amendBtn) amendBtn.setAttribute('aria-expanded', state.amendSectionOpen ? 'true' : 'false');
+      if (allBtn) allBtn.setAttribute('aria-expanded', state.allFieldsOpen ? 'true' : 'false');
+    }
+
+    function renderResult(amendAnnouncement) {
+      const result = computeResults(state.answers);
+      const prevTop = [...state.lastTopThree];
+      state.lastTopThree = result.topThree;
+
+      if (!prevTop.length || prevTop[0] !== result.topThree[0]) {
+        state.resultOpenSpine = result.topThree[0];
+      }
+
+      document.getElementById('result-intro').textContent = result.allSame
+        ? `Choosing "${result.uniformLabel}" on every statement gives nothing to go on, so here are three different places to start, not a verdict. Quotations are public statements by people who do not endorse this site.`
+        : 'These are places to start, not a verdict. Quotations are public statements by people who do not endorse this site.';
+
+      renderLeadField(result.topThree[0], result);
+      renderSecondaryField(2, result.topThree[1], result);
+      renderSecondaryField(3, result.topThree[2], result);
+      renderNextSteps(result);
+      renderAmendList(result);
+      renderSpines('result');
+      syncResultSections();
+
+      const liveNote = document.getElementById('amend-live-note');
+      if (amendAnnouncement) {
+        const names = result.topThree.map((id) => FIELDS[id].name).join(', ');
+        const changedFields = prevTop.join(',') !== result.topThree.join(',');
+        liveNote.hidden = false;
+        liveNote.textContent = changedFields
+          ? `${amendAnnouncement} Your three fields are now ${names}.`
+          : `${amendAnnouncement} Your three fields stay ${names}.`;
+      } else if (!liveNote.textContent) {
+        liveNote.hidden = true;
+      }
+    }
+
+    /* ============================================================
+       VIEW SWITCHING
+       ============================================================ */
+    function setView(viewName, focusTargetId) {
+      state.view = viewName;
+      document.getElementById('view-landing').hidden = viewName !== 'landing';
+      document.getElementById('view-form').hidden = viewName !== 'form';
+      document.getElementById('view-result').hidden = viewName !== 'result';
+
+      const stateBar = document.getElementById('state-bar');
+      const barAmend = document.getElementById('bar-link-amend');
+      const barTen = document.getElementById('bar-link-ten');
+      const barBtn = document.getElementById('bar-primary-btn');
+
+      if (viewName === 'landing') {
+        stateBar.hidden = true;
+      } else if (viewName === 'form') {
+        stateBar.hidden = false;
+        barAmend.hidden = true;
+        barTen.hidden = true;
+        barBtn.textContent = 'Close';
+        barBtn.dataset.barAction = 'landing';
+      } else if (viewName === 'result') {
+        stateBar.hidden = false;
+        barAmend.hidden = false;
+        barTen.hidden = false;
+        barBtn.textContent = 'Print';
+        barBtn.dataset.barAction = 'print';
+      }
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+
+      if (focusTargetId) {
+        const el = document.getElementById(focusTargetId);
+        if (el) el.focus({ preventScroll: true });
+      }
+    }
+
+    function startForm() {
+      state.step = 0;
+      setView('form');
+      renderFormStep(true);
+    }
+
+    function openResultView() {
+      if (!state.answers.stage) state.answers.stage = 'highschool';
+      if (!state.answers.state) state.answers.state = 'NSW';
+      if (!state.answers.helpFirst) state.answers.helpFirst = 'reality';
+      state.amendOpenId = null;
+      state.openDrawers = {};
+      state.nextStepOpen = false;
+      state.amendSectionOpen = false;
+      state.allFieldsOpen = false;
+      document.getElementById('amend-live-note').textContent = '';
+      document.getElementById('amend-live-note').hidden = true;
+      renderResult(null);
+      setView('result', 'result-heading');
+    }
+
+    /* ============================================================
+       UTILITY & EVENT WIRING
+       ============================================================ */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('click', (e) => {
+      const startBtn = e.target.closest('[data-start-form]');
+      if (startBtn) {
+        startForm();
+        return;
+      }
+
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        setView('landing');
+        return;
+      }
+
+      const drawerBtn = e.target.closest('[data-field-drawer-toggle]');
+      if (drawerBtn) {
+        const slotKey = drawerBtn.dataset.fieldDrawerToggle;
+        state.openDrawers[slotKey] = !state.openDrawers[slotKey];
+        renderResult(null);
+        const restoredBtn = document.querySelector(`[data-field-drawer-toggle="${slotKey}"]`);
+        if (restoredBtn) restoredBtn.focus({ preventScroll: true });
+        return;
+      }
+
+      const spineOpen = e.target.closest('[data-spine-open]');
+      if (spineOpen) {
+        const [ctx, fieldId] = spineOpen.dataset.spineOpen.split(':');
+        if (ctx === 'landing') {
+          state.landingOpenSpine = fieldId;
+        } else {
+          state.resultOpenSpine = fieldId;
+        }
+        renderSpines(ctx);
+        return;
+      }
+
+      const spinePrev = e.target.closest('[data-spine-prev]');
+      if (spinePrev) {
+        stepSpine(spinePrev.dataset.spinePrev, -1);
+        return;
+      }
+
+      const spineNext = e.target.closest('[data-spine-next]');
+      if (spineNext) {
+        stepSpine(spineNext.dataset.spineNext, 1);
+        return;
+      }
+
+      const optBtn = e.target.closest('[data-answer-option]');
+      if (optBtn) {
+        handleChoiceTap(optBtn.dataset.answerOption);
+        return;
+      }
+
+      const jumpStep = e.target.closest('[data-jump-step]');
+      if (jumpStep && !jumpStep.disabled) {
+        if (advanceTimer) clearTimeout(advanceTimer);
+        state.step = Number(jumpStep.dataset.jumpStep);
+        renderFormStep(true);
+        return;
+      }
+
+      const amendToggle = e.target.closest('[data-amend-toggle]');
+      if (amendToggle) {
+        const qid = amendToggle.dataset.amendToggle;
+        state.amendOpenId = state.amendOpenId === qid ? null : qid;
+        renderAmendList(computeResults(state.answers));
+        return;
+      }
+
+      const amendPick = e.target.closest('[data-amend-pick]');
+      if (amendPick) {
+        const [qid, optId] = amendPick.dataset.amendPick.split(':');
+        const q = CONTEXT_QUESTIONS[qid];
+        const opt = getContextOption(qid, optId);
+        state.answers[qid] = optId;
+        state.amendOpenId = null;
+        renderResult(`Changed ${q.shortLabel.toLowerCase()} to "${opt.label}".`);
+        return;
+      }
+
+      const amendFilterBtn = e.target.closest('[data-amend-filter]');
+      if (amendFilterBtn) {
+        state.amendFilter = amendFilterBtn.dataset.amendFilter;
+        renderAmendList(computeResults(state.answers));
+        return;
+      }
+
+      const scaleTile = e.target.closest('[data-scale-tile]');
+      if (scaleTile && e.detail > 0 && Date.now() - justChangedStmtTime > 150) {
+        const radio = scaleTile.querySelector('input[type="radio"]');
+        if (radio && radio.checked) {
+          handleStatementSelection(radio.dataset.scaleRadio, Number(radio.value), true);
+        }
+      }
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('[data-scale-tile]')) {
+        lastScalePointerTime = Date.now();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const formRadio = e.target.closest('[data-scale-radio]');
+      if (formRadio) {
+        justChangedStmtTime = Date.now();
+        const fromPointer = Date.now() - lastScalePointerTime < 500;
+        handleStatementSelection(formRadio.dataset.scaleRadio, Number(formRadio.value), fromPointer);
+        return;
+      }
+
+      const amendRadio = e.target.closest('[data-amend-stmt]');
+      if (amendRadio) {
+        const stmtId = amendRadio.dataset.amendStmt;
+        const val = Number(amendRadio.value);
+        state.answers.statements[stmtId] = val;
+        const label = getScaleLabel(val);
+        renderResult(`Changed statement to ${label}.`);
+        const restored = document.querySelector(`input[name="amend-${stmtId}"][value="${val}"]`);
+        if (restored) restored.focus({ preventScroll: true });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && state.view === 'form' && e.target.matches('[data-scale-radio]')) {
+        e.preventDefault();
+        if (advanceTimer) clearTimeout(advanceTimer);
+        if (!e.target.checked) {
+          e.target.checked = true;
+          handleStatementSelection(e.target.dataset.scaleRadio, Number(e.target.value), false);
+        } else {
+          advanceFormStep();
+        }
+      }
+    });
+
+    document.getElementById('landing-ten-toggle').addEventListener('click', (e) => {
+      state.landingFieldsOpen = !state.landingFieldsOpen;
+      const sec = document.getElementById('all-fields-landing');
+      sec.hidden = !state.landingFieldsOpen;
+      e.currentTarget.setAttribute('aria-expanded', state.landingFieldsOpen ? 'true' : 'false');
+      if (state.landingFieldsOpen) {
+        renderSpines('landing');
+        sec.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('form-back-btn').addEventListener('click', () => {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      if (state.step === 0) {
+        setView('landing');
+      } else {
+        state.step -= 1;
+        renderFormStep(true);
+      }
+    });
+
+    document.getElementById('form-next-btn').addEventListener('click', () => {
+      if (advanceTimer) clearTimeout(advanceTimer);
+      advanceFormStep();
+    });
+
+    document.getElementById('nextstep-more-toggle').addEventListener('click', () => {
+      state.nextStepOpen = !state.nextStepOpen;
+      renderNextSteps(computeResults(state.answers));
+    });
+
+    document.getElementById('result-amend-toggle').addEventListener('click', () => {
+      state.amendSectionOpen = !state.amendSectionOpen;
+      syncResultSections();
+      if (state.amendSectionOpen) {
+        document.getElementById('section-amend').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('result-all-toggle').addEventListener('click', () => {
+      state.allFieldsOpen = !state.allFieldsOpen;
+      syncResultSections();
+      if (state.allFieldsOpen) {
+        renderSpines('result');
+        document.getElementById('section-result-all').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('bar-link-ten').addEventListener('click', () => {
+      state.allFieldsOpen = true;
+      syncResultSections();
+      renderSpines('result');
+      document.getElementById('section-result-all').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('bar-link-amend').addEventListener('click', () => {
+      state.amendSectionOpen = true;
+      syncResultSections();
+      document.getElementById('section-amend').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('bar-primary-btn').addEventListener('click', (e) => {
+      if (e.currentTarget.dataset.barAction === 'print') {
+        window.print();
+      } else {
+        setView('landing');
+      }
+    });
+
+    document.getElementById('result-print-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('result-restart-btn').addEventListener('click', () => {
+      state.answers = { statements: {} };
+      state.step = 0;
+      state.lastTopThree = [];
+      state.amendFilter = 'top';
+      startForm();
+    });
+
+    renderSpines('landing');
+  })();
+  </script>
+</body>
+</html>

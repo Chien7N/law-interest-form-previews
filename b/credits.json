@@ -1,0 +1,72 @@
+[
+ {
+  "file": "preview/parliament.jpg",
+  "media": "image",
+  "ref": "openverse:5f1ec8e9-8a2f-40b3-9b5d-4057b18a1ed9",
+  "title": "Parliament House Canberra Dusk Panorama",
+  "creator": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "creatorUrl": "https://commons.wikimedia.org/wiki/User:JJ_Harrison",
+  "date": null,
+  "license": "CC BY-SA 3.0",
+  "licenseCode": "by-sa",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/w/index.php?curid=7533487",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Parliament_House_Canberra_Dusk_Panorama.jpg/1280px-Parliament_House_Canberra_Dusk_Panorama.jpg",
+  "width": 1280,
+  "height": 687,
+  "bytes": 135314,
+  "credit": "\"Parliament House Canberra Dusk Panorama\" by JJ Harrison (https://www.jjharrison.com.au/), CC BY-SA 3.0, via Wikimedia Commons",
+  "notes": [
+   "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+  ],
+  "saved": "2026-12-30T13:21:48.869Z"
+ },
+ {
+  "file": "preview/windfarm.jpg",
+  "media": "image",
+  "ref": "openverse:287b612a-4081-4b68-a91d-5bb536a1209a",
+  "title": "Albany Wind Farm, Western Australia",
+  "creator": "Nachoman-au",
+  "creatorUrl": "https://commons.wikimedia.org/w/index.php?title=User:Nachoman-au&action=edit&redlink=1",
+  "date": null,
+  "license": "CC BY-SA 3.0",
+  "licenseCode": "by-sa",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/w/index.php?curid=480891",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Albany_Wind_Farm%2C_Western_Australia.jpg/1280px-Albany_Wind_Farm%2C_Western_Australia.jpg",
+  "width": 1280,
+  "height": 960,
+  "bytes": 206635,
+  "credit": "\"Albany Wind Farm, Western Australia\" by Nachoman-au, CC BY-SA 3.0, via Wikimedia Commons",
+  "notes": [
+   "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+  ],
+  "saved": "2026-12-30T13:21:51.647Z"
+ },
+ {
+  "file": "preview/sydney.jpg",
+  "media": "image",
+  "ref": "openverse:cf72b91c-15d3-4d5e-be0e-bbf7e5087a2b",
+  "title": "Sydney Skyline from Darling Harbour. (21301509972)",
+  "creator": "Bernard Spragg. NZ from Christchurch, New Zealand",
+  "creatorUrl": "https://www.flickr.com/people/88123769@N02",
+  "date": null,
+  "license": "CC0",
+  "licenseCode": "cc0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "creditRequired": false,
+  "page": "https://commons.wikimedia.org/w/index.php?curid=70521588",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Sydney_Skyline_from_Darling_Harbour._%2821301509972%29.jpg/1280px-Sydney_Skyline_from_Darling_Harbour._%2821301509972%29.jpg",
+  "width": 1280,
+  "height": 792,
+  "bytes": 281877,
+  "credit": "\"Sydney Skyline from Darling Harbour. (21301509972)\" by Bernard Spragg. NZ from Christchurch, New Zealand, CC0, via Wikimedia Commons",
+  "notes": [],
+  "saved": "2026-12-30T13:21:56.824Z"
+ }
+]

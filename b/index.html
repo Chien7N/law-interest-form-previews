@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en-AU">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bar Table, hear from people who do law</title>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:400;font-display:swap;src:url(bric-400.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(bric-600.woff2) format("woff2")}
+:root{
+  --bg:#17362e; --surface:#21473d; --paper:#f1f3ee; --paper-2:#e1e7de;
+  --ink:#12201b; --on-bg:#f1f3ee; --soft:#bfd0c7; --pink:#f08aae; --pink-ink:#2b0a16;
+  --small:.875rem; --body:clamp(1.0625rem,1rem + .25vw,1.1875rem); --lead:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --say:clamp(1.5rem,.9rem + 1.6vw,2.25rem); --head:clamp(2rem,1.3rem + 2.2vw,3rem);
+  --edge:clamp(16px,3vw,32px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font:400 var(--body)/1.5 "Bricolage Grotesque","Avenir Next",system-ui,sans-serif;color:var(--on-bg);background:var(--bg);overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h1{font-size:var(--head)} h2{font-size:var(--head)} h3{font-size:var(--lead);letter-spacing:-.01em;line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.paper :focus-visible,.paper:focus-visible{outline-color:#8d1743}
+[tabindex="-1"]:focus{outline:none}
+.wrap{padding-inline:var(--edge);max-width:1500px;margin-inline:auto}
+img{display:block;max-width:100%}
+
+header.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.name{font-weight:600;font-size:var(--lead);letter-spacing:-.03em;text-decoration:none;min-height:44px;display:flex;align-items:center}
+header.bar nav{display:flex;gap:clamp(12px,2.5vw,32px)}
+header.bar nav a{min-height:44px;display:flex;align-items:center;font-size:1rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;background:var(--pink);color:var(--pink-ink);font-weight:600;text-decoration:none;text-align:center;transition:transform .15s,background-color .15s}
+.btn:hover{background:#f7a9c4}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:#2a4038}
+.plain{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+.paper{background:var(--paper);color:var(--ink)}
+
+/* landing */
+.hero{display:grid;gap:12px}
+.card{position:relative;padding:40px clamp(20px,4vw,56px) 32px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--pink)}
+.card h1{max-width:13ch;font-size:clamp(2.5rem,.5rem + 5vw,5.4rem);line-height:.95;letter-spacing:-.04em}
+@media(max-width:899px){.card h1{max-width:13ch;font-size:clamp(2.25rem,9.4vw,4.5rem)}}
+.card .lede{max-width:34ch;font-size:var(--lead);line-height:1.35}
+.card .private{max-width:40ch;font-size:1rem}
+.pics{display:grid;gap:12px;grid-template-columns:1fr 1fr;grid-template-rows:220px 130px;min-width:0}
+.pic{overflow:hidden;position:relative;min-width:0}
+.pic:first-child{grid-column:1/-1}
+.pic img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.say{font-size:var(--say);line-height:1.18;letter-spacing:-.02em;font-weight:600;text-wrap:pretty}
+.say::before{content:"\201C";margin-left:-.42em}
+.say::after{content:"\201D"}
+.who{margin-top:14px;font-size:1rem}
+@media(min-width:900px){
+  .hero{grid-template-columns:7fr 5fr;min-height:calc(100svh - 84px)}
+  .pics{grid-template-rows:3fr 2fr}
+}
+
+section.block{margin-top:clamp(80px,11vw,160px)}
+.intro{display:grid;gap:16px;margin-bottom:32px}
+.intro p{max-width:52ch}
+@media(min-width:900px){.intro{grid-template-columns:1fr 1fr;align-items:end;gap:32px}}
+
+/* folders */
+.folders{display:flex;flex-direction:column}
+.folder{display:grid;grid-template-columns:1fr;gap:4px;width:100%;padding:18px var(--edge) 34px;margin-top:-16px;background:var(--paper);color:var(--ink);position:relative;transition:transform .2s;text-decoration:none}
+.folder::before{content:"";position:absolute;bottom:100%;left:var(--x,0);width:min(55%,300px);height:14px;background:inherit;clip-path:polygon(0 100%,8% 0,92% 0,100% 100%)}
+.folder:first-child{margin-top:14px}
+.folder:nth-child(3n+2){background:var(--paper-2);--x:22%}
+.folder:nth-child(3n){background:var(--pink);color:var(--pink-ink);--x:44%}
+.folder:hover{transform:translateY(-6px)}
+.folder b{font-weight:600;font-size:var(--lead);letter-spacing:-.02em}
+.folder span{font-size:1rem}
+.folder:last-child{padding-bottom:20px}
+@media(min-width:900px){.folder{grid-template-columns:1fr 2fr;align-items:baseline}}
+
+.gallery{display:grid;gap:12px}
+.gallery figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{font-size:1rem;margin-top:8px}
+@media(min-width:700px){.gallery{grid-template-columns:5fr 4fr 3fr;align-items:end}.gallery img{aspect-ratio:auto!important;height:clamp(220px,26vw,380px)}}
+
+footer{margin-top:clamp(80px,11vw,160px);padding-block:0 var(--edge)}
+.back{display:grid;gap:32px;padding:48px clamp(20px,4vw,56px) 32px;clip-path:polygon(0 14px,4% 0,8% 14px,12% 0,16% 14px,20% 0,24% 14px,28% 0,32% 14px,36% 0,40% 14px,44% 0,48% 14px,52% 0,56% 14px,60% 0,64% 14px,68% 0,72% 14px,76% 0,80% 14px,84% 0,88% 14px,92% 0,96% 14px,100% 0,100% 100%,0 100%)}
+.back ul{list-style:none;display:grid;gap:8px;font-size:var(--small);overflow-wrap:anywhere}
+.back{display:block;padding-block:32px 20px}
+
+/* form */
+.form{display:grid;gap:32px;padding-bottom:32px;min-height:calc(100svh - 90px);align-content:start}
+.progress{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.progress .plain{min-width:64px}
+.track{flex:1;height:10px;background:var(--surface)}
+.track i{display:block;height:100%;background:var(--pink);transform-origin:left;transition:transform .35s}
+.progress output{font-size:1rem;white-space:nowrap}
+.q h1{margin-bottom:12px;outline:none}
+.q .aside{max-width:44ch;margin-bottom:24px;color:var(--soft)}
+.options{display:grid;gap:8px}
+.options.states{grid-template-columns:1fr 1fr}
+.opt{min-height:56px;padding:14px 18px;background:var(--paper);color:var(--ink);line-height:1.35;transition:transform .15s,background-color .15s}
+.opt:hover{background:#fff;transform:translateX(4px)}
+.opt:active{transform:scale(.985)}
+.opt[aria-pressed="true"]{background:var(--pink);color:var(--pink-ink);font-weight:600}
+.notes{padding:32px;align-self:start;min-height:340px}
+.notes h2{font-size:var(--lead);margin-bottom:20px}
+.notes dl div{margin-bottom:16px}
+.notes dt{font-size:var(--small)}
+.notes dd{font-weight:600;line-height:1.3}
+@media(max-width:899px){.notes{display:none}}
+@media(min-width:900px){.form{grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px)}}
+
+.ask{font-size:var(--lead);color:var(--soft);letter-spacing:-.01em}
+fieldset{border:0;min-width:0}
+legend{font-size:var(--say);font-weight:600;line-height:1.18;letter-spacing:-.02em;margin:14px 0 36px;min-height:3.6em;text-wrap:balance;outline:none}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));clear:both}
+.pick{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:120px;cursor:pointer;text-align:center;font-size:var(--small);line-height:1.25;padding-inline:2px}
+.pick input{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:6px 0;border-radius:50%;border:4px solid var(--on-bg);background:transparent;cursor:pointer;display:grid;place-content:center;transition:transform .15s}
+.pick:first-child input,.pick:last-child input{width:56px;height:56px;margin:0}
+.pick:nth-child(3) input{width:36px;height:36px;margin:10px 0}
+.pick:hover input{transform:scale(1.08)}
+.pick input:checked{background:var(--pink);border-color:var(--pink)}
+.pick input:checked::after{content:"";width:9px;height:18px;border:solid var(--pink-ink);border-width:0 4px 4px 0;transform:translateY(-2px) rotate(45deg)}
+.pick input:checked+span{font-weight:600;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:3px}
+.warn{min-height:1.5em;margin:8px 0;font-weight:600}
+.skills h3{margin-bottom:12px}
+.skills ul{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+.skills li{padding:14px 18px;background:var(--paper-2);display:grid;gap:2px;line-height:1.35}
+.skills li.use{background:var(--pink);color:var(--pink-ink)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.form{grid-template-columns:minmax(0,760px)!important;justify-content:center}
+legend{width:100%}
+legend h1{font-size:var(--say);line-height:1.18;letter-spacing:-.02em;outline:none}
+.q h1{margin-bottom:24px}
+.q legend h1{margin:0}
+.next{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+.next:focus-visible{position:static;width:auto;height:auto;min-height:56px;padding:12px 28px;overflow:visible;clip-path:none}
+.ten .mine{box-shadow:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.35em;font-weight:600}
+.step.lead{list-style:none;display:grid;gap:16px;align-content:start}
+.step summary,.back summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.step p{margin-top:10px}
+
+/* result */
+.top{display:grid;gap:16px;padding-block:24px 40px}
+.top p{max-width:52ch}
+.layout{display:grid;gap:32px;align-items:start}
+.sheets{display:grid;gap:56px;min-width:0}
+.sheet{position:relative;min-width:0}
+.tab{display:block;width:max-content;padding:14px 40px 6px 20px;background:var(--paper);color:var(--ink);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 100%,0 100%);min-height:52px;max-width:100%}
+.tab h2{font-size:var(--lead);letter-spacing:-.02em;line-height:1.3}
+.sheet.first .tab{min-height:64px;background:var(--pink);color:var(--pink-ink);padding-right:56px}
+.sheet.first .tab h2{font-size:var(--head)}
+.sheet.first>.body{border-top:8px solid var(--pink)}
+.body{padding:28px clamp(20px,3.5vw,48px) 32px;display:grid;gap:28px}
+.gloss{font-size:var(--lead);line-height:1.35;max-width:44ch}
+.sheet .photo{width:100%;height:clamp(150px,22vw,260px);object-fit:cover}
+.quote .say{max-width:30ch}
+.open-slot{background:var(--paper-2);padding:24px}
+.open-slot .say::before,.open-slot .say::after{content:none}
+.why{background:var(--paper-2);padding:20px 24px}
+.why h3{margin-bottom:10px}
+.why ul{list-style:none;display:grid;gap:12px}
+.why li span{display:block;font-size:var(--small)}
+.why li q{font-weight:600}
+.two{display:grid;gap:24px}
+.two h3,.try h3{margin-bottom:8px}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.try{background:var(--ink);color:var(--paper);padding:20px 24px;font-size:var(--lead);line-height:1.35}
+.said,.act{display:grid;gap:20px;align-content:start;min-width:0}
+.later{font-size:1rem}
+details.more>summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+details.more>.inner{display:grid;gap:24px;padding-top:16px}
+.editor{background:var(--surface);padding:20px}
+.editor>summary{font-weight:600;font-size:var(--lead);cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.editor label{display:block;font-size:var(--small);margin:14px 0 4px}
+.editor select{font:inherit;font-size:1rem;width:100%;min-height:48px;padding:8px;background:var(--paper);color:var(--ink);border:0;border-radius:0}
+.editor[open]>summary span{transform:rotate(45deg)}
+.moved{margin-top:14px;padding:12px;background:var(--pink);color:var(--pink-ink);font-weight:600;line-height:1.35}
+.moved:empty{display:none}
+.editor .plain{margin-top:8px}
+@media(min-width:900px){
+  .sheets{grid-template-columns:1fr 1fr;column-gap:24px;align-items:stretch}
+  .sheet{display:flex;flex-direction:column}
+  .sheet>.body{flex:1;align-content:start}
+  .sheet.first{grid-column:1/-1}
+  .sheet.first>.body{grid-template-columns:7fr 5fr}
+  .sheet.first .more{grid-column:1/-1}
+  #peek .sheet>.body,#homePeek .sheet>.body{grid-template-columns:7fr 5fr}
+  #peek .more,#homePeek .more{grid-column:1/-1}
+}
+.toast{position:fixed;left:var(--edge);right:var(--edge);bottom:12px;z-index:5;margin:0}
+
+
+.steps{display:grid;gap:12px}
+.step{padding:24px clamp(20px,3vw,32px)}
+.step h3{margin-bottom:12px}
+.step p+p,.step ul+p,.step p+ul{margin-top:10px}
+.step ul{padding-left:1.1em;display:grid;gap:8px}
+.step.lead{background:var(--pink);color:var(--pink-ink);font-size:var(--lead);line-height:1.4}
+@media(min-width:900px){.steps{grid-template-columns:5fr 4fr;align-items:start}}
+
+.ten{display:flex;flex-wrap:wrap;gap:8px}
+.ten button{min-height:48px;padding:10px 18px;background:var(--surface);transition:transform .15s}
+.ten button:hover{transform:translateY(-3px)}
+.ten button[aria-pressed="true"]{background:var(--pink);color:var(--pink-ink);font-weight:600}
+#peek{margin-top:16px}
+#peek .sheet{margin-top:8px}
+#homePeek .sheet{margin-top:32px}
+#homePeek{padding-top:1px}
+.line{margin-top:48px;max-width:56ch;font-size:var(--lead);line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px}
+
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@media(prefers-reduced-motion:no-preference){
+.drift{animation:drift 18s ease-in-out infinite alternate}
+.wait{opacity:0;transform:translateY(24px)}
+.seen{transition:opacity .55s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.card>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.card>:nth-child(2){animation-delay:.08s}.card>:nth-child(3){animation-delay:.16s}.card>:nth-child(4){animation-delay:.24s}
+.options>.opt{animation:rise .4s cubic-bezier(.2,.7,.2,1) backwards}
+.options>:nth-child(2){animation-delay:.04s}.options>:nth-child(3){animation-delay:.08s}.options>:nth-child(4){animation-delay:.12s}.options>:nth-child(n+5){animation-delay:.16s}
+}
+@keyframes drift{to{transform:scale(1.09)}}
+@media(prefers-reduced-motion:reduce){.stack>figure:not(.on){display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="bar wrap">
+  <a class="name" href="#top" data-go="home">Bar Table</a>
+  <nav aria-label="Main">
+    <a href="#fields" data-go="fields">Ten fields</a>
+    <a href="#q1" data-go="start" id="navStart">Start</a>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="wrap hero" id="hero">
+    <div class="card paper">
+      <h1>Hear from people who do law</h1>
+      <p class="lede">Find three fields of law worth exploring.</p>
+      <a class="btn dark" href="#q1" data-go="start">Start the questions</a>
+      <p class="private">Nothing is sent. Your answers stay in this tab.</p>
+    </div>
+    <div class="pics">
+      <div class="pic"><img class="drift" src="sydney.jpg" width="1280" height="792" alt="The Sydney city skyline seen across Darling Harbour"></div>
+      <div class="pic"><img src="parliament.jpg" width="1280" height="687" alt="Parliament House in Canberra at dusk"></div>
+      <div class="pic"><img src="windfarm.jpg" width="1280" height="960" alt="Wind turbines on the coast at Albany, Western Australia"></div>
+    </div>
+  </div>
+
+  <section id="fields" aria-labelledby="fields-h" hidden>
+    <div class="wrap top">
+      <h1 id="fields-h" tabindex="-1">Ten fields</h1>
+      <p>Quotations are public statements. Nobody quoted endorses this site.</p>
+    </div>
+    <div class="folders" id="folders"></div>
+    <div class="wrap" id="homePeek" aria-live="polite"></div>
+    <p class="wrap line">This is career information, not legal advice.</p>
+  </section>
+</main>
+
+<main id="form" hidden>
+  <div class="wrap form">
+    <div class="q">
+      <div class="progress">
+        <button class="plain" id="back">Back</button>
+        <div class="track" id="track" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="29"><i id="bar"></i></div>
+      </div>
+      <div id="qbody"></div>
+    </div>
+  </div>
+</main>
+
+<main id="result" hidden>
+  <div class="wrap">
+    <div class="top">
+      <h1 tabindex="-1" id="res-h">Three fields worth exploring</h1>
+      <p id="res-sub"></p>
+      <p>Quotations are public statements. Nobody quoted endorses this site.</p>
+    </div>
+    <div class="layout">
+      <details class="editor" id="editor">
+        <summary>Change an answer<span aria-hidden="true">+</span></summary>
+        <div id="edits"></div>
+        <p class="moved" id="moved" role="status"></p>
+        <button class="plain" id="again">Start again</button>
+      </details>
+      <div class="sheets" id="sheets"></div>
+    </div>
+
+    <section class="block" aria-labelledby="next-h">
+      <div class="intro"><h2 id="next-h">Your next step</h2></div>
+      <div class="steps" id="steps"></div>
+    </section>
+
+    <section class="block" aria-labelledby="all-h">
+      <div class="intro"><h2 id="all-h">All ten fields</h2></div>
+      <div class="ten" id="ten"></div>
+      <div id="peek" aria-live="polite"></div>
+      <p class="line">This is career information, not legal advice.</p>
+    </section>
+  </div>
+  <p class="moved toast" id="toast" hidden aria-hidden="true"></p>
+</main>
+
+<footer class="wrap">
+  <details class="back paper">
+    <summary>Photo credits</summary>
+    <ul style="margin-top:12px">
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=7533487">Parliament House Canberra Dusk Panorama</a> by JJ Harrison, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=480891">Albany Wind Farm, Western Australia</a> by Nachoman-au, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</li>
+        <li><a href="https://commons.wikimedia.org/w/index.php?curid=70521588">Sydney Skyline from Darling Harbour</a> by Bernard Spragg, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via Wikimedia Commons</li>
+      </ul>
+    <p style="margin-top:12px;font-size:var(--small)">Typeface: Bricolage Grotesque, SIL Open Font License.</p>
+  </details>
+</footer>
+
+<script>
+"use strict";
+const ORDER=["crime","family","community","commercial","inhouse","bar","lawmaking","environment","workplace","tech"];
+const F={
+crime:{name:"Criminal law",gloss:"You prosecute or defend people on one of their worst days.",day:"You go to court in the morning, read police material and statements, and see a client in custody.",hard:"The facts are heavy, and clients are not always glad to see you.",try:"This week, sit in your local court’s public gallery for a morning.",q:[["In an appeal you are hunting for a mistake. Your attention to detail has to be switched on.","Hayley Dean","solicitor, Legal Aid NSW","2014","https://lsj.com.au/articles/a-day-in-the-life-of-hayley-dean/"]]},
+family:{name:"Family law",gloss:"Separation, children and property.",day:"You might go to a mediation, call a worried client and prepare documents for court.",hard:"You carry other people’s sadness and have to leave it at work.",try:"This week, look up why most people try family dispute resolution before court.",q:[["learn to switch off and learn not to take those problems home","Lorelle Longbottom","family lawyer","2025","https://lsj.com.au/?p=28982"],["In between these appearances, I see or speak to clients, draft documents and letters of advice, review disclosure, and liaise with solicitors acting for the other party.","Jo Bragg","solicitor, regional Tasmania","2021","https://www.collaw.edu.au/news/2021/02/03/how-to-break-into-family-law-with-jo-bragg"]]},
+community:{name:"Community legal centres",gloss:"Free legal help for people who cannot pay.",day:"You give advice on debt, housing, violence and work. You talk to social workers and write submissions to change bad rules.",hard:"More people need help than the centre can take.",try:"This week, find your nearest community legal centre and read what it does.",q:[["Turning people away due to resource constraints is one of the most challenging aspects of this work.","Claudia Robinson","solicitor, Financial Rights Legal Centre","2026","https://lsj.com.au/articles/finding-a-rich-and-diverse-career-in-a-community-legal-centre/"]]},
+commercial:{name:"Commercial and corporate law",gloss:"Deals, companies and contracts, usually in a firm.",day:"You check a company’s documents before its sale, draft, and join calls where three teams settle one clause.",hard:"Closing a deal means long hours. At first you get small tasks.",try:"This week, read about a takeover and list who needed a lawyer.",q:[],slot:"A commercial lawyer’s words will go here"},
+inhouse:{name:"In-house lawyer",gloss:"Your one client is the company or organisation you work in.",day:"You handle a contract, a lease or a board meeting, and answer questions all day.",hard:"Everything is urgent to someone.",try:"This week, pick a brand and list five things its lawyer might check.",q:[["The flow of emails is relentless and requires constant attention.","Justin Coss","group legal counsel, AUB Group","2016","https://docket.acc.com/node/2116"]]},
+bar:{name:"Barrister",gloss:"A solicitor brings you in to argue the case in court.",day:"You read the brief, plan your questions and stand up before a judge.",hard:"You work for yourself. Months of preparation can rest on one hour.",try:"This week, join a mock trial or watch a hearing online.",q:[["you’re not doing your job if you don’t feel nervous when you stand up at the bar table.","Dr Matthew Collins AM QC","barrister","2021","https://www.supremecourt.vic.gov.au/sites/default/files/2021-05/Episode%201%20-%20Bar%20Table%20-%20transcript_0.pdf"]]},
+lawmaking:{name:"Making the law",gloss:"You work on policy and draft laws for government and parliament.",day:"You ask what a new law must achieve, write it, then write it again.",hard:"You write many drafts to tight deadlines, and nobody knows your name.",try:"This week, rewrite one section of an Act on legislation.gov.au in plain words.",photo:["parliament.jpg","Parliament House in Canberra at dusk"],q:[["The average number of drafts is about 15—sometimes you could get it done in two. The most we’ve done is 60","Annette O’Callaghan","NSW Parliamentary Counsel","2026","https://lsj.com.au/articles/keepers-of-the-book-the-people-who-draft-legislation-in-nsw/"]]},
+environment:{name:"Environment and planning",gloss:"What may be built, dug or protected, and who gets a say.",day:"You read maps and reports, visit a site, and attend council or community meetings.",hard:"Both sides may have a fair point. Matters run for years.",try:"This week, find a development notice near you and read who objected.",photo:["windfarm.jpg","Wind turbines on the coast at Albany, Western Australia"],q:[["it’s also very much about people having a say about projects and issues that affect them.","Emily Johnstone","partner, Allens","page undated","https://www.allens.com.au/people/this-is-allens/emily-johnstone/"]]},
+workplace:{name:"Work and employment",gloss:"Pay, dismissal, discrimination and safety, for workers or employers.",day:"You check hours against an award, which sets pay for a kind of job. You write letters of demand and talk settlements.",hard:"You help one person while the same thing happens to ten more.",try:"This week, find the award, or pay rules, for a job you know.",q:[["in the time we help one client, ten more people come to us for help","Seri Feldman-Gubbay","employment solicitor, Redfern Legal Centre","2023","https://lsj.com.au/articles/up-against-the-immovable-beast-story-of-a-young-employment-lawyer/"]]},
+tech:{name:"Technology and privacy",gloss:"Data, software, AI and who owns an idea.",day:"You work out how an app uses data, check a software contract or advise on a rule that is six months old.",hard:"The law is behind the technology, so answers are rarely certain.",try:"This week, find one surprise in the privacy policy of an app you use.",q:[],slot:"A technology lawyer’s words will go here"}
+};
+const STATES=["NSW","Vic","Qld","WA","SA","Tas","ACT","NT"];
+const Q=[
+{t:"Where are you now?",s:"Where you are",o:[["At high school"],["Studying law"],["Thinking about a law degree after another one"]]},
+{t:"Which state or territory?",s:"State or territory",o:STATES.map(x=>[x])},
+{t:"What would help most right now?",s:"What would help",o:[["To know what the work is really like"],["To know how to get there"],["To talk to someone who does it"]]}
+];
+const DATA={"scale":{"Strongly disagree":-2,"Disagree":-1,"Not sure":0,"Agree":1,"Strongly agree":2},"interestWeight":0.5,"fields":["crime","family","community","commercial","inhouse","bar","lawmaking","environment","workplace","tech"],"skills":{"read":"Read closely and spot what matters","write":"Write so clearly that nobody can misread it","speak":"Speak up and argue a point","listen":"Listen until people tell you the real problem","negotiate":"Find a middle that both sides can accept","organise":"Keep many jobs and deadlines moving","systems":"Work out how a business, a machine or a river works","steady":"Stay steady when things are tense or sad"},"profiles":{"crime":{"read":3,"write":1,"speak":3,"listen":2,"negotiate":1,"organise":2,"systems":0,"steady":3},"family":{"read":1,"write":2,"speak":1,"listen":3,"negotiate":3,"organise":1,"systems":1,"steady":3},"community":{"read":1,"write":2,"speak":1,"listen":3,"negotiate":1,"organise":3,"systems":0,"steady":2},"commercial":{"read":2,"write":3,"speak":0,"listen":1,"negotiate":3,"organise":3,"systems":2,"steady":1},"inhouse":{"read":1,"write":2,"speak":1,"listen":2,"negotiate":2,"organise":3,"systems":3,"steady":1},"bar":{"read":3,"write":2,"speak":3,"listen":1,"negotiate":1,"organise":1,"systems":1,"steady":2},"lawmaking":{"read":3,"write":3,"speak":0,"listen":2,"negotiate":1,"organise":2,"systems":2,"steady":1},"environment":{"read":2,"write":1,"speak":2,"listen":2,"negotiate":2,"organise":2,"systems":3,"steady":0},"workplace":{"read":2,"write":1,"speak":2,"listen":2,"negotiate":3,"organise":1,"systems":1,"steady":2},"tech":{"read":2,"write":3,"speak":1,"listen":1,"negotiate":1,"organise":1,"systems":3,"steady":1}},"statements":[{"kind":"interest","for":"crime","text":"I would like to find out what really happened before someone was arrested.","key":1},{"kind":"interest","for":"family","text":"I would like to help a family work out what happens after a separation.","key":1},{"kind":"interest","for":"community","text":"I would like to help someone who cannot afford a lawyer keep their home.","key":1},{"kind":"interest","for":"commercial","text":"I would like to be in the room when one company buys another.","key":1},{"kind":"interest","for":"inhouse","text":"I would like to be the lawyer a whole company turns to.","key":1},{"kind":"interest","for":"bar","text":"I would like to stand up in court and argue a case.","key":1},{"kind":"interest","for":"lawmaking","text":"I would like to write a law that everyone in the state has to follow.","key":1},{"kind":"interest","for":"environment","text":"I would like to help decide whether a mine or a wind farm goes ahead.","key":1},{"kind":"interest","for":"workplace","text":"I would like to get unpaid wages back for a worker.","key":1},{"kind":"interest","for":"tech","text":"I would like to decide what an app may do with people's data.","key":1},{"kind":"like","for":"read","text":"I enjoy finding the one detail in a long text that everyone else missed.","key":1},{"kind":"like","for":"write","text":"I enjoy rewriting a sentence until nobody can misread it.","key":1},{"kind":"like","for":"speak","text":"I would rather stay quiet than argue my point in front of a group.","key":-1},{"kind":"like","for":"listen","text":"I enjoy hearing someone talk through a problem, even when it takes a while.","key":1},{"kind":"like","for":"negotiate","text":"When two friends disagree, I would rather leave them to it.","key":-1},{"kind":"like","for":"organise","text":"Having many small deadlines at once wears me out.","key":-1},{"kind":"like","for":"systems","text":"I enjoy working out how a machine, a business or a game really works.","key":1},{"kind":"like","for":"steady","text":"I want to avoid work where people are upset.","key":-1},{"kind":"done","for":"read","text":"In the past year I read something long and difficult to the end because I wanted to.","key":1},{"kind":"done","for":"write","text":"In the past year I rewrote a piece of work several times to make it clearer.","key":1},{"kind":"done","for":"speak","text":"In the past year I spoke up in front of a group when people disagreed with me.","key":1},{"kind":"done","for":"listen","text":"In the past year someone came to me to talk about a problem.","key":1},{"kind":"done","for":"negotiate","text":"In the past year I helped two people settle a disagreement.","key":1},{"kind":"done","for":"organise","text":"In the past year I kept a project, a team or an event on schedule.","key":1},{"kind":"done","for":"systems","text":"In the past year I taught myself how something complicated works.","key":1},{"kind":"done","for":"steady","text":"In the past year I stayed calm and helped when someone was very upset.","key":1}]};
+const SCALE=Object.keys(DATA.scale), SK=Object.keys(DATA.skills), ST=DATA.statements;
+/* fixed mixed order: kinds never repeat back to back, and a skill's two statements sit far apart */
+{const I=ST.filter(x=>x.kind==="interest"),L=ST.filter(x=>x.kind==="like"),D=ST.filter(x=>x.kind==="done");
+D.push(...D.splice(0,4));const mix=[];
+for(let n=0;n<2;n++)mix.push(I.shift(),L.shift(),I.shift(),D.shift());
+while(I.length)mix.push(I.shift(),L.shift(),D.shift());
+Q.splice(2,0,...mix.map(x=>({t:x.text,s:x.text,st:x,o:SCALE.map(o=>[o])})));}
+const N=Q.length, LAST=N-1;
+
+/* answers[i]: option index, null for unanswered. Kept in this tab only. */
+let answers=Array(N).fill(null), step=0, lastTop=null;
+try{const s=JSON.parse(sessionStorage.getItem("bt2"));if(Array.isArray(s)&&s.length===N)answers=s.map((v,i)=>Number.isInteger(v)&&v>=0&&v<Q[i].o.length?v:null)}catch(e){}
+const save=()=>{try{sessionStorage.setItem("bt2",JSON.stringify(answers))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const label=i=>answers[i]===null?"":Q[i].o[answers[i]][0];
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function score(a){
+  const raw={interest:{},like:{},done:{}}, button=[];
+  Q.forEach((q,i)=>{if(!q.st)return;const x=q.st, v=a[i]===null?0:DATA.scale[SCALE[a[i]]];
+    raw[x.kind][x.for]=v*x.key; if(x.kind!=="done")button.push(a[i])});
+  const none=button.every(b=>b===button[0]);
+  const lean={}, pts={};
+  for(const f of ORDER){
+    const p=DATA.profiles[f], mean=SK.reduce((t,k)=>t+p[k],0)/SK.length;
+    lean[f]=Object.fromEntries(SK.map(k=>[k,p[k]-mean]));
+    const fit=SK.reduce((t,k)=>t+lean[f][k]*raw.like[k]/2,0)/SK.reduce((t,k)=>t+Math.abs(lean[f][k]),0);
+    pts[f]=DATA.interestWeight*raw.interest[f]/2+(1-DATA.interestWeight)*fit;
+  }
+  const round=x=>Math.round(x*1e9);
+  const top=none?["crime","commercial","community"]:[...ORDER].sort((x,y)=>round(pts[y])-round(pts[x])||ORDER.indexOf(x)-ORDER.indexOf(y)).slice(0,3);
+  return{pts,top,none,lean,...raw};
+}
+const leans=f=>[...SK].sort((x,y)=>DATA.profiles[f][y]-DATA.profiles[f][x]||SK.indexOf(x)-SK.indexOf(y)).slice(0,3);
+function skillNote(r,k){
+  const v=r.like[k], d=r.done[k];
+  if(r.none)return["open","We cannot tell yet. Try it once."];
+  if(v>0&&d>0)return["use","You already use this."];
+  if(v>0)return["next","You would enjoy it. Practise it next."];
+  if(v===0)return["open","Worth trying once."];
+  return["know","You may not like it, and this field needs it. Ask someone in the job."];
+}
+const skillsHTML=(id,r)=>`<div class="skills"><h3>Skills it leans on</h3><ul>${leans(id).map(k=>{const[c,t]=skillNote(r,k);return `<li class="${c}"><strong>${DATA.skills[k]}</strong><span>${t}</span></li>`}).join("")}</ul>
+</div>`;
+
+/* ---------- field sheet ---------- */
+function quoteHTML(f){
+  if(!f.q.length)return `<div class="open-slot"><p class="say">${f.slot}</p></div>`;
+  return f.q.map(([t,n,r,y,u])=>`<figure class="quote"><blockquote cite="${u}"><p class="say">${t}</p></blockquote><figcaption class="who"><strong>${n}</strong>, ${r}, ${y}. <a href="${u}" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>`).join("");
+}
+function whyHTML(id,r){
+  const hits=r.none?[]:Q.map((q,i)=>{const x=q.st;if(!x||x.kind==="done")return null;
+    const w=x.kind==="interest"?(x.for===id?DATA.interestWeight*r.interest[id]/2:0):r.lean[id][x.for]*r.like[x.for];
+    if(w<=0)return null;
+    const said=["You strongly disagreed","You disagreed","","You agreed","You strongly agreed"][answers[i]];
+    const less=x.kind==="like"&&r.lean[id][x.for]<0?", though this field uses it less":"";
+    return{first:x.kind==="interest",w,h:`<li><span>${said}${less}</span><q>${x.text}</q></li>`}}).filter(Boolean)
+    .sort((a,b)=>b.first-a.first||b.w-a.w).slice(0,4);
+  const none=r.none?"Your answers were all the same, so they give no reason yet.":"Your answers do not point here. Use it to compare.";
+  return `<div class="why"><h3>Why it came up</h3>${hits.length?`<ul>${hits.map(x=>x.h).join("")}</ul>`:`<p>${none}</p>`}</div>`;
+}
+const laterHTML='<p class="later">Learning resources, coffee chats and practice sessions are not open yet.</p>';
+const oneQuote=(f,q)=>quoteHTML({...f,q});
+function sheetHTML(id,{first,why,skills,H="h2"}={}){
+  const f=F[id];
+  return `<article class="sheet${first?" first":""} rise"><div class="tab"><${H}>${f.name}</${H}></div><div class="body paper">
+  <div class="said"><p class="gloss">${f.gloss}</p>${oneQuote(f,f.q.slice(0,1))}</div>
+  <div class="act">${first&&f.photo?`<img class="photo" src="${f.photo[0]}" alt="${f.photo[1]}">`:""}<p class="try">${f.try}</p></div>
+  <details class="more"><summary>More<span class="sr"> about ${f.name}</span></summary><div class="inner">
+  ${why||""}${skills||""}
+  <div class="two"><div><h3>What a day holds</h3><p>${f.day}</p></div><div><h3>The hard part</h3><p>${f.hard}</p></div></div>
+  ${f.q.length>1?oneQuote(f,f.q.slice(1)):""}${laterHTML}</div></details>
+  </div></article>`;
+}
+
+/* ---------- next step ---------- */
+function stepsHTML(top){
+  const who=answers[0]??0, st=STATES[answers[1]??0], want=answers[LAST]??0, field=F[top[0]].name.toLowerCase();
+  const local={
+    NSW:["Graduate applications run 22 February to 4 April 2027, for jobs starting 2028.","Summer clerkships, short placements at firms, open 9 June 2027 and close 4 or 11 July. Offers come on 8 September. They are for final and second-last year students.","NSW is planning to change PLT from 2028. It is a proposal, so check before you plan."],
+    Vic:["In Vic, 12 months of supervised work can replace the PLT course.","In 2026, applications for clerkships, short placements at firms, ran 6 July to 9 August. We have not confirmed 2027 dates."],
+    Qld:["Qld applications for 2026–27 clerkships closed on 7 August 2026.","Clerkships are short placements at firms. We have not confirmed the next dates."]
+  }[st]||[`Check ${st} dates and training rules with its admission authority.`];
+  const how=who===0?`In ${st} or anywhere, there is no single ATAR for law.`:who===2?`In ${st}, take a JD, then practical training and admission.`:local[0];
+  const lines=[`Try the ${field} task above.`,how,who===0?"Ask your careers adviser who they know in law.":"Ask a lecturer or your law society for a contact."];
+  const order=[want,...[0,1,2].filter(i=>i!==want)];
+  const route=who===0
+    ?`<p>Law can be your first degree, an LLB, often joined with another. You can also finish any degree and then take a JD, a law degree for graduates.</p><p>ANU’s 2027 LLB guarantees entry at a selection rank of 97. UNE’s lowest rank offered in 2026 was 80.30 with adjustments. UNSW has dropped its Law Admission Test for 2027.</p><p>If you miss your mark, another degree and then a JD is a normal route. Check each university’s page for your start year.</p>`
+    :`${who===2?"<p>A JD is a law degree for people with another degree. After it, you follow the same path as other law students.</p>":""}<p>After the degree comes practical legal training (PLT), then admission by the Supreme Court of a state or territory, then a practising certificate.</p>${local.map(t=>`<p>${t}</p>`).join("")}`;
+  return `<ul class="step lead">${order.map(i=>`<li>${lines[i]}</li>`).join("")}</ul>
+  <details class="step paper"><summary>More</summary>${route}
+  <p>64% of Australian solicitors work in private practice, such as law firms. The rest are in companies, government and community centres (2024 National Profile of Solicitors).</p>
+  <p>Ask someone in ${field} “What did you do yesterday?” and “What do you wish you had known?”</p>
+  <p>Facts checked 31 December 2026.</p></details>`;
+}
+
+/* ---------- result ---------- */
+function renderResult(changed){
+  const r=score(answers);
+  $("res-sub").textContent=r.none?"Your answers were all the same. Start with these three different fields.":"They are not a verdict on you.";
+  $("sheets").innerHTML=r.top.map((id,n)=>sheetHTML(id,{first:!n,why:whyHTML(id,r),skills:skillsHTML(id,r)})).join("");
+  $("steps").innerHTML=stepsHTML(r.top);
+  $("ten").innerHTML=ORDER.map(id=>`<button data-peek="${id}" data-into="peek" aria-pressed="false"${r.top.includes(id)?' class="mine"':""}>${F[id].name}${r.top.includes(id)?'<span class="sr">, one of your three</span>':""}</button>`).join("");
+  $("peek").innerHTML="";
+  if(changed){
+    const out=lastTop.filter(f=>!r.top.includes(f)), inn=r.top.filter(f=>!lastTop.includes(f));
+    let m;
+    if(inn.length)m=`${inn.map(f=>F[f].name).join(" and ")} came in. ${out.map(f=>F[f].name).join(" and ")} dropped out.`;
+    else if(r.top.join()!==lastTop.join())m=`Same three, new order. ${F[r.top[0]].name} is now first.`;
+    else m="Saved. Your three fields are the same.";
+    $("moved").textContent=m;
+    const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t.h);t.h=setTimeout(()=>t.hidden=true,4000);
+  }else{$("moved").textContent="";$("toast").hidden=true}
+  lastTop=r.top;
+}
+function renderEditor(){
+  $("edits").innerHTML=Q.map((q,i)=>`<label for="e${i}">${q.s}</label><select id="e${i}" data-i="${i}">${q.o.map((o,j)=>`<option value="${j}"${answers[i]===j?" selected":""}>${esc(o[0])}</option>`).join("")}</select>`).join("");
+}
+
+/* ---------- form ---------- */
+function renderQ(){
+  const q=Q[step];
+  $("track").setAttribute("aria-valuenow",step+1);
+  $("bar").style.transform=`scaleX(${(step+1)/N})`;
+  if(q.st){
+    $("qbody").innerHTML=`<div class="rise"><form id="scale" novalidate><fieldset><legend><h1 id="qh" tabindex="-1">${q.t}</h1></legend>
+    <div class="scale">${SCALE.map((t,j)=>`<label class="pick"><input type="radio" name="a" value="${j}"${answers[step]===j?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>
+    <p class="warn" id="warn" role="alert"></p>
+    <button class="btn next" type="submit">${step===LAST?"See my fields":"Next"}</button></form></div>`;
+  }else{
+    const btn=(t,v)=>`<button class="opt" data-v="${v}" aria-pressed="${answers[step]===v}">${t}</button>`;
+    $("qbody").innerHTML=`<div class="rise"><h1 tabindex="-1" id="qh">${q.t}</h1><div class="options${step===1?" states":""}" role="group" aria-labelledby="qh">${q.o.map((o,j)=>btn(o[0],j)).join("")}</div></div>`;
+  }
+}
+const advance=()=>go(step<LAST?`q${step+2}`:"result");
+/* a tap moves on; arrow keys only choose, and Enter or Next moves on */
+function choose(v){if(busy)return;busy=true;answers[step]=v;save();setTimeout(()=>{busy=false;advance()},calm?60:260)}
+$("qbody").addEventListener("change",e=>{if(e.target.name==="a"){answers[step]=+e.target.value;save();$("warn").textContent=""}});
+$("qbody").addEventListener("click",e=>{if(e.target.name==="a"&&tapped){tapped=false;choose(+e.target.value)}});
+let tapped=false;
+$("qbody").addEventListener("pointerup",e=>{tapped=!!e.target.closest(".pick")});
+$("qbody").addEventListener("keydown",e=>{tapped=false;if(e.target.name==="a"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.checked=true;choose(+e.target.value)}});
+$("qbody").addEventListener("submit",e=>{e.preventDefault();if(answers[step]===null){$("warn").textContent="Pick one first.";return}advance()});
+
+/* ---------- routing ---------- */
+function route(focus){
+  let h=location.hash.slice(1);
+  let m=/^q(\d+)$/.exec(h);if(m&&(+m[1]<1||+m[1]>N))m=null;
+  const firstGap=answers.indexOf(null);
+  let view=m?"form":h==="result"?"result":"home";
+  if(view==="form"){step=+m[1]-1;if(firstGap>-1&&step>firstGap){history.replaceState(null,"",`#q${firstGap+1}`);step=firstGap}}
+  if(view==="result"&&firstGap>-1){history.replaceState(null,"",`#q${firstGap+1}`);view="form";step=firstGap}
+  for(const v of["home","form","result"])$(v).hidden=v!==view;
+  document.querySelector("footer").hidden=view==="form";
+  document.querySelector("header nav").hidden=view==="form";
+  const list=view==="home"&&h==="fields";
+  $("hero").hidden=list;$("fields").hidden=!list;
+  $("navStart").hidden=view==="home"&&!list;
+  if(view==="form"){renderQ();scrollTo(0,0);if(focus)$("qh").focus({preventScroll:true})}
+  else if(view==="result"){renderEditor();renderResult();scrollTo(0,0);if(focus)$("res-h").focus({preventScroll:true})}
+  else if(list){scrollTo(0,0);if(focus)$("fields-h").focus({preventScroll:true})}
+  else scrollTo(0,0);
+  requestAnimationFrame(reveal);
+}
+const go=h=>{history.pushState(null,"",h?`#${h}`:location.pathname+location.search);route(true)};
+addEventListener("popstate",()=>route(true));
+
+let busy=false;
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");
+  if(g){e.preventDefault();const k=g.dataset.go;
+    if(k==="start"){const i=answers.indexOf(null);if(i<0){answers=Array(N).fill(null);save()}go(`q${i<0?1:i+1}`)}
+    else go(k==="fields"?"fields":"");return}
+  const o=e.target.closest(".opt");
+  if(o&&!busy){busy=true;answers[step]=+o.dataset.v;save();
+    o.parentNode.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",b===o));
+    setTimeout(()=>{busy=false;advance()},calm?0:240);return}
+  const p=e.target.closest("[data-peek]");
+  if(p){const box=$(p.dataset.into), was=p.getAttribute("aria-pressed")==="true";
+    document.querySelectorAll(`[data-into="${p.dataset.into}"]`).forEach(b=>{b.setAttribute("aria-pressed","false");b.setAttribute("aria-expanded","false")});
+    if(was){box.innerHTML="";return}
+    p.setAttribute("aria-pressed","true");p.setAttribute("aria-expanded","true");
+    box.innerHTML=sheetHTML(p.dataset.peek,{H:"h2"});
+    box.firstElementChild.scrollIntoView({behavior:calm?"auto":"smooth",block:"nearest"})}
+});
+$("back").addEventListener("click",()=>go(step?`q${step}`:""));
+$("edits").addEventListener("change",e=>{const i=+e.target.dataset.i;answers[i]=+e.target.value;save();renderResult(true)});
+$("again").addEventListener("click",()=>{answers=Array(N).fill(null);save();go("q1")});
+
+/* ---------- entrances: content is visible unless script has queued it ---------- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("seen");x.target.classList.remove("wait");io.unobserve(x.target)}}),{rootMargin:"0px 0px -5% 0px"});
+function reveal(){if(calm)return;document.querySelectorAll(".intro>*,.folder,.step,.ten>button,.line").forEach((el,i)=>{if(el.dataset.r||!el.offsetParent||el.getBoundingClientRect().top<innerHeight)return;el.dataset.r=1;el.style.transitionDelay=(i%3)*70+"ms";el.classList.add("wait");io.observe(el);el.addEventListener("transitionend",()=>{el.classList.remove("seen");el.style.transitionDelay=""},{once:true})})}
+
+/* ---------- landing ---------- */
+$("folders").innerHTML=ORDER.map(id=>`<button class="folder" data-peek="${id}" data-into="homePeek" aria-pressed="false" aria-expanded="false"><b>${F[id].name}</b></button>`).join("");
+route(false);
+reveal();
+</script>
+</body>
+</html>

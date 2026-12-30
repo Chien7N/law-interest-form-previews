@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en-AU">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Law Paths</title>
+<style>
+/* Keep OFL.txt with this file. */
+:root { --taste-gap-familjengrotesk: -0.025em; }
+.ts-title {
+  font-family: "Familjen Grotesk", system-ui, sans-serif;
+  font-weight: 410;
+  letter-spacing: var(--taste-gap-familjengrotesk);
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("data:font/woff2;base64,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") format("woff2");
+}
+*{box-sizing:border-box}
+:root{--paper:#f6e9df;--ink:#241911;--muted:#615047;--pad:clamp(22px,4vw,100px);--light:#fffaf5}
+body{margin:0;font:400 clamp(18px,1.42vw,24px)/1.38 "Familjen Grotesk",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2{font-weight:410;letter-spacing:-.032em;line-height:1.02;text-wrap:balance}
+h3{font-size:1.22em;font-weight:600;line-height:1.12}
+button,a,summary,input,label{cursor:pointer;touch-action:manipulation;color:inherit}
+button{border:0;background:transparent;padding:0;font:inherit;min-height:44px}
+a,summary,.link{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.22em}
+:focus-visible{outline:3px solid #1266b0;outline-offset:4px}
+h1:focus{outline:none}
+img{display:block;object-fit:cover;width:100%;height:100%;min-height:0}
+.brand{font-size:clamp(24px,2vw,42px);font-weight:680;letter-spacing:-.025em;line-height:1}
+.small,footer,figcaption{font-size:clamp(16px,1.18vw,20px);color:var(--muted)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--pad)}
+footer button{margin-left:auto}
+.ts-track{display:grid;grid-template-columns:7fr 2.7fr;grid-template-rows:auto minmax(380px,1fr);gap:var(--pad);padding:var(--pad);min-height:100svh}
+.title{font-size:7.35vw;line-height:.98;grid-area:1/1/2/3}
+.ts-track .brand{grid-area:1/2;justify-self:end;align-self:start;margin-top:.5vw}
+.frame{position:relative}
+.frame img{position:absolute;inset:0}
+.action{align-self:end;display:grid;gap:15px}
+.context{font-size:clamp(22px,2.1vw,44px);line-height:1.17;letter-spacing:-.015em;margin-bottom:1em;text-wrap:pretty}
+.ts-button{background:var(--ink);color:var(--paper);font-size:clamp(20px,1.65vw,30px);font-weight:510;min-height:3.125em;padding:.78em 1.42em;border-radius:.45em}
+.action .small{text-align:center}
+.quiz{display:grid;grid-template-columns:40fr 60fr;min-height:100svh;background:var(--light)}
+.sheet{padding:3vw 6vw 5vw;display:flex;flex-direction:column}
+.bar,.top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+progress{width:35%;height:6px;border:none;appearance:none;background:#eaded3;accent-color:var(--ink)}
+progress::-webkit-progress-bar{background:#eaded3}
+progress::-webkit-progress-value{background:var(--ink)}
+.question{margin:auto 0;padding:42px 0}
+.question h1{font-size:clamp(32px,3.25vw,74px);line-height:1.08;text-wrap:pretty}
+.choices{margin-top:clamp(32px,4vw,80px);display:grid;gap:10px}
+.states{grid-template-columns:1fr 1fr}
+.choices label{display:flex;align-items:center;gap:16px;position:relative;background:#f3e9e1;border-radius:8px;padding:14px 20px;min-height:56px}
+input{appearance:none;margin:0;width:24px;height:24px;border:1.6px solid currentColor;border-radius:50%;flex:none}
+input:checked{background:currentColor;box-shadow:inset 0 0 0 5px var(--ink)}
+label:has(:checked){background:var(--ink);color:var(--light)}
+label:has(:focus-visible){outline:3px solid #1266b0;outline-offset:2px}
+input:focus-visible{outline:none}
+.top{padding:2vw var(--pad)}
+.tools{display:flex;gap:clamp(16px,3vw,60px);font-size:clamp(16px,1.3vw,22px)}
+.intro{padding:3vw var(--pad) 4vw}
+.intro h1{font-size:clamp(44px,6vw,120px)}
+.intro p{margin-top:16px;max-width:62ch}
+.spread{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--light)}
+.spread .frame{min-height:44vw}
+.copy{padding:5vw var(--pad);align-self:center}
+.copy h2{font-size:clamp(44px,4.25vw,96px);margin-bottom:18px}
+.primary h2{font-size:clamp(51px,5.45vw,130px)}
+.copy>p{max-width:44ch}
+figure,.slot{margin:2.1em 0}
+blockquote{font-size:clamp(24px,2.1vw,44px);letter-spacing:-.017em;line-height:1.17;text-wrap:pretty}
+figcaption{margin-top:14px}
+.slot{color:var(--muted);border:2px dashed #b09987;padding:1em;text-align:center}
+.copy button{margin-top:20px}
+.reverse{grid-template-columns:56fr 44fr;background:var(--paper)}
+.reverse .frame{order:1;margin:var(--pad) var(--pad) var(--pad) 0;min-height:32vw}
+.reverse img{object-position:80% center}
+.last{grid-template-columns:42fr 58fr}
+.last .copy{padding-inline:7vw}
+.next{padding:6vw var(--pad);display:grid;grid-template-columns:42fr 58fr}
+.next h2{font-size:clamp(40px,4.6vw,100px)}
+.next p+p{margin-top:9px}
+.panorama{height:18vw}
+details{margin-top:22px}
+details p{max-width:48ch;margin-top:18px}
+dialog{border:0;padding:0;background:var(--light);color:inherit;width:min(720px,95vw);max-height:90svh;overscroll-behavior:contain}
+dialog::backdrop{background:#21140c88}
+body:has(dialog[open]){overflow:hidden}
+.dialogbar{position:sticky;top:0;background:var(--light);display:flex;justify-content:space-between;padding:12px 6%;align-items:center;z-index:1}
+.dialogbar button:last-child{margin-left:auto}
+.content{padding:0 6% 7%}
+.content h2{font-size:clamp(36px,4vw,60px);margin-bottom:24px}
+.content h3{margin:1.4em 0 .45em}
+.content p+p{margin-top:1em}
+.content figure{margin:1.5em 0}
+.option{display:block;width:100%;padding:14px 0;text-align:left}
+.option span{display:block;font-weight:600}
+.list .option{font-size:1.25em}
+@media(hover:hover){
+.ts-button:hover{background:#583921}
+.link:hover,a:hover,summary:hover{text-decoration-thickness:.14em}
+.option:hover{text-decoration:underline}
+label:not(:has(:checked)):hover{background:#ead6c5}
+}
+@media(prefers-reduced-motion:no-preference){
+.question,.content{animation:arrive .22s ease-out}
+.ts-button{transition:background .18s}
+@keyframes arrive{from{transform:translateY(7px);opacity:.35}}
+}
+@media(max-width:950px){
+.ts-track{grid-template-columns:6fr 3fr}
+.quiz{grid-template-columns:34fr 66fr}
+}
+@media(max-width:760px){
+.ts-track{grid-template-columns:1fr;grid-template-rows:auto minmax(235px,1fr) auto auto;gap:24px;min-height:100svh;padding-bottom:26px}
+.ts-track .brand{grid-area:1/1;justify-self:start;margin:0}
+.title{grid-area:3/1;font-size:clamp(38px,12vw,72px);max-width:14ch;text-wrap:balance}
+.ts-track .frame{grid-area:2/1}
+.ts-track img{object-position:53% 46%}
+.context{font-size:20px;max-width:32ch;margin:0 0 10px}
+.action{gap:12px}
+.quiz{display:block}
+.quiz .frame{height:clamp(104px,23svh,300px)}
+.quiz img{object-position:45% 57%}
+.sheet{padding:12px var(--pad) 24px}
+.question{padding:clamp(16px,3svh,32px) 0}
+.question h1{font-size:clamp(25px,7.35vw,40px)}
+.choices{margin-top:26px;gap:8px}
+.choices label{padding:12px 15px;min-height:52px;gap:12px}
+.top{padding:16px var(--pad);flex-wrap:wrap;gap:4px 14px}
+.tools{gap:14px}
+.intro{padding:24px var(--pad) 36px}
+.spread,.next{display:block}
+.spread .frame{margin:0;height:65vw}
+.spread img{object-position:47% 54%}
+.reverse img{object-position:75% 60%}
+.copy,.last .copy,.next{padding:36px var(--pad) 48px}
+.copy h2{font-size:clamp(34px,9.6vw,52px)}
+.primary h2{font-size:clamp(39px,11.25vw,66px)}
+figure,.slot{margin:28px 0}
+.next h2{margin-bottom:24px}
+.panorama{height:48vw;object-position:60% 50%}
+footer{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-height:720px) and (max-width:760px){
+.quiz .frame{height:14svh}
+.question{padding:8px 0}
+.choices{margin-top:16px}
+.choices label{min-height:46px;padding-block:8px}
+}
+@media(forced-colors:active){input{appearance:auto}}
+</style>
+</head>
+<body>
+<main></main>
+<footer><button class="link" id="photos">Photos</button></footer>
+<dialog aria-labelledby="modalTitle"></dialog>
+<script>
+const [model,fields,photos]=[
+  {
+    "scale": {
+      "Strongly disagree": -2,
+      "Disagree": -1,
+      "Not sure": 0,
+      "Agree": 1,
+      "Strongly agree": 2
+    },
+    "interestWeight": 0.5,
+    "fields": [
+      "crime",
+      "family",
+      "community",
+      "commercial",
+      "inhouse",
+      "bar",
+      "lawmaking",
+      "environment",
+      "workplace",
+      "tech"
+    ],
+    "skills": {
+      "read": "Read closely and spot what matters",
+      "write": "Write so clearly that nobody can misread it",
+      "speak": "Speak up and argue a point",
+      "listen": "Listen until people tell you the real problem",
+      "negotiate": "Find a middle that both sides can accept",
+      "organise": "Keep many jobs and deadlines moving",
+      "systems": "Work out how a business, a machine or a river works",
+      "steady": "Stay steady when things are tense or sad"
+    },
+    "profiles": {
+      "crime": {
+        "read": 3,
+        "write": 1,
+        "speak": 3,
+        "listen": 2,
+        "negotiate": 1,
+        "organise": 2,
+        "systems": 0,
+        "steady": 3
+      },
+      "family": {
+        "read": 1,
+        "write": 2,
+        "speak": 1,
+        "listen": 3,
+        "negotiate": 3,
+        "organise": 1,
+        "systems": 1,
+        "steady": 3
+      },
+      "community": {
+        "read": 1,
+        "write": 2,
+        "speak": 1,
+        "listen": 3,
+        "negotiate": 1,
+        "organise": 3,
+        "systems": 0,
+        "steady": 2
+      },
+      "commercial": {
+        "read": 2,
+        "write": 3,
+        "speak": 0,
+        "listen": 1,
+        "negotiate": 3,
+        "organise": 3,
+        "systems": 2,
+        "steady": 1
+      },
+      "inhouse": {
+        "read": 1,
+        "write": 2,
+        "speak": 1,
+        "listen": 2,
+        "negotiate": 2,
+        "organise": 3,
+        "systems": 3,
+        "steady": 1
+      },
+      "bar": {
+        "read": 3,
+        "write": 2,
+        "speak": 3,
+        "listen": 1,
+        "negotiate": 1,
+        "organise": 1,
+        "systems": 1,
+        "steady": 2
+      },
+      "lawmaking": {
+        "read": 3,
+        "write": 3,
+        "speak": 0,
+        "listen": 2,
+        "negotiate": 1,
+        "organise": 2,
+        "systems": 2,
+        "steady": 1
+      },
+      "environment": {
+        "read": 2,
+        "write": 1,
+        "speak": 2,
+        "listen": 2,
+        "negotiate": 2,
+        "organise": 2,
+        "systems": 3,
+        "steady": 0
+      },
+      "workplace": {
+        "read": 2,
+        "write": 1,
+        "speak": 2,
+        "listen": 2,
+        "negotiate": 3,
+        "organise": 1,
+        "systems": 1,
+        "steady": 2
+      },
+      "tech": {
+        "read": 2,
+        "write": 3,
+        "speak": 1,
+        "listen": 1,
+        "negotiate": 1,
+        "organise": 1,
+        "systems": 3,
+        "steady": 1
+      }
+    },
+    "statements": [
+      {
+        "kind": "interest",
+        "for": "crime",
+        "text": "I would like to find out what really happened before someone was arrested.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "family",
+        "text": "I would like to help a family work out what happens after a separation.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "community",
+        "text": "I would like to help someone who cannot afford a lawyer keep their home.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "commercial",
+        "text": "I would like to be in the room when one company buys another.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "inhouse",
+        "text": "I would like to be the lawyer a whole company turns to.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "bar",
+        "text": "I would like to stand up in court and argue a case.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "lawmaking",
+        "text": "I would like to write a law that everyone in the state has to follow.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "environment",
+        "text": "I would like to help decide whether a mine or a wind farm goes ahead.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "workplace",
+        "text": "I would like to get unpaid wages back for a worker.",
+        "key": 1
+      },
+      {
+        "kind": "interest",
+        "for": "tech",
+        "text": "I would like to decide what an app may do with people's data.",
+        "key": 1
+      },
+      {
+        "kind": "like",
+        "for": "read",
+        "text": "I enjoy finding the one detail in a long text that everyone else missed.",
+        "key": 1
+      },
+      {
+        "kind": "like",
+        "for": "write",
+        "text": "I enjoy rewriting a sentence until nobody can misread it.",
+        "key": 1
+      },
+      {
+        "kind": "like",
+        "for": "speak",
+        "text": "I would rather stay quiet than argue my point in front of a group.",
+        "key": -1
+      },
+      {
+        "kind": "like",
+        "for": "listen",
+        "text": "I enjoy hearing someone talk through a problem, even when it takes a while.",
+        "key": 1
+      },
+      {
+        "kind": "like",
+        "for": "negotiate",
+        "text": "When two friends disagree, I would rather leave them to it.",
+        "key": -1
+      },
+      {
+        "kind": "like",
+        "for": "organise",
+        "text": "Having many small deadlines at once wears me out.",
+        "key": -1
+      },
+      {
+        "kind": "like",
+        "for": "systems",
+        "text": "I enjoy working out how a machine, a business or a game really works.",
+        "key": 1
+      },
+      {
+        "kind": "like",
+        "for": "steady",
+        "text": "I want to avoid work where people are upset.",
+        "key": -1
+      },
+      {
+        "kind": "done",
+        "for": "read",
+        "text": "In the past year I read something long and difficult to the end because I wanted to.",
+        "key": 1
+      },
+      {
+        "kind": "done",
+        "for": "write",
+        "text": "In the past year I rewrote a piece of work several times to make it clearer.",
+        "key": 1
+      },
+      {
+        "kind": "done",
+        "for": "speak",
+        "text": "In the past year I spoke up in front of a group when people disagreed with me.",
+        "key": 1
+      },
+      {
+        "kind": "done",
+        "for": "listen",
+        "text": "In the past year someone came to me to talk about a problem.",
+        "key": 1
+      },
+      {
+        "kind": "done",
+        "for": "negotiate",
+        "text": "In the past year I helped two people settle a disagreement.",
+        "key": 1
+      },
+      {
+        "kind": "done",
+        "for": "organise",
+        "text": "In the past year I kept a project, a team or an event on schedule.",
+        "key": 1
+      },
+      {
+        "kind": "done",
+        "for": "systems",
+        "text": "In the past year I taught myself how something complicated works.",
+        "key": 1
+      },
+      {
+        "kind": "done",
+        "for": "steady",
+        "text": "In the past year I stayed calm and helped when someone was very upset.",
+        "key": 1
+      }
+    ]
+  },
+  {
+    "crime": {
+      "title": "Criminal law",
+      "day": "After a morning in court, you read police reports and statements. You visit a client in custody.",
+      "hard": "Some cases are upsetting. Some clients would rather not see you.",
+      "task": "spend a morning in the public gallery at your local court.",
+      "quotes": [
+        {
+          "text": "In an appeal you are hunting for a mistake. Your attention to detail has to be switched on.",
+          "source": "Hayley Dean, solicitor, Legal Aid NSW, 2014.",
+          "url": "https://lsj.com.au/articles/a-day-in-the-life-of-hayley-dean/"
+        }
+      ],
+      "desc": "You defend people facing criminal charges or prosecute the case against them."
+    },
+    "family": {
+      "title": "Family law",
+      "day": "You help a family talk through a disagreement in mediation. You call a worried client and prepare documents for court.",
+      "hard": "It can be hard to leave a client’s sadness at work.",
+      "task": "look up family dispute resolution and why most families try it before court.",
+      "quotes": [
+        {
+          "text": "In between these appearances, I see or speak to clients, draft documents and letters of advice, review disclosure, and liaise with solicitors acting for the other party.",
+          "source": "Jo Bragg, solicitor, regional Tasmania, 2021.",
+          "url": "https://www.collaw.edu.au/news/2021/02/03/how-to-break-into-family-law-with-jo-bragg"
+        },
+        {
+          "text": "learn to switch off and learn not to take those problems home",
+          "source": "Lorelle Longbottom, family lawyer, 2025.",
+          "url": "https://lsj.com.au/?p=28982"
+        }
+      ],
+      "desc": "You help separating families decide how to care for children and divide property."
+    },
+    "community": {
+      "title": "Community legal centres",
+      "day": "You advise people about debt, housing, violence or work. You might speak to social workers or write a proposal to change a rule.",
+      "hard": "More people need help than the centre can see.",
+      "task": "find your nearest community legal centre and see who it helps.",
+      "quotes": [
+        {
+          "text": "Turning people away due to resource constraints is one of the most challenging aspects of this work.",
+          "source": "Claudia Robinson, solicitor, Financial Rights Legal Centre, 2026.",
+          "url": "https://lsj.com.au/articles/finding-a-rich-and-diverse-career-in-a-community-legal-centre/"
+        }
+      ],
+      "desc": "You give free legal advice to people who can’t afford a lawyer."
+    },
+    "commercial": {
+      "title": "Commercial and corporate law",
+      "day": "You check documents before a company sale and draft a contract. Three teams join a call to agree on one clause.",
+      "hard": "You start with small tasks. You may work long hours as a deal closes.",
+      "task": "read about a takeover and list who needed a lawyer.",
+      "quotes": [],
+      "desc": "You help companies make deals and write contracts, usually at a law firm."
+    },
+    "inhouse": {
+      "title": "In-house lawyer",
+      "day": "You review a contract and a lease, then attend a board meeting. Colleagues ask you questions throughout the day.",
+      "hard": "Each colleague thinks their question is urgent.",
+      "task": "pick a brand you like and list five things its lawyer might check.",
+      "quotes": [
+        {
+          "text": "The flow of emails is relentless and requires constant attention.",
+          "source": "Justin Coss, group legal counsel, AUB Group, 2016.",
+          "url": "https://docket.acc.com/node/2116"
+        }
+      ],
+      "desc": "Your employer is your only client."
+    },
+    "bar": {
+      "title": "Barrister",
+      "day": "You read the case papers, plan your questions and argue the case before a judge.",
+      "hard": "You work for yourself. After months of preparation, you may have just an hour in court.",
+      "task": "watch a hearing online or take part in a mock trial or moot.",
+      "quotes": [
+        {
+          "text": "you're not doing your job if you don't feel nervous when you stand up at the bar table.",
+          "source": "Dr Matthew Collins AM QC, barrister, 2021.",
+          "url": "https://www.supremecourt.vic.gov.au/sites/default/files/2021-05/Episode%201%20-%20Bar%20Table%20-%20transcript_0.pdf"
+        }
+      ],
+      "desc": "A solicitor hires you to argue a case in court."
+    },
+    "lawmaking": {
+      "title": "Making the law",
+      "day": "You ask what a new law needs to do. Then you write and revise it.",
+      "hard": "You write many drafts under tight deadlines. Few people know who wrote the law.",
+      "task": "choose an Act on legislation.gov.au and rewrite one section in plain English.",
+      "quotes": [
+        {
+          "text": "The average number of drafts is about 15—sometimes you could get it done in two. The most we’ve done is 60",
+          "source": "Annette O'Callaghan, NSW Parliamentary Counsel, 2026.",
+          "url": "https://lsj.com.au/articles/keepers-of-the-book-the-people-who-draft-legislation-in-nsw/"
+        }
+      ],
+      "desc": "You help shape government policy and write laws."
+    },
+    "environment": {
+      "title": "Environment and planning",
+      "day": "You study maps and reports, visit a site and attend a council or community meeting.",
+      "hard": "Both sides may have a fair point. A case can last years.",
+      "task": "find a local development notice and check who objected.",
+      "quotes": [
+        {
+          "text": "it's also very much about people having a say about projects and issues that affect them.",
+          "source": "Emily Johnstone, partner, Allens (page undated).",
+          "url": "https://www.allens.com.au/people/this-is-allens/emily-johnstone/"
+        }
+      ],
+      "desc": "You help decide what people can build or protect and who gets a say."
+    },
+    "workplace": {
+      "title": "Work and employment",
+      "day": "You check a worker’s hours against the rules in their award. You write a letter demanding payment and try to reach an agreement.",
+      "hard": "While you help one worker, ten more may face the same problem.",
+      "task": "find the award that sets pay and conditions for a job you or a friend had.",
+      "quotes": [
+        {
+          "text": "in the time we help one client, ten more people come to us for help",
+          "source": "Seri Feldman-Gubbay, employment solicitor, Redfern Legal Centre, 2023.",
+          "url": "https://lsj.com.au/articles/up-against-the-immovable-beast-story-of-a-young-employment-lawyer/"
+        }
+      ],
+      "desc": "You advise workers or employers about pay, dismissal, discrimination and safety."
+    },
+    "tech": {
+      "title": "Technology and privacy",
+      "day": "You check how an app uses data and review a software contract. You advise a client on a rule that’s six months old.",
+      "hard": "Technology changes faster than the law. You may have to give advice without a clear answer.",
+      "task": "read an app’s privacy policy and find one thing that surprises you.",
+      "quotes": [],
+      "desc": "You advise people about data, software, AI and who owns an idea."
+    }
+  },
+  [
+    {
+      "file": "high-court-lake.jpg",
+      "shows": "High Court of Australia and the National Library across Lake Burley Griffin, Canberra, with hot-air balloons",
+      "by": "Nick-D",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:High_Court_of_Australia_and_National_Library_of_Australia_viewed_from_Aspen_Island_May_2015.jpg",
+      "changed": "resized; may be cropped"
+    },
+    {
+      "file": "high-court-storm.jpg",
+      "shows": "High Court of Australia under storm clouds, Lake Burley Griffin, Canberra",
+      "by": "Ymblanter",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Canberra_Parkes_High_Court_building_seen_from_the_visitor_center.jpg",
+      "changed": "resized; may be cropped"
+    },
+    {
+      "file": "parliament-dusk.jpg",
+      "shows": "Parliament House at dusk, Canberra",
+      "by": "Thennicke",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Parliament_House_at_dusk,_Canberra_ACT.jpg",
+      "changed": "resized; may be cropped"
+    },
+    {
+      "file": "canberra-lake.jpg",
+      "shows": "Canberra and Lake Burley Griffin from Black Mountain Tower",
+      "by": "JJ Harrison",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Canberra_From_Black_Mountain_Tower.jpg",
+      "changed": "resized; may be cropped"
+    },
+    {
+      "file": "reading-room.jpg",
+      "shows": "La Trobe Reading Room, State Library Victoria, Melbourne",
+      "by": "Bhullargraphic",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Trobe_Reading_Room_State_Library_of_Victoria_interior.jpg",
+      "changed": "resized; may be cropped"
+    },
+    {
+      "file": "reading-room-arch.jpg",
+      "shows": "La Trobe Reading Room seen through an archway, State Library Victoria, Melbourne",
+      "by": "Bhullargraphic",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Trobe_Reading_Room_viewed_through_archway_State_Library_Victoria.jpg",
+      "changed": "resized; may be cropped"
+    },
+    {
+      "file": "supreme-court-library-window.jpg",
+      "shows": "Dome window, Supreme Court of Victoria Library, Melbourne",
+      "by": "Stephen Bain",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Victoria_Library_dome_window.jpg",
+      "changed": "resized; may be cropped"
+    }
+  ]
+];
+const main=document.querySelector("main"), modal=document.querySelector("dialog");
+const brand='<div class="brand">Law Paths</div>';
+const link=(url,text)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+const photo=file=>{
+  const item=photos.find(p=>p.file===file+'.jpg');
+  return `<img src="${item.file}" alt="${item.shows}">`;
+};
+const frame=file=>`<div class="frame">${photo(file)}</div>`;
+const order=[0,13,19,7,12,23,2,16,25,5,11,21,3,17,18,8,15,20,9,14,24,1,10,22,4,6];
+const scale=Object.keys(model.scale);
+const questions=[
+  {text:'Where are you now?',options:['At high school','Studying law','Thinking about a law degree after another one']},
+  {text:'Which state or territory?',options:['NSW','Vic','Qld','WA','SA','Tas','ACT','NT']},
+  ...order.map(i=>({...model.statements[i],options:scale})),
+  {text:'What would help most right now?',options:['To know what the work is really like','To know how to get there','To talk to someone who does it']}
+];
+const answers=[];
+let page=-1,editing=false,rank;
+function show(html){
+  main.innerHTML=html;
+  document.title=main.querySelector('h1').textContent+' | Law Paths';
+  const title=main.querySelector('h1');
+  title.tabIndex=-1;
+  title.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function landing(){
+  page=-1;
+  show(`<section class="ts-track">${brand}
+  <h1 class="ts-title title">Where could law take you?</h1>
+  ${frame('reading-room-arch')}
+  <div class="action">
+  <p class="context">This three-minute quiz suggests fields of Australian law to explore.</p>
+  <button class="ts-button" onclick="ask(0)">Start the quiz</button>
+  <p class="small">We don’t save or send your answers.</p>
+  </div></section>`);
+}
+function ask(i){
+  if(i<0)return landing();
+  page=i;
+  const q=questions[i];
+  const scene=i<2?'high-court-lake':i<11?'reading-room':i<20?'supreme-court-library-window':i<28?'high-court-storm':'parliament-dusk';
+  show(`<section class="quiz">${frame(scene)}
+  <div class="sheet"><div class="bar">
+  <button class="link" id="back">Back</button>
+  <progress aria-label="Quiz progress" value="${i+1}" max="${questions.length}"></progress></div>
+  <div class="question"><h1 id="prompt">${q.text}</h1>
+  <div class="choices ${i===1?'states':''}" role="radiogroup" aria-labelledby="prompt">
+  ${q.options.map((option,k)=>`<label><input type="radio" name="choice" value="${k}" ${answers[i]===k?'checked':''}>${option}</label>`).join('')}
+  </div></div></div></section>`);
+  document.querySelector('#back').onclick=()=>editing?results():ask(i-1);
+  const radios=[...main.querySelectorAll('input')];
+  let pending=false;
+  function choose(k){
+    if(pending)return;
+    pending=true;
+    answers[i]=k;
+    radios.forEach(r=>r.disabled=true);
+    setTimeout(()=>{
+      if(!radios[k].isConnected)return;
+      if(editing||i===questions.length-1)results();
+      else ask(i+1);
+    },matchMedia('(prefers-reduced-motion: reduce)').matches?0:150);
+  }
+  radios.forEach((radio,k)=>{
+    radio.onclick=()=>choose(k);
+    radio.onkeydown=e=>{
+      const offset={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+      if(offset){
+        e.preventDefault();
+        const next=radios[(k+offset+radios.length)%radios.length];
+        next.focus();
+        next.checked=true;
+      }else if(['Enter',' '].includes(e.key)){
+        e.preventDefault();
+        if(!e.repeat)radio.click();
+      }
+    };
+  });
+}
+function calculate(){
+  const values={like:{},interest:{},done:{}},raw=[],scores={},lean={};
+  questions.forEach((q,i)=>{
+    if(!q.kind)return;
+    const value=model.scale[scale[answers[i]]];
+    values[q.kind][q.for]=value*q.key;
+    if(q.kind!=='done')raw.push(value);
+  });
+  for(const f of model.fields){
+    const profile=model.profiles[f],mean=Object.values(profile).reduce((a,b)=>a+b)/8;
+    let total=0,weight=0;
+    lean[f]={};
+    for(const s in profile){
+      const diff=profile[s]-mean;
+      lean[f][s]=diff;
+      total+=diff*values.like[s]/2;
+      weight+=Math.abs(diff);
+    }
+    scores[f]=.5*values.interest[f]/2+.5*total/weight;
+  }
+  const flat=new Set(raw).size===1;
+  const top=flat?['crime','commercial','community']:[...model.fields].sort((a,b)=>scores[b]-scores[a]).slice(0,3);
+  return {...values,lean,flat,top};
+}
+function voice(f,n=0){
+  const q=fields[f].quotes[n];
+  if(!q)return `<p class="slot">A ${f==='tech'?'technology':'commercial'} lawyer's words will go here</p>`;
+  return `<figure><blockquote>“${q.text}”</blockquote><figcaption>${q.source} ${link(q.url,'Source')}</figcaption></figure>`;
+}
+function summary(f){
+  const field=fields[f];
+  return `<p>${field.desc}</p>${voice(f)}<p>This week, ${field.task}</p>`;
+}
+function why(f){
+  if(rank.flat)return rank.top.includes(f)?'We chose this field to show you a different kind of legal work.':'Your answers didn’t show which fields you prefer.';
+  const evidence=questions.map((q,i)=>{
+    const contribution=q.kind==='interest'&&q.for===f?rank.interest[f]:
+      q.kind==='like'?rank.lean[f][q.for]*rank.like[q.for]/8:0;
+    return {q,i,contribution};
+  }).filter(x=>x.contribution>0).sort((a,b)=>b.contribution-a.contribution).slice(0,3);
+  if(!evidence.length)return rank.top.includes(f)?'You showed less interest in other fields.':'None of your answers suggested this field.';
+  return evidence.map(({q,i})=>{
+    const verb=['strongly disagreed','disagreed','','agreed','strongly agreed'][answers[i]];
+    const less={read:'close reading',write:'precise writing',speak:'arguing a point',listen:'listening',negotiate:'settling disagreements',organise:'managing deadlines',systems:'understanding systems',steady:'staying calm under pressure'};
+    const note=q.kind==='like'&&rank.lean[f][q.for]<0?' This job relies less on '+less[q.for]+'.':'';
+    return `<p>You ${verb} with “${q.text}”${note}</p>`;
+  }).join('');
+}
+function skills(f){
+  const p=model.profiles[f];
+  const askAbout={
+    read:'how much they read each day',
+    write:'how often they rewrite a document',
+    speak:'how often they argue a case in front of others',
+    listen:'how much time they spend listening to clients',
+    negotiate:'how often they help people reach an agreement',
+    organise:'how they handle competing deadlines',
+    systems:'what they need to learn about a client’s business',
+    steady:'how they handle tense conversations'
+  };
+  return Object.keys(model.skills).sort((a,b)=>p[b]-p[a]).slice(0,3).map(s=>{
+    const feedback=rank.like[s]>0?rank.done[s]>0?'You already use this skill and enjoy it.':'You’d enjoy this. Try practising it next.':
+    rank.like[s]===0?'Try it once to see how you like it.':`You’d rather avoid this. Ask a lawyer ${askAbout[s]}.`;
+    return `<p><strong>${model.skills[s]}</strong><br>${feedback}</p>`;
+  }).join('');
+}
+function detailsFor(f,full=false){
+  const item=fields[f];
+  const day=`<h3>A day at work</h3><p>${item.day}</p><h3>The hard part</h3><p>${item.hard}</p>${item.quotes[1]?voice(f,1):''}`;
+  const reasons=`<h3>${rank.top.includes(f)?'Why it came up':'Your answers'}</h3>${why(f)}`;
+  const abilities=`<h3>Skills you’d use</h3>${skills(f)}<p class="small">Learning resources, coffee chats and practice sessions aren’t open yet.</p>`;
+  popup(item.title,(full?summary(f):'')+(answers[28]===0?day+reasons+abilities:reasons+abilities+day),full?allFields:null);
+}
+function nextStep(){
+  const [stage,region]=answers,state=questions[1].options[region],need=answers[28];
+  const school=stage===0,jd=stage===2;
+  const local=[
+    'If you’re in your final or second-last year, check these NSW dates. Apply for graduate jobs from 22 February to 4 April 2027. The jobs start in 2028. Summer clerkship applications open on 9 June 2027 and close on 4 or 11 July. Firms make offers on 8 September. NSW has proposed changes to practical legal training from 2028. Check the rules before you plan.',
+    'In Victoria, you can do 12 months of supervised training at work instead of the course. Clerkship applications ran from 6 July to 9 August 2026. Check the dates for 2027.',
+    'Applications for Queensland’s 2026–27 clerkships closed on 7 August 2026. Check when the next round opens.'
+  ][region]||`Ask the admission authority in ${state} about training rules and dates.`;
+  const route='After your law degree, complete practical legal training, known as PLT. Apply to your state or territory’s Supreme Court for admission. Then get a practising certificate.';
+  const university='You can start with a Bachelor of Laws, or LLB, often alongside another degree. If you miss the entry rank, you can study for a Juris Doctor, or JD, after any first degree.';
+  const ranks='Each university sets its own entry requirements. ANU guarantees entry to its 2027 LLB at a selection rank of 97. At UNE, the lowest rank to receive an offer in 2026 was 80.30 after adjustments. UNSW dropped its Law Admission Test for 2027.';
+  const first=school?`Compare law degree entry ranks in ${state}.`:jd?`Check Juris Doctor entry requirements in ${state}.`:[
+    'NSW graduate applications open on 22 February 2027.',
+    'Compare training at work with a course in Victoria.',
+    'Check the next law firm placement dates in Queensland.'
+  ][region]||`Ask the admission authority in ${state} about training.`;
+  const place=school?'a teacher':jd?'your careers adviser':'your law society';
+  const focus=[
+    'Pick one field and try its activity this week.',
+    first,
+    `Ask ${place} to introduce you to a lawyer in ${state}.`
+  ][need];
+  const more=school?'Law degrees and ATARs':jd?'Juris Doctor and training':'Training and dates';
+  return `<section class="next"><h2>Your next step</h2><div><p>${focus}</p>
+  <details><summary>${more} in ${state}</summary>
+  ${need===2?'<p>Ask “What took up most of your time yesterday?”</p>':''}
+  ${(school?[university,ranks]:[...(jd?['You can study for a Juris Doctor, or JD, after any first degree.']:[]),route,'A clerkship is a short work placement at a law firm.',local]).map(text=>`<p>${text}</p>`).join('')}
+  <p>The 2024 National Profile of Solicitors found that 64% of Australian solicitors work in private practice. The rest work in companies, government and community centres.</p></details></div></section>`;
+}
+function results(){
+  editing=false;
+  rank=calculate();
+  const scenes=['high-court-lake','supreme-court-library-window','parliament-dusk'];
+  show(`<div class="top">${brand}<div class="tools"><button class="link" onclick="review()">Change an answer</button><button class="link" onclick="allFields()">All ten fields</button></div></div>
+  <header class="intro"><h1>Three fields worth exploring</h1>
+  ${rank.flat?'<p>Your answers didn’t show a preference, so we chose three different kinds of work.</p>':''}
+  <p class="small">These quotes are public statements. Nobody quoted here endorses Law Paths.</p></header>
+  ${rank.top.map((f,i)=>`<section class="spread ${['primary','reverse','last'][i]}">${frame(scenes[i])}
+  <div class="copy"><h2>${fields[f].title}</h2>${summary(f)}
+  <button class="link" aria-label="The job and your answers for ${fields[f].title}" onclick="detailsFor('${f}')">The job and your answers</button></div></section>`).join('')}
+  ${nextStep()}<div class="panorama">${photo('canberra-lake')}</div>
+  <p class="small" style="padding:26px var(--pad) 0">This is career information, not legal advice. A short quiz can’t decide your career.</p>`);
+}
+function popup(title,body,back){
+  modal.innerHTML=`<div class="dialogbar">${back?'<button class="link" id="return">Back</button>':''}<button class="link" autofocus onclick="modal.close()">Close</button></div>
+  <div class="content"><h2 id="modalTitle">${title}</h2>${body}</div>`;
+  if(back)modal.querySelector('#return').onclick=back;
+  if(!modal.open)modal.showModal();
+  modal.querySelector('[autofocus]').focus();
+  modal.scrollTop=0;
+}
+function allFields(){
+  popup('All ten fields',`<div class="list">${model.fields.map(f=>`<button class="option" onclick="detailsFor('${f}',true)">${fields[f].title}</button>`).join('')}</div>`);
+}
+function review(){
+  popup('Change an answer',questions.map((q,i)=>`<button class="option" onclick="modal.close();editing=true;ask(${i})">${q.text}<span>${q.options[answers[i]]}</span></button>`).join(''));
+}
+document.getElementById('photos').onclick=()=>popup('Photos','<p>Resized and cropped to fit the screen.</p>'+photos.map(p=>`<p>${p.shows}<br>${p.by} · ${link(p.licenceUrl,p.licence)} · ${link(p.source,'Source')}</p>`).join(''));
+landing();
+</script>
+</body>
+</html>

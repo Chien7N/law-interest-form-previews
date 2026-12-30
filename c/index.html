@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Law Walk</title>
+<style>
+:root{
+ --paper:#f1f1eb;--ink:#11241d;--green:#3cda69;--gold:#ffd052;--stone:#e3e5dc;
+ --edge:clamp(20px,3.3vw,64px);--gap:clamp(30px,5vw,96px);
+ --text:clamp(16px,1.28vw,21px);--lead:clamp(20px,1.7vw,30px);
+ --title:clamp(48px,7.5vw,155px);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,blockquote,figure{margin:0}
+body{background:var(--paper);color:var(--ink);font:var(--text)/1.47 "Helvetica Neue",Helvetica,Arial,sans-serif}
+button,a,summary{cursor:pointer;color:inherit;font:inherit;touch-action:manipulation;text-underline-offset:.22em}
+button{border:0;background:none;text-align:left;padding:0;min-height:44px;font-weight:600}
+:focus-visible{outline:4px solid #1463db;outline-offset:3px}
+h1:focus,main:focus{outline:none}
+header,nav,.row,.primary,.option,.track,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{padding:0 var(--edge);height:clamp(70px,6vw,100px)}
+nav{gap:var(--edge)}
+.brand{font-size:clamp(26px,2.25vw,40px);letter-spacing:-.065em;font-weight:750}
+nav button,.text{font-size:16px;font-weight:500}
+button:hover,summary:hover{text-decoration:underline}
+a:hover{text-decoration-thickness:3px}
+button:active{transform:scale(.98)}
+.primary,.option{padding:16px 24px;background:var(--green);font-size:var(--lead);gap:2em;letter-spacing:-.03em}
+.primary:hover,.option:hover,.option[aria-pressed=true]{background:var(--ink);color:var(--paper);text-decoration:none}
+svg{width:1.35em;flex:none;transition:transform .2s}
+button:hover svg{transform:translateX(4px)}
+h1,h2{font-weight:700;font-size:var(--title);line-height:.94;letter-spacing:-.063em;text-wrap:balance}
+h2{font-size:clamp(38px,4.7vw,92px)}
+h3{font-size:var(--lead);line-height:1.1;letter-spacing:-.035em}
+p{max-width:60ch;text-wrap:pretty}
+.lead,blockquote{font-size:var(--lead);letter-spacing:-.022em;line-height:1.32;max-width:44ch}
+.strip{display:flex;height:clamp(285px,43svh,32vw);overflow:hidden}
+figure{overflow:hidden;min-width:0;flex:1}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.split{display:grid;grid-template-columns:37% 58%;justify-content:space-between;padding:var(--edge)}
+.pitch{grid-column:2;grid-row:1}
+.pitch p{margin-top:32px;max-width:39ch}
+.start{grid-row:1;grid-column:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px}
+.start p{font-size:16px;max-width:32ch}
+.start .primary{width:min(100%,350px);padding:20px 26px}
+footer{padding:28px var(--edge);flex-wrap:wrap;font-size:16px}
+footer button,.text{text-decoration:underline}
+.walk{padding:0 var(--edge) var(--edge)}
+.walk figure{height:min(76svh,44vw);position:sticky;top:20px}
+.track{font-size:16px;margin-bottom:18px}
+progress{width:40%;height:8px;appearance:none;border:0;background:var(--stone);color:var(--ink)}
+progress::-webkit-progress-bar{background:var(--stone)}
+progress::-webkit-progress-value{background:var(--ink)}
+progress::-moz-progress-bar{background:var(--ink)}
+.walk h1{font-size:clamp(32px,3.9vw,72px);margin:0 0 28px;line-height:1.03}
+.options{display:grid;gap:7px}
+.states{grid-template-columns:1fr 1fr}
+.option{background:var(--stone);font-size:var(--text);letter-spacing:-.01em;line-height:1.3;min-height:56px;font-weight:500;gap:12px}
+.option:hover{background:var(--green);color:var(--ink)}
+.option svg{width:22px}
+dialog{background:var(--paper);color:inherit;border:0;width:min(700px,96vw);max-width:96vw;max-height:92svh;padding:0}
+dialog::backdrop{background:#10241fcc}
+.dialogTop{position:sticky;top:0;padding:15px 24px;background:var(--paper)}
+.dialogTop h2{font-size:clamp(26px,4vw,40px)}
+.inner{padding:0 24px 32px}
+.inner p,.inner blockquote{margin-top:16px}
+.inner .primary{margin-top:24px}
+summary{font-weight:600;padding:13px 0;font-size:var(--lead);letter-spacing:-.025em}
+details[open]{padding-bottom:28px}
+details img{height:190px}
+.edit{display:grid;gap:8px}
+.edit button{display:block;width:100%;padding:14px;background:var(--stone);font-size:16px}
+.edit span{display:block;font-weight:400;margin-top:4px}
+.edit button:hover{background:var(--green)}
+.results{padding-block:var(--gap);align-items:center}
+.results h1{font-size:6.25vw}
+.results p{margin-top:24px}
+.jumps{display:grid;justify-items:start;gap:8px}
+.jumps a{font-size:var(--lead);line-height:1.28;font-weight:600;letter-spacing:-.035em}
+.chapter,.route{padding-block:var(--gap);align-items:start}
+.chapter{background:var(--stone)}
+.chapter.first{background:var(--ink);color:var(--paper)}
+.chapter.first :focus-visible{outline-color:var(--gold)}
+.chapter.last{background:var(--paper)}
+.chapter.first h2{font-size:5.45vw}
+.chapter figure{aspect-ratio:5/6}
+.chapter aside{position:sticky;top:32px;grid-column:1;grid-row:1/3}
+.chapter .intro,.detail{grid-column:2}
+.chapter{grid-template-rows:auto 1fr}
+.detail{width:100%}
+@media(min-width:701px){.chapter figure{max-height:55svh}}
+.chapter h2+p,.route h2+p{margin-top:24px}
+.chapter h3,.inner h3,.route h3{margin:28px 0 8px}
+blockquote{margin:32px 0 16px}
+.source{font-weight:600}
+.note{font-size:16px;margin-top:16px;max-width:55ch}
+.later{margin-top:36px;font-size:16px}
+.try{background:var(--gold);padding:24px;color:var(--ink);margin-top:32px}
+.try h3{margin-top:0}
+.route{background:var(--gold)}
+.route p+p{margin-top:16px}
+.route h2{font-size:4.9vw}
+@media(max-width:950px){
+ .strip{height:40svh;max-height:52vw}
+ .pitch h1{font-size:7.6vw}
+ .start{padding-block:32px}
+ .walk figure{height:min(64svh,61vw)}
+ .start .primary{gap:10px}
+ .walk{grid-template-columns:30% 66%}
+}
+@media(max-width:700px){
+ header{height:66px}
+ nav button{font-size:15px}
+ .brand{font-size:25px;white-space:nowrap}
+ .strip{max-height:none;height:clamp(190px,34svh,79vw);display:grid;grid-template-columns:1fr 1fr}
+ .strip figure{min-height:0}
+ .strip img{object-position:50% 46%}
+ .strip figure:nth-child(3) img{object-position:50% 30%}
+ .strip figure:first-child img{object-position:50% 24%}
+ .split{display:flex;flex-direction:column;gap:26px;padding-block:32px}
+ .pitch h1,.results h1{font-size:12.2vw}
+ .pitch p{margin-top:22px;font-size:19px}
+ .start{padding:0;gap:14px;width:100%}
+ .start p{max-width:none}
+ .start .primary{width:100%;padding:16px 20px}
+ footer{gap:8px}
+ .walk{padding-top:0;gap:8px}
+ .walk figure{position:static;height:clamp(84px,14svh,135px);flex:none}
+ .walk figure img{object-position:50% 35%}
+ .walk figure img[src="court.jpg"]{object-position:50% 16%}
+ .track{margin-bottom:10px}
+ .walk h1{font-size:7.55vw;margin-bottom:22px}
+ .option{font-size:16px;padding:12px 14px;min-height:48px}
+ .option svg{width:18px}
+ .chapter,.route,.results{padding-block:42px}
+ .chapter aside{position:static;width:100%}
+ .detail>h3:first-child{margin-top:0}
+ .chapter figure{aspect-ratio:1.65}
+ .chapter img[src="court.jpg"]{object-position:50% 23%}
+ .chapter h2,.route h2{font-size:9.3vw}
+ .chapter.first h2{font-size:10.6vw}
+ .results .jumps{align-self:flex-start;order:2;gap:14px}
+ .dialogTop,.inner{padding-inline:18px}
+ .dialogTop{gap:8px}
+ .try{padding:20px}
+}
+@media(max-width:365px){nav{gap:12px}nav button{font-size:14px}.brand{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes rise{from{opacity:.2;transform:translateY(18px)}}
+ @keyframes openView{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes settle{from{transform:scale(1.1)}}
+ .strip{animation:openView .85s cubic-bezier(.2,.8,.2,1)}
+ .strip img{animation:settle 1.4s ease-out}
+ .strip figure{animation:rise .65s both}
+ .pitch h1,.pitch p,.start>*,.walk figure,.option,.results>*,.chapter img,header>*{animation:rise .45s both}
+ .pitch p,.option:nth-child(even){animation-delay:.08s}
+ .start p{animation-delay:.16s}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+header[hidden]{display:none}
+.track progress{flex:1;height:6px}
+.walk:has(.rating){padding-top:var(--edge);align-items:center}
+#statement{font-size:clamp(26px,2.65vw,48px);line-height:1.18;font-weight:600;letter-spacing:-.035em;min-height:3.6em;max-width:34ch;margin-top:var(--gap)}
+#statement:focus{outline:none}
+.detail summary,.route summary{font-size:var(--text);margin-top:14px}
+.detail p+p{margin-top:12px}
+.art{padding:0 var(--edge) 24px;font-size:16px}
+@media(max-width:700px){
+ .walk:has(.rating){align-items:stretch}
+ .walk:has(.rating) figure{height:clamp(125px,23svh,205px)}
+ .detail blockquote:first-child,.detail .note:first-child{margin-top:0}
+ .route .lead{font-size:18px}
+}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0 32px}
+.scale label{cursor:pointer;display:grid;justify-items:center;grid-template-rows:76px auto;gap:12px;text-align:center;line-height:1.18;font-weight:500;touch-action:manipulation}
+.scale input{appearance:none;align-self:center;cursor:pointer;margin:0;width:54px;aspect-ratio:1;border:3px solid var(--tone);border-radius:50%;color:var(--tone);display:grid;place-items:center}
+.scale label:first-child,.scale label:nth-child(2){--tone:#994320}
+.scale label:nth-child(3){--tone:#525a56}
+.scale label:nth-child(n+4){--tone:#12634b}
+.scale label:is(:first-child,:last-child) input{width:70px}
+.scale label:nth-child(3) input{width:42px}
+.scale input:checked{background:var(--tone)}
+.scale input:checked:after{content:"";width:24%;height:47%;border:solid white;border-width:0 4px 4px 0;transform:translateY(-9%) rotate(45deg)}
+.scale input:checked+span{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.scale span{max-width:9ch}
+@media(hover:hover){.scale label:hover input:not(:checked){background:var(--stone);border-width:5px}}
+
+.chapter dl{margin:0}
+.chapter dt{font-weight:700;margin:20px 0 3px}
+.chapter dd{margin:0;max-width:55ch}
+.chapter .later{margin-top:22px}
+@media(max-width:950px){
+ .scale{font-size:16px}
+ .scale label{grid-template-rows:60px auto}
+ .scale input{width:46px}
+ .scale label:is(:first-child,:last-child) input{width:58px}
+ .scale label:nth-child(3) input{width:36px}
+}
+@media(max-width:700px){
+ #statement{min-height:4.8em;margin-top:20px}
+ .scale{font-size:clamp(13px,3.7vw,16px);margin:16px -10px 30px;letter-spacing:-.02em}
+ .scale label{gap:8px}
+}
+@media(forced-colors:active){.scale input{appearance:auto;height:36px}}
+</style>
+<body>
+<header><meta name="robots" content="noindex"><span class="brand">Law Walk</span><nav id="nav"></nav></header>
+<main id="app" tabindex="-1"></main>
+<dialog aria-labelledby="dialogTitle"><div class="dialogTop row"><h2 id="dialogTitle"></h2><button onclick="modal.close()">Close ×</button></div><div class="inner"></div></dialog>
+<noscript>Turn on JavaScript to explore three fields of Australian law. Your answers stay on this page.</noscript>
+<script>
+const scoring = {
+ "scale": {"Strongly disagree": -2, "Disagree": -1, "Not sure": 0, "Agree": 1, "Strongly agree": 2},
+ "interestWeight": 0.5,
+ "fields": [
+  "crime",
+  "family",
+  "community",
+  "commercial",
+  "inhouse",
+  "bar",
+  "lawmaking",
+  "environment",
+  "workplace",
+  "tech"
+ ],
+ "skills": {"read": "Read closely and spot what matters", "write": "Write so clearly that nobody can misread it", "speak": "Speak up and argue a point", "listen": "Listen until people tell you the real problem", "negotiate": "Find a middle that both sides can accept", "organise": "Keep many jobs and deadlines moving", "systems": "Work out how a business, a machine or a river works", "steady": "Stay steady when things are tense or sad"},
+ "profiles": {
+  "crime": {"read": 3, "write": 1, "speak": 3, "listen": 2, "negotiate": 1, "organise": 2, "systems": 0, "steady": 3},
+  "family": {"read": 1, "write": 2, "speak": 1, "listen": 3, "negotiate": 3, "organise": 1, "systems": 1, "steady": 3},
+  "community": {"read": 1, "write": 2, "speak": 1, "listen": 3, "negotiate": 1, "organise": 3, "systems": 0, "steady": 2},
+  "commercial": {"read": 2, "write": 3, "speak": 0, "listen": 1, "negotiate": 3, "organise": 3, "systems": 2, "steady": 1},
+  "inhouse": {"read": 1, "write": 2, "speak": 1, "listen": 2, "negotiate": 2, "organise": 3, "systems": 3, "steady": 1},
+  "bar": {"read": 3, "write": 2, "speak": 3, "listen": 1, "negotiate": 1, "organise": 1, "systems": 1, "steady": 2},
+  "lawmaking": {"read": 3, "write": 3, "speak": 0, "listen": 2, "negotiate": 1, "organise": 2, "systems": 2, "steady": 1},
+  "environment": {"read": 2, "write": 1, "speak": 2, "listen": 2, "negotiate": 2, "organise": 2, "systems": 3, "steady": 0},
+  "workplace": {"read": 2, "write": 1, "speak": 2, "listen": 2, "negotiate": 3, "organise": 1, "systems": 1, "steady": 2},
+  "tech": {"read": 2, "write": 3, "speak": 1, "listen": 1, "negotiate": 1, "organise": 1, "systems": 3, "steady": 1}
+ },
+ "statements": [
+  {"kind": "interest", "for": "crime", "text": "I would like to find out what really happened before someone was arrested.", "key": 1},
+  {"kind": "interest", "for": "family", "text": "I would like to help a family work out what happens after a separation.", "key": 1},
+  {"kind": "interest", "for": "community", "text": "I would like to help someone who cannot afford a lawyer keep their home.", "key": 1},
+  {"kind": "interest", "for": "commercial", "text": "I would like to be in the room when one company buys another.", "key": 1},
+  {"kind": "interest", "for": "inhouse", "text": "I would like to be the lawyer a whole company turns to.", "key": 1},
+  {"kind": "interest", "for": "bar", "text": "I would like to stand up in court and argue a case.", "key": 1},
+  {"kind": "interest", "for": "lawmaking", "text": "I would like to write a law that everyone in the state has to follow.", "key": 1},
+  {"kind": "interest", "for": "environment", "text": "I would like to help decide whether a mine or a wind farm goes ahead.", "key": 1},
+  {"kind": "interest", "for": "workplace", "text": "I would like to get unpaid wages back for a worker.", "key": 1},
+  {"kind": "interest", "for": "tech", "text": "I would like to decide what an app may do with people's data.", "key": 1},
+  {"kind": "like", "for": "read", "text": "I enjoy finding the one detail in a long text that everyone else missed.", "key": 1},
+  {"kind": "like", "for": "write", "text": "I enjoy rewriting a sentence until nobody can misread it.", "key": 1},
+  {"kind": "like", "for": "speak", "text": "I would rather stay quiet than argue my point in front of a group.", "key": -1},
+  {"kind": "like", "for": "listen", "text": "I enjoy hearing someone talk through a problem, even when it takes a while.", "key": 1},
+  {"kind": "like", "for": "negotiate", "text": "When two friends disagree, I would rather leave them to it.", "key": -1},
+  {"kind": "like", "for": "organise", "text": "Having many small deadlines at once wears me out.", "key": -1},
+  {"kind": "like", "for": "systems", "text": "I enjoy working out how a machine, a business or a game really works.", "key": 1},
+  {"kind": "like", "for": "steady", "text": "I want to avoid work where people are upset.", "key": -1},
+  {"kind": "done", "for": "read", "text": "In the past year I read something long and difficult to the end because I wanted to.", "key": 1},
+  {"kind": "done", "for": "write", "text": "In the past year I rewrote a piece of work several times to make it clearer.", "key": 1},
+  {"kind": "done", "for": "speak", "text": "In the past year I spoke up in front of a group when people disagreed with me.", "key": 1},
+  {"kind": "done", "for": "listen", "text": "In the past year someone came to me to talk about a problem.", "key": 1},
+  {"kind": "done", "for": "negotiate", "text": "In the past year I helped two people settle a disagreement.", "key": 1},
+  {"kind": "done", "for": "organise", "text": "In the past year I kept a project, a team or an event on schedule.", "key": 1},
+  {"kind": "done", "for": "systems", "text": "In the past year I taught myself how something complicated works.", "key": 1},
+  {"kind": "done", "for": "steady", "text": "In the past year I stayed calm and helped when someone was very upset.", "key": 1}
+ ]
+}
+
+const [stageQuestion,stateQuestion,lastQuestion] = [["Where are you now?", [["At high school", {}], ["Studying law", {}], ["Thinking about a law degree after another one", {}]]], ["Which state or territory?", [["NSW", {}], ["Vic", {}], ["Qld", {}], ["WA", {}], ["SA", {}], ["Tas", {}], ["ACT", {}], ["NT", {}]]], ["What would help most right now?", [["To know what the work is really like", {}], ["To know how to get there", {}], ["To talk to someone who does it", {}]]]]
+const scale=Object.entries(scoring.scale)
+const sequence=[0,13,19,7,15,20,1,16,18,3,17,22,9,10,25,8,11,21,5,14,24,6,12,2,23,4]
+const statements=sequence.map(index=>scoring.statements[index])
+const questions=[stageQuestion,stateQuestion,...statements.map(item=>[item.text,scale]),lastQuestion]
+const last=questions.length-1
+const fields = {
+  "crime": [
+    "Criminal law",
+    "You defend people facing criminal charges or present the case for the prosecution.",
+    "You spend the morning in court, read police statements and visit a client in custody.",
+    "The facts can be distressing. Some clients are unhappy to see you.",
+    "Spend a morning in the public gallery at your local court.",
+    [
+      [
+        "In an appeal you are hunting for a mistake. Your attention to detail has to be switched on.",
+        "Hayley Dean, solicitor, Legal Aid NSW, 2014.",
+        "https://lsj.com.au/articles/a-day-in-the-life-of-hayley-dean/"
+      ]
+    ]
+  ],
+  "family": [
+    "Family law",
+    "You help separating couples decide who cares for their children and how to divide property.",
+    "You attend mediation, call a worried client and prepare court documents.",
+    "It can be hard to leave a client's sadness at work.",
+    "Find out why most people try family dispute resolution before court.",
+    [
+      [
+        "In between these appearances, I see or speak to clients, draft documents and letters of advice, review disclosure, and liaise with solicitors acting for the other party.",
+        "Jo Bragg, solicitor, regional Tasmania, 2021.",
+        "https://www.collaw.edu.au/news/2021/02/03/how-to-break-into-family-law-with-jo-bragg"
+      ],
+      [
+        "learn to switch off and learn not to take those problems home",
+        "Lorelle Longbottom, family lawyer, 2025.",
+        "https://lsj.com.au/?p=28982"
+      ]
+    ]
+  ],
+  "community": [
+    "Community legal centres",
+    "You give free legal help to people who can't afford a lawyer.",
+    "You advise people about debt, housing, violence or work. You might speak to social workers or write a proposal to change a rule.",
+    "More people need help than the centre can see.",
+    "Find your nearest community legal centre and see who it helps.",
+    [
+      [
+        "Turning people away due to resource constraints is one of the most challenging aspects of this work.",
+        "Claudia Robinson, solicitor, Financial Rights Legal Centre, 2026.",
+        "https://lsj.com.au/articles/finding-a-rich-and-diverse-career-in-a-community-legal-centre/"
+      ]
+    ]
+  ],
+  "commercial": [
+    "Commercial and corporate law",
+    "You usually work at a law firm, helping companies negotiate deals and write contracts.",
+    "You check a company's records before a sale. You join a call to help three teams agree on one clause.",
+    "You start with small tasks. Expect long hours as a deal closes.",
+    "Read about a takeover and list who needed a lawyer.",
+    []
+  ],
+  "inhouse": [
+    "In-house lawyer",
+    "You advise one client, the organisation you work for.",
+    "You review a contract or lease, attend a board meeting and answer questions throughout the day.",
+    "Each person wants their question answered first.",
+    "Pick a brand and list five things its lawyer might check.",
+    [
+      [
+        "The flow of emails is relentless and requires constant attention.",
+        "Justin Coss, group legal counsel, AUB Group, 2016.",
+        "https://docket.acc.com/node/2116"
+      ]
+    ]
+  ],
+  "bar": [
+    "Barrister",
+    "A solicitor brings you in to argue a case in court.",
+    "You read the case papers, plan questions and argue before a judge.",
+    "You work for yourself. Months of preparation can come down to one hour.",
+    "Join a mock trial or a practice court argument called a moot. You could also watch a hearing online.",
+    [
+      [
+        "you're not doing your job if you don't feel nervous when you stand up at the bar table.",
+        "Dr Matthew Collins AM QC, barrister, 2021.",
+        "https://www.supremecourt.vic.gov.au/sites/default/files/2021-05/Episode%201%20-%20Bar%20Table%20-%20transcript_0.pdf"
+      ]
+    ]
+  ],
+  "lawmaking": [
+    "Making the law",
+    "You help governments and parliaments put policy into law.",
+    "You ask what a law needs to do, then draft it and revise it.",
+    "Deadlines are tight. You write draft after draft and rarely get public credit.",
+    "Find an Act on legislation.gov.au and rewrite one section in plain English.",
+    [
+      [
+        "The average number of drafts is about 15—sometimes you could get it done in two. The most we’ve done is 60",
+        "Annette O'Callaghan, NSW Parliamentary Counsel, 2026.",
+        "https://lsj.com.au/articles/keepers-of-the-book-the-people-who-draft-legislation-in-nsw/"
+      ]
+    ]
+  ],
+  "environment": [
+    "Environment and planning",
+    "You help decide what people can build, mine or protect, and who gets a say.",
+    "You study maps and reports, visit a site and meet the council or local residents.",
+    "Both sides can have a fair point. A case can last years.",
+    "Read a local development notice and find out who objected.",
+    [
+      [
+        "it's also very much about people having a say about projects and issues that affect them.",
+        "Emily Johnstone, partner, Allens (page undated).",
+        "https://www.allens.com.au/people/this-is-allens/emily-johnstone/"
+      ]
+    ]
+  ],
+  "workplace": [
+    "Work and employment",
+    "You advise workers or employers about pay, dismissal, discrimination and safety.",
+    "You check hours against a pay award, write a letter demanding payment and discuss a settlement.",
+    "While you help one person, ten more face the same problem.",
+    "Find the pay award for a job you or a friend has held.",
+    [
+      [
+        "in the time we help one client, ten more people come to us for help",
+        "Seri Feldman-Gubbay, employment solicitor, Redfern Legal Centre, 2023.",
+        "https://lsj.com.au/articles/up-against-the-immovable-beast-story-of-a-young-employment-lawyer/"
+      ]
+    ]
+  ],
+  "tech": [
+    "Technology and privacy",
+    "You advise on data, software, artificial intelligence and who owns an idea.",
+    "You check how an app uses data, review a software contract and explain a rule that's six months old.",
+    "Technology changes faster than the law, so clear answers can be hard to give.",
+    "Read an app's privacy policy and find one thing that surprises you.",
+    []
+  ]
+}
+const app=document.querySelector('main'),nav=document.querySelector('nav'),modal=document.querySelector('dialog')
+const arrow='<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 12H29M19 2L29 12L19 22" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>'
+const descriptions={centre:'A neighbourhood advice centre with notices in the window',work:'A hard hat and timesheet outside a factory',brief:'A tied brief by a window looking onto court',board:'Papers laid out on a boardroom table',court:'Timber benches facing the scales of justice in an empty courtroom',office:'A laptop and coffee overlooking city offices',site:'Wind turbines above a winding track through green hills',desk:'An open book under a red desk lamp',meeting:'Two chairs at a meeting table overlooking the city',library:'A reading desk beside shelves of law books'}
+const places={crime:'court',family:'meeting',community:'centre',commercial:'board',inhouse:'library',bar:'brief',lawmaking:'desk',environment:'site',workplace:'work',tech:'office'}
+const scenes={read:'brief',write:'desk',speak:'court',listen:'meeting',negotiate:'board',organise:'library',systems:'site',steady:'centre'}
+const stops=['library','site',...statements.map(item=>places[item.for]||scenes[item.for]),'site']
+let pending
+const browse='<button onclick="directory()">All 10 fields ↗</button>'
+const change='<button onclick="edit()">Edit answers</button>'
+const notice='This is career information, not legal advice.'
+const publicNote='The quotes come from public statements. Nobody quoted here endorses Law Walk.'
+const keys=scoring.fields
+const skills=Object.keys(scoring.skills)
+let answers=[],page='home',step=0
+const pic=name=>`<figure><img src="${name}.jpg" alt="${descriptions[name]}"></figure>`
+const strip=names=>`<div class="strip">${names.map(pic).join('')}</div>`
+const selected=i=>questions[i][1][answers[i]]
+function show(state,links,html){
+ clearTimeout(pending)
+ if(modal.open)modal.close()
+ page=state
+ nav.innerHTML=links
+ app.innerHTML=html
+ document.querySelector('header').hidden=!!app.querySelector('.rating')
+ window.scrollTo(0,0)
+ const target=state==='results'?app:app.querySelector('h1,#statement')
+ target.tabIndex=-1
+ target.focus({preventScroll:true})
+}
+function popup(title,content){
+ clearTimeout(pending)
+ modal.querySelector('h2').textContent=title
+ modal.querySelector('.inner').innerHTML=content
+ modal.showModal()
+ modal.scrollTop=0
+}
+function startButton(){
+ return `<button class="primary" onclick="${answers.length===questions.length?'result()':'ask(step)'}">${answers.length===questions.length?'See my results':answers.length?'Resume the form':'Start the form'}${arrow}</button>`
+}
+function home(){
+ show('home','',`
+ ${strip(['court','office','site','desk'])}
+ <div class="split">
+ <div class="pitch"><h1>Where could<br>law take you?</h1>
+ <p class="lead">Explore three Australian law careers in about three minutes.</p></div>
+ <div class="start">${startButton()}
+ <p>We don't save or send your answers.</p></div>
+ </div>`)
+}
+function ask(i,editing=false){
+ step=i
+ const [title,opts]=questions[i]
+ const statement=i>1&&i<last
+ const track=`<div class="track"><button onclick="${editing?'result()':i?'ask('+(i-1)+')':'home()'}">← ${editing?'Cancel':'Back'}</button>
+ <progress value="${i+1}" max="${questions.length}" aria-label="Form progress"></progress></div>`
+ const choices=statement?`
+ <form class="rating">
+ <p id="statement">${title}</p>
+ <div class="scale" role="radiogroup" aria-labelledby="statement">
+ ${opts.map(([label,value],j)=>`<label><input type="radio" name="rating" value="${value}" ${answers[i]===j?'checked':''}>
+ <span>${label}</span></label>`).join('')}
+ </div>
+ </form>`:`
+ <h1>${title}</h1>
+ <div class="options ${i===1?'states':''}">${opts.map(([label],j)=>`<button aria-pressed="${answers[i]===j}" class="option" onclick="choose(${i},${j},${editing})">${label}${arrow}</button>`).join('')}</div>`
+ show('form','',`<div class="split walk">${pic(stops[i])}<div>${track}${choices}</div></div>`)
+ if(!statement)return
+ const form=app.querySelector('form')
+ const radios=Array.from(form.querySelectorAll('input'))
+ function advance(){
+  const j=radios.findIndex(input=>input.checked)
+  if(j!==-1)choose(i,j,editing)
+ }
+ form.onsubmit=event=>{event.preventDefault();advance()}
+ let arrowNavigation=false
+ form.onkeyup=()=>{arrowNavigation=false}
+ form.onkeydown=event=>{
+  arrowNavigation=event.key.startsWith('Arrow')
+  clearTimeout(pending)
+  if(radios.includes(event.target)&&(event.key==='Enter'||event.key===' ')){
+   event.preventDefault()
+   if(!event.repeat){
+    event.target.checked=true
+    advance()
+   }
+  }
+ }
+ form.querySelector('.scale').onclick=event=>{
+  if(!event.target.closest('label'))return
+  if(!event.detail&&arrowNavigation)return
+  clearTimeout(pending)
+  pending=setTimeout(advance,260)
+ }
+}
+function choose(i,j,editing){
+ answers[i]=j
+ if(editing||i===last)result()
+ else ask(i+1)
+}
+function edit(){
+ popup('Change an answer',`<div class="edit">${questions.map(([q],i)=>`<button onclick="ask(${i},true)">${q}<span>${selected(i)[0]}</span></button>`).join('')}</div>`)
+}
+function directory(){
+ const summary=rank()
+ popup('All 10 fields',keys.map(k=>`<details name="directory"><summary>${fields[k][0]}</summary>${pic(places[k])}<p>${fields[k][1]}</p>${profile(k)}${more(k,summary)}</details>`).join(''))
+ modal.querySelectorAll('details').forEach(el=>el.ontoggle=()=>{if(el.open) modal.scrollTop=el.offsetTop-modal.querySelector('.dialogTop').offsetHeight})
+}
+function voice([words,name,url]){
+ return `<blockquote>“${words}”</blockquote><a class="source" rel="noreferrer" target="_blank" href="${url}">${name}&nbsp;↗</a>`
+}
+function profile(k){
+ const [,,,,week,quotes]=fields[k]
+ const quote=quotes.length?voice(quotes[0]):`<p class="note">A ${k==='tech'?'technology':'commercial'} lawyer's words will go here</p>`
+ return `${quote}<div class="try"><h3>Try this week</h3><p>${week}</p></div>`
+}
+function more(k,summary){
+ const [,,day,hard,,quotes]=fields[k]
+ const reasons=summary.reasons[k]
+ const why=summary.unsure?'Your answers gave us no reason to pick one field over another.':
+  reasons.length?reasons.map(item=>`<p>You ${item.raw<0?'disagreed':'agreed'} with “${item.text}”${item.less?' This job relies less on that skill.':''}</p>`).join(''):
+  'No single answer stood out. Your interests and skill preferences put this field in your top three.'
+ return `${summary.top.includes(k)?'<h3>Why it came up</h3>'+why:''}
+ <h3>A day at work</h3><p>${day}</p><h3>The hard part</h3><p>${hard}</p>
+ ${quotes.slice(1).map(voice).join('')}${skillNotes(k,summary)}
+ <p class="later">Learning resources, coffee chats and practice sessions aren't open yet.</p>`
+}
+function rank(){
+ const responses={like:{},interest:{},done:{}}
+ const buttons=new Set()
+ statements.forEach((item,i)=>{
+  const [label,raw]=selected(i+2)
+  responses[item.kind][item.for]={...item,label,raw,value:raw*item.key}
+  if(item.kind!=='done')buttons.add(raw)
+ })
+ const {like,interest,done}=responses
+ const reasons={},scores={}
+ for(const k of keys){
+  const profile=scoring.profiles[k]
+  const mean=skills.reduce((sum,s)=>sum+profile[s],0)/skills.length
+  const lean=skills.map(s=>profile[s]-mean)
+  const norm=lean.reduce((sum,n)=>sum+Math.abs(n),0)
+  const fit=skills.reduce((sum,s,i)=>sum+lean[i]*like[s].value,0)/(2*norm)
+  scores[k]=scoring.interestWeight*interest[k].value/2+(1-scoring.interestWeight)*fit
+  const positives=skills.map((s,i)=>({...like[s],effect:lean[i]*like[s].value,less:lean[i]<0}))
+    .filter(item=>item.effect>0).sort((a,b)=>a.less-b.less||b.effect-a.effect)
+  if(interest[k].value>0)positives.unshift(interest[k])
+  reasons[k]=positives.slice(0,2)
+ }
+ const unsure=buttons.size===1
+ const order=keys.slice().sort((a,b)=>Math.abs(scores[b]-scores[a])<1e-12?keys.indexOf(a)-keys.indexOf(b):scores[b]-scores[a])
+ return {top:unsure?['crime','commercial','community']:order.slice(0,3),unsure,reasons,like,done}
+}
+function skillNotes(k,{like,done}){
+ const profile=scoring.profiles[k]
+ const strongest=skills.slice().sort((a,b)=>profile[b]-profile[a]).slice(0,3)
+ const notes=strongest.map(s=>{
+  const message=like[s].value<0?"You'd rather avoid this. Ask a lawyer in this field how often they do it.":
+   like[s].value===0?"You're unsure. Try it once.":
+   done[s].value>0?"You enjoy this and already do it.":"You'd enjoy this. It's worth practising next."
+  return `<dt>${scoring.skills[s]}</dt><dd>${message}</dd>`
+ })
+ return `<h3>Skills you'll use</h3><dl>${notes.join('')}</dl>`
+}
+function chapter(k,i,summary){
+ const [title,intro]=fields[k]
+ return `<article id="${k}" tabindex="-1" class="split chapter ${['first','','last'][i]}">
+ <div class="intro"><h2>${title}</h2><p class="lead">${intro}</p></div>
+ <aside>${pic(places[k])}</aside>
+ <div class="detail">${profile(k)}
+ <details><summary>Daily work, skills and your answers</summary>${more(k,summary)}</details></div></article>`
+}
+const local={
+ NSW:`In your final or second-last year, apply for graduate jobs between 22 February and 4 April 2027. The jobs start in 2028.</p><p>Summer clerkships are short placements at law firms. Applications open on 9 June 2027 and close on 4 or 11 July. Firms make offers on 8 September.</p><p>NSW has proposed changes to practical legal training from 2028. Check whether they go ahead.`,
+ Vic:'In Victoria, 12 months of supervised training at work can replace the practical legal training course. In 2026, students applied for short law firm placements called clerkships between 6 July and 9 August. Check the 2027 dates.',
+ Qld:'Applications for 2026–27 clerkships closed on 7 August 2026. Check when law firms next take applications for these short placements.'
+}
+function route(k){
+ const state=selected(1)[0],stage=answers[0],need=answers[last]
+ const adviser=['school careers adviser','university careers team','university careers team'][stage]
+ const focus=[
+  `Try the task under “${fields[k][0]}”. Would you do it again?`,
+  [`Compare entry ranks for two law degrees in ${state}.`,`Check training dates in ${state} for your graduation year.`,`Check if your degree meets the entry rules for a Juris Doctor in ${state}.`][stage],
+  `Ask your ${adviser} in ${state} to introduce you to a lawyer.`
+ ][need]
+ const path=stage===0?`<p>You can study a Bachelor of Laws, or LLB, alongside another degree or on its own. If you miss the ATAR you need, you can study any first degree and then take a Juris Doctor, or JD.</p>
+ <p>Each university sets its own entry rules. ANU guarantees LLB entry at a selection rank of 97 for 2027. At UNE, the lowest rank offered in 2026 was 80.30 with adjustments. UNSW dropped its Law Admission Test for 2027.</p>`:
+ `<p>${stage===2?'You can study for a Juris Doctor, or JD, after any first degree. ':''}After your law degree, complete practical legal training, or PLT. Apply for admission to a state or territory Supreme Court, then for a practising certificate.</p>
+ <p>${local[state]||'Check training rules and dates with the admission authority in '+state+'.'}</p>`
+ return `<section class="split route" id="next"><h2>Your next step</h2><div><p class="lead">${focus}</p>
+ <details><summary>${stage===0?'Law degree entry':stage===2?'Postgraduate law':'Training and admission'} in ${state}</summary>
+ ${need===2?'<p>Ask the lawyer “What did you spend most of yesterday doing?”</p>':''}
+ ${path}<p>Australian solicitors work in private practice, companies, government and community centres. See the 2024 National Profile of Solicitors.</p><p class="note">Checked 31 December 2026.</p></details></div></section>`
+}
+function result(){
+ const summary=rank()
+ const {top,unsure}=summary
+ const first=answers[last]!==0
+ const links=top.map(k=>`<a href="#${k}">${fields[k][0]} ↓</a>`).join('')
+ const next='<a href="#next">Your next step ↓</a>'
+ show('results',change+browse,`<div class="split results">
+ <div class="jumps">${first?next:''}${links}${first?'':next}</div>
+ <div><h1>Three fields<br>worth exploring</h1>
+ <p class="lead">${unsure?'Your answers gave us little to go on. That\'s fine. ':''}These are suggestions, not a verdict.</p>
+ <p class="note">${publicNote}</p></div></div>
+ ${first?route(top[0]):''}
+ ${top.map((k,i)=>chapter(k,i,summary)).join('')}
+ ${strip(top.map(k=>places[k]))}
+ ${first?'':route(top[0])}
+ <footer><button onclick="ask(last)">← Back</button><span>${notice}</span><button onclick="window.scrollTo(0,0);app.focus()">Back to top ↑</button></footer>
+ <p class="art">Original illustrations for Law Walk, released under CC0.</p>`)
+
+}
+home()
+</script>
+</body>
+</html>
