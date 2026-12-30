@@ -229,6 +229,41 @@ details.more>.inner{display:grid;gap:24px;padding-top:16px}
 @keyframes drift{to{transform:scale(1.09)}}
 @media(prefers-reduced-motion:reduce){.stack>figure:not(.on){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.radar{--you:var(--radar-you,#0b6b4f);--field:var(--radar-field,#c2410c);--grid:var(--radar-grid,#0002);max-width:30rem;color:var(--radar-ink,inherit)}
+.radar-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.radar-tabs button{min-height:2.75rem;padding:.5rem .875rem;font:inherit;color:inherit;background:none;border:2px solid var(--grid);border-radius:var(--radar-radius,.5rem);cursor:pointer}
+.radar-tabs button[aria-pressed=true]{border-color:var(--field);font-weight:700}
+.radar-tabs button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.radar svg{display:block;width:100%;height:auto;margin:1rem 0 .5rem;overflow:visible}
+.radar text{font-size:15.5px;fill:currentColor}
+.radar-ring{fill:none;stroke:var(--grid);stroke-width:1}
+.radar-you{fill:var(--you);fill-opacity:.28;stroke:var(--you);stroke-width:2.5;stroke-linejoin:round}
+.radar-field{fill:none;stroke:var(--field);stroke-width:3;stroke-dasharray:7 5;stroke-linejoin:round}
+.radar-key{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:0;font-size:1rem}
+.radar-key span{display:inline-flex;align-items:center;gap:.5rem}
+.radar-key i{width:1.75rem;height:0;border-top:3px dashed var(--field)}
+.radar-key .radar-key-you{height:.9rem;border:2.5px solid var(--you);background:color-mix(in srgb,var(--you) 28%,transparent)}
+.radar-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+@media(prefers-reduced-motion:no-preference){.radar-field{transition:points .25s}}
+
+/* the chart sits on its own sheet, in this page's colours */
+.chart{--radar-you:#0f6b50;--radar-field:#a81d55;--radar-grid:#12201b3d;--radar-ink:#12201b;--radar-radius:0;padding:24px 10px;display:grid;gap:14px;justify-items:center;min-width:0}
+.chart>h2,.chart>p{padding-inline:10px;justify-self:stretch}
+.chart>.radar{width:100%}
+.chart .radar-tabs{padding-inline:10px}
+.chart .radar-key{justify-content:center}
+.chart :focus-visible{outline-color:#8d1743}
+@media(min-width:900px){
+  .chart{grid-template-columns:minmax(0,1fr) minmax(0,34rem);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:48px;justify-items:start;padding:40px clamp(20px,3.5vw,48px)}
+  .chart>h2,.chart>p,.chart .radar-tabs{padding:0;grid-column:1}
+  .chart>h2{grid-row:2}.chart>p{grid-row:3}.chart .radar-tabs{grid-row:4}
+  .chart>.radar{display:contents;color:var(--radar-ink)}
+  .chart .radar svg{grid-column:2;grid-row:1/-1;margin:0;align-self:center}
+  .chart .radar-tabs{margin-top:18px}
+  .chart .radar-key{grid-column:1;grid-row:5;justify-content:flex-start;margin-top:18px;color:var(--radar-ink)}
+}
+header.bar nav a{min-width:44px;justify-content:flex-end}
+.who a,.back li a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 </style>
 </head>
 <body>
@@ -292,6 +327,11 @@ details.more>.inner{display:grid;gap:24px;padding-top:16px}
         <p class="moved" id="moved" role="status"></p>
         <button class="plain" id="again">Start again</button>
       </details>
+      <section class="chart paper" aria-labelledby="chart-h">
+        <h2 id="chart-h">How you like to work</h2>
+        <p>Based on one question per skill.</p>
+        <div id="chart"></div>
+      </section>
       <div class="sheets" id="sheets"></div>
     </div>
 
@@ -322,6 +362,47 @@ details.more>.inner{display:grid;gap:24px;padding-top:16px}
   </details>
 </footer>
 
+<script>
+/* Skills radar: what the student likes using, over what a field leans on. No numbers and no score.
+   skillsRadar(element, { like, fields })
+     like    {read:-2..2, ...} after turning reversed statements around, or null when the answers say nothing
+     fields  [{name, profile:{read:0..3, ...}}], the three results in order
+   Colours and type come from the page: --radar-you, --radar-field, --radar-grid, --radar-ink, and the font it inherits. */
+function skillsRadar(root, { like, fields }) {
+  const AXES = [["read", "Reading"], ["write", "Writing"], ["speak", "Speaking"], ["listen", "Listening"],
+    ["negotiate", "Negotiating"], ["organise", "Organising"], ["systems", "Systems"], ["steady", "Staying calm"]];
+  const W = 340, H = 300, R = 98, CX = W / 2, CY = H / 2;
+  const at = (i, r) => { const a = i * Math.PI / 4 - Math.PI / 2; return [CX + Math.cos(a) * r * R, CY + Math.sin(a) * r * R]; };
+  const path = v => v.map((r, i) => at(i, r).map(n => n.toFixed(1)).join(",")).join(" ");
+  // The smallest value keeps a little radius: a shape that falls into the middle reads as "nothing", not as "less".
+  const spread = x => 0.12 + 0.88 * x;
+  const you = like && AXES.map(([k]) => spread((like[k] + 2) / 4));
+  const LIKES = { "-2": "you dislike it", "-1": "you mostly dislike it", 0: "you are not sure", 1: "you like it", 2: "you like it a lot" };
+  const USES = ["hardly used", "used a little", "used often", "used all the time"];
+  const label = ([, text], i) => {
+    const [x, y] = at(i, 1.16), side = Math.abs(x - CX) < 8 ? "middle" : x > CX ? "start" : "end";
+    return `<text x="${x.toFixed(1)}" y="${(y + (i === 0 ? -2 : i === 4 ? 10 : 5)).toFixed(1)}" text-anchor="${side}">${text}</text>`;
+  };
+  root.classList.add("radar");
+  root.innerHTML = `<div class="radar-tabs" role="group" aria-label="Field on the chart">${fields.map((f, i) =>
+    `<button type="button" aria-pressed="${i === 0}"></button>`).join("")}</div>
+    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">
+      ${[1 / 3, 2 / 3, 1].map(r => `<polygon class="radar-ring" points="${path(AXES.map(() => spread(r)))}"/>`).join("")}
+      ${AXES.map((_, i) => { const [x, y] = at(i, 1); return `<line class="radar-ring" x1="${CX}" y1="${CY}" x2="${x}" y2="${y}"/>`; }).join("")}
+      ${you ? `<polygon class="radar-you" points="${path(you)}"/>` : ""}<polygon class="radar-field"/>
+      ${AXES.map(label).join("")}</svg>
+    <p class="radar-key">${you ? `<span><i class="radar-key-you"></i>What you like</span>` : ""}<span><i class="radar-key-field"></i>What the work uses</span></p>
+    <ul class="radar-text"></ul>`;
+  const tabs = [...root.querySelectorAll("button")], shape = root.querySelector(".radar-field"), list = root.querySelector(".radar-text");
+  const show = n => {
+    tabs.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+    shape.setAttribute("points", path(AXES.map(([k]) => spread(fields[n].profile[k] / 3))));
+    list.innerHTML = AXES.map(([k, t]) => `<li>${t}: ${USES[fields[n].profile[k]]}${like ? ", " + LIKES[like[k]] : ""}</li>`).join("");
+  };
+  tabs.forEach((b, i) => { b.textContent = fields[i].name; b.addEventListener("click", () => show(i)); });
+  show(0);
+}
+</script>
 <script>
 "use strict";
 const ORDER=["crime","family","community","commercial","inhouse","bar","lawmaking","environment","workplace","tech"];
@@ -447,6 +528,7 @@ function renderResult(changed){
   $("res-sub").textContent=r.none?"Your answers were all the same. Start with these three different fields.":"They are not a verdict on you.";
   $("sheets").innerHTML=r.top.map((id,n)=>sheetHTML(id,{first:!n,why:whyHTML(id,r),skills:skillsHTML(id,r)})).join("");
   $("steps").innerHTML=stepsHTML(r.top);
+  skillsRadar($("chart"),{like:r.none?null:r.like,fields:r.top.map(id=>({name:F[id].name,profile:DATA.profiles[id]}))});
   $("ten").innerHTML=ORDER.map(id=>`<button data-peek="${id}" data-into="peek" aria-pressed="false"${r.top.includes(id)?' class="mine"':""}>${F[id].name}${r.top.includes(id)?'<span class="sr">, one of your three</span>':""}</button>`).join("");
   $("peek").innerHTML="";
   if(changed){

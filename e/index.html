@@ -286,6 +286,7 @@
       font: inherit;
       font-weight: 610;
       min-height: 44px;
+      min-width: 44px;
     }
     button:focus-visible,
     summary:focus-visible,
@@ -780,7 +781,7 @@
         margin: 15px -14px 0;
       }
       label {
-        font-size: clamp(12px, 3.7vw, 16px);
+        font-size: clamp(14px, 3.7vw, 16px);
         --d: 32px;
       }
       label:first-child,
@@ -840,7 +841,7 @@
       }
       .ts-manifest > .action > .ts-button {
         margin: 1.5svh 0 0.5svh;
-        min-block-size: 42px;
+        min-block-size: 44px;
         padding-block: 9px;
       }
     }
@@ -854,11 +855,107 @@
       }
       .ts-manifest > .action > .ts-button {
         margin: 0.55em 0 0.3em;
-        min-block-size: 40px;
+        min-block-size: 44px;
         padding: 9px 18px;
       }
       #scene.lake img {
         object-position: 50% 25%;
+      }
+    }
+  </style>
+  <style>
+    .radar{--you:var(--radar-you,#0b6b4f);--field:var(--radar-field,#c2410c);--grid:var(--radar-grid,#0002);max-width:30rem;color:var(--radar-ink,inherit)}
+.radar-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.radar-tabs button{min-height:2.75rem;padding:.5rem .875rem;font:inherit;color:inherit;background:none;border:2px solid var(--grid);border-radius:var(--radar-radius,.5rem);cursor:pointer}
+.radar-tabs button[aria-pressed=true]{border-color:var(--field);font-weight:700}
+.radar-tabs button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.radar svg{display:block;width:100%;height:auto;margin:1rem 0 .5rem;overflow:visible}
+.radar text{font-size:15.5px;fill:currentColor}
+.radar-ring{fill:none;stroke:var(--grid);stroke-width:1}
+.radar-you{fill:var(--you);fill-opacity:.28;stroke:var(--you);stroke-width:2.5;stroke-linejoin:round}
+.radar-field{fill:none;stroke:var(--field);stroke-width:3;stroke-dasharray:7 5;stroke-linejoin:round}
+.radar-key{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:0;font-size:1rem}
+.radar-key span{display:inline-flex;align-items:center;gap:.5rem}
+.radar-key i{width:1.75rem;height:0;border-top:3px dashed var(--field)}
+.radar-key .radar-key-you{height:.9rem;border:2.5px solid var(--you);background:color-mix(in srgb,var(--you) 28%,transparent)}
+.radar-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+@media(prefers-reduced-motion:no-preference){.radar-field{transition:points .25s}}
+
+  </style>
+  <style>
+    .comparison {
+      --radar-you: var(--teal);
+      --radar-field: #a44411;
+      --radar-grid: #c3d3de;
+      --radar-ink: var(--ink);
+      --radar-radius: 9px;
+      margin-top: clamp(32px, 3vw, 44px);
+    }
+    .comparison h2 {
+      font-size: clamp(25px, 2vw, 30px);
+    }
+    .comparison .note {
+      margin: 6px 0 18px;
+    }
+    .comparison .radar {
+      max-width: none;
+    }
+    .radar-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .radar-tabs button {
+      line-height: 1.2;
+      padding: 9px 6px;
+      text-wrap: balance;
+    }
+    .radar svg {
+      max-width: 380px;
+      margin-inline: auto;
+    }
+    .radar-key {
+      justify-content: center;
+    }
+    @media (max-width: 560px) {
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        min-width: 44px;
+      }
+      .radar-tabs {
+        gap: 6px;
+      }
+      .radar-tabs button {
+        font-size: 14px;
+        padding-inline: 3px;
+      }
+      .radar-tabs button[aria-pressed] {
+        font-weight: 560;
+      }
+      .radar-tabs button[aria-pressed="true"] {
+        background: #fff1e8;
+      }
+      @media (max-width: 420px) {
+        .radar svg {
+          width: calc(100% + 10px);
+          margin-inline: -5px;
+        }
+      }
+      .radar-key {
+        gap: 6px 14px;
+        font-size: 14px;
+      }
+      .radar-key span {
+        gap: 6px;
+      }
+    }
+    @media (max-width: 359px) {
+      .radar-tabs {
+        grid-template-columns: 1fr;
+      }
+      .radar text {
+        font-size: 17px;
       }
     }
   </style>
@@ -930,6 +1027,48 @@
       </div>
     </div>
   </template>
+  <script>
+    /* Skills radar: what the student likes using, over what a field leans on. No numbers and no score.
+   skillsRadar(element, { like, fields })
+     like    {read:-2..2, ...} after turning reversed statements around, or null when the answers say nothing
+     fields  [{name, profile:{read:0..3, ...}}], the three results in order
+   Colours and type come from the page: --radar-you, --radar-field, --radar-grid, --radar-ink, and the font it inherits. */
+function skillsRadar(root, { like, fields }) {
+  const AXES = [["read", "Reading"], ["write", "Writing"], ["speak", "Speaking"], ["listen", "Listening"],
+    ["negotiate", "Negotiating"], ["organise", "Organising"], ["systems", "Systems"], ["steady", "Staying calm"]];
+  const W = 340, H = 300, R = 98, CX = W / 2, CY = H / 2;
+  const at = (i, r) => { const a = i * Math.PI / 4 - Math.PI / 2; return [CX + Math.cos(a) * r * R, CY + Math.sin(a) * r * R]; };
+  const path = v => v.map((r, i) => at(i, r).map(n => n.toFixed(1)).join(",")).join(" ");
+  // The smallest value keeps a little radius: a shape that falls into the middle reads as "nothing", not as "less".
+  const spread = x => 0.12 + 0.88 * x;
+  const you = like && AXES.map(([k]) => spread((like[k] + 2) / 4));
+  const LIKES = { "-2": "you dislike it", "-1": "you mostly dislike it", 0: "you are not sure", 1: "you like it", 2: "you like it a lot" };
+  const USES = ["hardly used", "used a little", "used often", "used all the time"];
+  const label = ([, text], i) => {
+    const [x, y] = at(i, 1.16), side = Math.abs(x - CX) < 8 ? "middle" : x > CX ? "start" : "end";
+    return `<text x="${x.toFixed(1)}" y="${(y + (i === 0 ? -2 : i === 4 ? 10 : 5)).toFixed(1)}" text-anchor="${side}">${text}</text>`;
+  };
+  root.classList.add("radar");
+  root.innerHTML = `<div class="radar-tabs" role="group" aria-label="Field on the chart">${fields.map((f, i) =>
+    `<button type="button" aria-pressed="${i === 0}"></button>`).join("")}</div>
+    <svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">
+      ${[1 / 3, 2 / 3, 1].map(r => `<polygon class="radar-ring" points="${path(AXES.map(() => spread(r)))}"/>`).join("")}
+      ${AXES.map((_, i) => { const [x, y] = at(i, 1); return `<line class="radar-ring" x1="${CX}" y1="${CY}" x2="${x}" y2="${y}"/>`; }).join("")}
+      ${you ? `<polygon class="radar-you" points="${path(you)}"/>` : ""}<polygon class="radar-field"/>
+      ${AXES.map(label).join("")}</svg>
+    <p class="radar-key">${you ? `<span><i class="radar-key-you"></i>What you like</span>` : ""}<span><i class="radar-key-field"></i>What the work uses</span></p>
+    <ul class="radar-text"></ul>`;
+  const tabs = [...root.querySelectorAll("button")], shape = root.querySelector(".radar-field"), list = root.querySelector(".radar-text");
+  const show = n => {
+    tabs.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+    shape.setAttribute("points", path(AXES.map(([k]) => spread(fields[n].profile[k] / 3))));
+    list.innerHTML = AXES.map(([k, t]) => `<li>${t}: ${USES[fields[n].profile[k]]}${like ? ", " + LIKES[like[k]] : ""}</li>`).join("");
+  };
+  tabs.forEach((b, i) => { b.textContent = fields[i].name; b.addEventListener("click", () => show(i)); });
+  show(0);
+}
+
+  </script>
   <script>
     const { fields, credits, model } = {
       fields: {
@@ -1784,10 +1923,22 @@
  <h1 tabindex="-1">Three fields worth exploring</h1>
  ${report.flat ? '<p class="note">Your answers gave us few clues. Try these three different kinds of work.</p>' : ""}
  <p class="note">A short form can’t decide your career. These quotes come from public statements. Nobody quoted endorses this site.</p>
+ <section class="comparison" aria-labelledby="skills-heading">
+   <h2 id="skills-heading">How you like to work</h2>
+   <p class="note">Based on one question per skill.</p>
+   <div id="skills-chart"></div>
+ </section>
  ${report.picks.map((id) => field(id, report)).join("")}
  ${nextStep(report.picks[0])}
  <footer>This site offers career information, not legal advice.</footer></div>`,
       );
+      skillsRadar(document.getElementById("skills-chart"), {
+        like: report.flat ? null : report.values.like,
+        fields: report.picks.map((id) => ({
+          name: fields[id].title,
+          profile: model.profiles[id],
+        })),
+      });
     }
     home();
   </script>
